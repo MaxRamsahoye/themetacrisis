@@ -1319,6 +1319,13 @@
       margin: 0 0 72px;
     }
 
+    /* the Appendix set apart from the article by a line, edge to edge */
+    .article-body section#appendix::before {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      background: var(--link-blue);
+    }
+
     /* headings link to themselves; menu and heading links land with room above */
     .article-body section:not(#overview),
     .article-body h3[id] {
