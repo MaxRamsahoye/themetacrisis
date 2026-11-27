@@ -101,7 +101,7 @@ FOOT = '''  </main>
   <script src="{b}assets/diagrams-data.js?v=dg3"></script>
   <script src="{b}assets/diagrams.js?v=dg5"></script>
   <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
-  <script src="{b}assets/tools.js?v=nav1" data-hide-until=".diagram-top"></script>
+  <script src="{b}assets/tools.js?v=nav2" data-hide-until=".diagram-top"></script>
 </body>
 </html>
 '''

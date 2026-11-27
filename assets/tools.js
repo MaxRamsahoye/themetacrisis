@@ -52,21 +52,21 @@
     // underlined in the accent crimson
     '.top-nav { position: absolute; z-index: 30; top: 34px; left: 50%; transform: translateX(-50%);',
     '  display: flex; gap: 32px; margin: 0; padding: 0; list-style: none;',
-    "  font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.08em;",
-    '  text-transform: uppercase; white-space: nowrap; }',
+    "  font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 0.01em;",
+    '  white-space: nowrap; }',
     '.top-nav[hidden] { display: none; }',
     '.top-nav a { color: var(--muted, #8c8c8c); text-decoration: none; padding: 4px 0;',
     '  border-bottom: 1.5px solid transparent; transition: color 0.2s ease, border-color 0.2s ease; }',
     '.top-nav a:hover { color: var(--canvas-ink); }',
     '.top-nav a[aria-current="page"] { color: var(--canvas-ink); border-bottom-color: #dc143c; }',
     'html[data-theme="dark"] .top-nav a[aria-current="page"] { border-bottom-color: #ffb3bf; }',
-    '@media (max-width: 600px) { .top-nav { top: 26px; gap: 24px; font-size: 12px; } }',
+    '@media (max-width: 600px) { .top-nav { top: 26px; gap: 24px; font-size: 14px; } }',
     // (on the article the corners are taken by the title and the controls,
     // so on narrow screens the menu sits beneath the title instead)
     '@media (max-width: 760px) { body:has(.frame-header) .top-nav { top: 78px; left: 24px; transform: none; } }',
     // (on the other pages, beside the back arrow, clear of the title in the corner)
     '@media (max-width: 600px) { body:not(:has(.frame-header)) .top-nav { top: 19px; left: 60px; transform: none; } }',
-    '@media (max-width: 360px) { .top-nav { gap: 16px; font-size: 11px; letter-spacing: 0.06em; } body:not(:has(.frame-header)) .top-nav { left: 52px; } }'
+    '@media (max-width: 360px) { .top-nav { gap: 16px; font-size: 13px; } body:not(:has(.frame-header)) .top-nav { left: 52px; } }'
   ].join('\n');
   var style = document.createElement('style');
   style.textContent = css;
