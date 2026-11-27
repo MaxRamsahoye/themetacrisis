@@ -58,10 +58,10 @@ HEAD = '''<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="{b}assets/site.css?v=dg1" rel="stylesheet">
+  <link href="{b}assets/site.css?v=dg2" rel="stylesheet">
   <link href="{b}assets/diagrams.css?v=dg1" rel="stylesheet">
   <style>
-    .site-footer, .top-nav {{ display: none !important; }}
+    .site-footer {{ display: none !important; }}
     html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {{
       --canvas-ink: #000000; --muted: #8c8c8c; --link-blue: #dc143c;
     }}
@@ -101,7 +101,7 @@ FOOT = '''  </main>
   </script>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
 {scripts}  <script src="{b}assets/site.js?v=dg1" data-base="{b}"></script>
-  <script src="{b}assets/tools.js?v=dg1"></script>
+  <script src="{b}assets/tools.js?v=nav1"></script>
 </body>
 </html>
 '''

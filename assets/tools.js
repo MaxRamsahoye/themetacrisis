@@ -48,16 +48,25 @@
     '  font-family: Inter, sans-serif; font-size: 13px; border-radius: 999px; pointer-events: none;',
     '  transform: translate(-50%, -100%); opacity: 0; transition: opacity 0.2s ease; }',
     '.copy-toast.show { opacity: 1; }',
-    // the top menu: the site's pages across the top centre (hidden for now)
-    '.top-nav { position: absolute; z-index: 30; top: 36px; left: 50%; transform: translateX(-50%);',
-    '  display: flex; gap: 36px; margin: 0; padding: 0; list-style: none;',
-    '  font-family: Inter, sans-serif; font-size: 15px; letter-spacing: -0.005em; white-space: nowrap; }',
+    // the top menu: the site's pages across the top centre, the current one
+    // underlined in the accent crimson
+    '.top-nav { position: absolute; z-index: 30; top: 34px; left: 50%; transform: translateX(-50%);',
+    '  display: flex; gap: 32px; margin: 0; padding: 0; list-style: none;',
+    "  font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.08em;",
+    '  text-transform: uppercase; white-space: nowrap; }',
     '.top-nav[hidden] { display: none; }',
-    '.top-nav a { color: var(--muted, #8c8c8c); text-decoration: none; padding-bottom: 4px;',
+    '.top-nav a { color: var(--muted, #8c8c8c); text-decoration: none; padding: 4px 0;',
     '  border-bottom: 1.5px solid transparent; transition: color 0.2s ease, border-color 0.2s ease; }',
     '.top-nav a:hover { color: var(--canvas-ink); }',
-    '.top-nav a[aria-current="page"] { color: var(--canvas-ink); border-bottom-color: currentColor; }',
-    '@media (max-width: 899px) { .top-nav { display: none; } }'
+    '.top-nav a[aria-current="page"] { color: var(--canvas-ink); border-bottom-color: #dc143c; }',
+    'html[data-theme="dark"] .top-nav a[aria-current="page"] { border-bottom-color: #ffb3bf; }',
+    '@media (max-width: 600px) { .top-nav { top: 26px; gap: 24px; font-size: 12px; } }',
+    // (on the article the corners are taken by the title and the controls,
+    // so on narrow screens the menu sits beneath the title instead)
+    '@media (max-width: 760px) { body:has(.frame-header) .top-nav { top: 78px; left: 24px; transform: none; } }',
+    // (on the other pages, beside the back arrow, clear of the title in the corner)
+    '@media (max-width: 600px) { body:not(:has(.frame-header)) .top-nav { top: 19px; left: 60px; transform: none; } }',
+    '@media (max-width: 360px) { .top-nav { gap: 16px; font-size: 11px; letter-spacing: 0.06em; } body:not(:has(.frame-header)) .top-nav { left: 52px; } }'
   ].join('\n');
   var style = document.createElement('style');
   style.textContent = css;
@@ -67,18 +76,20 @@
 
   (function () {
     var base = new URL('../', script.src);
-    var pages = [['Article', '']];
+    // each page, and the folder its pages share (so the diagrams' own pages
+    // count as Diagrams)
+    var pages = [['Article', ''], ['Diagrams', 'diagrams/']];
     var nav = document.createElement('nav');
     nav.className = 'top-nav';
     nav.setAttribute('aria-label', 'Pages');
-    // hidden: remove this line to show the menu again
-    nav.hidden = true;
     pages.forEach(function (pg) {
       var a = document.createElement('a');
       var url = new URL(pg[1], base);
       a.href = url.pathname;
       a.textContent = pg[0];
-      if (url.pathname === location.pathname) a.setAttribute('aria-current', 'page');
+      var here = location.pathname.replace(/index\.html$/, '');
+      var current = pg[1] ? here.indexOf(url.pathname) === 0 : here === url.pathname;
+      if (current) a.setAttribute('aria-current', 'page');
       nav.appendChild(a);
     });
     document.body.insertBefore(nav, document.body.firstChild);
