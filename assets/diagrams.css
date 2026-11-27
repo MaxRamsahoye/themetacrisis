@@ -270,11 +270,14 @@ body.diagram-page {
 }
 
 /* a diagram's description runs the length of its title */
-body:not([data-show="overview-main"]) .diagram-desc {
+body:not([data-show="overview-main"]):not(.desc-wide) .diagram-desc {
   width: 0;
   min-width: 100%;
   max-width: none;
 }
+
+/* (except under a short title, where it keeps the full text width) */
+body.desc-wide .diagram-head { width: auto; }
 
 .diagram-desc a { color: var(--dg-accent); }
 .diagram-desc .plain-link { color: inherit; }
@@ -373,6 +376,7 @@ body.footer-in-view .site-title {
 @media (hover: hover) {
   body.side-menu .view-tabs { opacity: 0; transition: opacity 0.35s ease; }
   body.side-menu.menu-near .view-tabs,
+  body.side-menu.menu-flash .view-tabs,
   body.side-menu .view-tabs:focus-within { opacity: 1; }
 }
 

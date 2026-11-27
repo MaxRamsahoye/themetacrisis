@@ -109,7 +109,7 @@
   var OVERVIEW_DESC = 'The three parts of <a class="plain-link" href="../"><em>The Metacrisis</em></a> drawn as interactive diagrams, after <a href="https://maxramsahoye.github.io/themetacrisismap/" target="_blank" rel="noopener"><em>The Metacrisis Map</em></a>: what is in crisis, what produces the crisis, and where it leads.';
   var VIEWS = {
     'overview-main': { title: 'Diagrams', slug: '', desc: OVERVIEW_DESC },
-    'problem-main': { section: 'view-network', title: 'Problem Complex', slug: 'problem-complex',
+    'problem-main': { section: 'view-network', title: 'Problem Complex', slug: 'problem-complex', wideDesc: true,
       desc: 'What makes the crises of the metacrisis a complex rather than a list is that they compound one another. Each line joins two of the <a href="../#six-domains">six domains</a>: select one to see the crises each drives in the other, and the possibilities that run the other way; select a domain to see its lines.' },
     'generative-main': { section: 'view-chains', title: 'Generative Dynamics: Chains', slug: 'generative-dynamics',
       desc: 'The <a href="../#generative-dynamics">generative dynamics</a> as chains: three emergent civilisational patterns running down through geopolitics and economics, game, systems and evolutionary theory, to their ontological roots.' },
@@ -119,7 +119,7 @@
       desc: 'The generative dynamics grouped by the disciplinary lenses through which each can be read: the map&rsquo;s seven categories, of which the article folds techno-economic into the systems-theoretic and ontological-phenomenological into the epistemic-ontological.' },
     'attractors-main': { section: 'view-trajectories', title: 'Attractor States: Trajectories', slug: 'attractor-states',
       desc: 'The <a href="../#attractor-states">attractor states</a> towards which the generative dynamics vector: the three trajectories from the world-system as it stands.' },
-    'attractors-matrix-alt': { section: 'view-matrix', title: 'Attractor States: Matrix', slug: 'attractor-states-matrix',
+    'attractors-matrix-alt': { section: 'view-matrix', title: 'Attractor States: Matrix', slug: 'attractor-states-matrix', wideDesc: true,
       desc: 'The attractors as a matrix of the two failure modes they resolve or leave open: multipolar competition, and the concentration of control.' },
     'attractors-interconnections-alt': { section: 'view-interconnections', title: 'Attractor States: Interconnections', slug: 'attractor-states-interconnections',
       desc: 'How the attractors drive one another: the fear of catastrophe legitimating control, control provoking fragmentation, and each standing in the way of alignment.' }
@@ -136,6 +136,8 @@
     function render(push) {
       var v = VIEWS[show];
       body.setAttribute('data-show', show);
+      // a short title: its description keeps the full text width
+      body.classList.toggle('desc-wide', !!v.wideDesc);
       buttons.forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-show') === show ? 'true' : 'false'); });
       overview.hidden = show !== 'overview-main';
       Object.keys(VIEWS).forEach(function (k) {
@@ -146,13 +148,22 @@
       desc.innerHTML = v.desc;
       if (push) try { history.replaceState(null, '', v.slug ? '#' + v.slug : location.pathname); } catch (e) {}
       fitDesc();
+      flashMenu();
+    }
+
+    // the menu in the margin shows for two seconds whenever a view opens
+    var flashTimer;
+    function flashMenu() {
+      body.classList.add('menu-flash');
+      clearTimeout(flashTimer);
+      flashTimer = setTimeout(function () { body.classList.remove('menu-flash'); }, 2000);
     }
 
     // a diagram's description runs exactly the length of its title's
     // longest line, however the title wraps
     function fitDesc() {
       desc.style.minWidth = '';
-      if (show === 'overview-main') return;
+      if (show === 'overview-main' || VIEWS[show].wideDesc) return;
       var left = titleLink.getBoundingClientRect().left, right = left;
       Array.prototype.forEach.call(titleLink.getClientRects(), function (r) { right = Math.max(right, r.right); });
       desc.style.minWidth = Math.round(right - left) + 'px';
