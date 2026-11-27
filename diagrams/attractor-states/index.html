@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The three attractors: the trajectories from the world-system, the matrix of their two failure modes, and how they drive one another.">
+  <link id="favicon-ico" rel="icon" href="../../favicon/favicon-light.ico?v=penrose" sizes="any">
+  <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="../../favicon/favicon-32-light.png?v=penrose">
+  <link id="favicon-192" rel="icon" type="image/png" sizes="192x192" href="../../favicon/favicon-192-light.png?v=penrose">
+  <link id="favicon-apple" rel="apple-touch-icon" href="../../favicon/apple-touch-icon-light.png?v=penrose">
+  <script>
+    try {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      // arriving from another page of this site, or a refresh, or back/forward: fade in
+      var fromSite = false;
+      try { fromSite = !!document.referrer && (function (r, s) { return r.origin === s.origin && r.pathname.indexOf(s.pathname) === 0; })(new URL(document.referrer), new URL('../../', location.href)); } catch (e) {}
+      var vt = 'CSSViewTransitionRule' in window;
+      if (vt) document.documentElement.classList.add('vt');
+      if ((fromSite || (navEntry && navEntry.type !== 'navigate')) && (!vt || (navEntry && navEntry.type === 'reload'))) document.documentElement.classList.add('page-entering');
+    } catch (e) {}
+    try {
+      // no theme chosen yet: follow the system setting
+      var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var t = localStorage.getItem('tmc.theme');
+      if (t && localStorage.getItem('tmc.themeSystem') !== sys) { t = null; localStorage.removeItem('tmc.theme'); }
+      t = t || sys;
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('tmc.blueLinks') !== 'off') document.documentElement.classList.add('colour');
+      if (localStorage.getItem('tmc.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
+      // the band colour (b): crimson by default, or sepia, midnight blue or black
+      var band = localStorage.getItem('tmc.bandColour') || 'crimson';
+      if (band === 'purple' || band === 'green') band = 'crimson';
+      if (band === 'crimson' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+    } catch (e) {}
+  </script>
+  <title>Attractor States — Diagrams — The Metacrisis</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Metacrisis">
+  <meta property="og:title" content="Attractor States — Diagrams — The Metacrisis">
+  <meta property="og:description" content="The three attractors: the trajectories from the world-system, the matrix of their two failure modes, and how they drive one another.">
+  <meta property="og:url" content="https://maxramsahoye.github.io/themetacrisis/diagrams/attractor-states/">
+  <meta property="og:image" content="https://maxramsahoye.github.io/themetacrisis/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="../../assets/site.css?v=dg1" rel="stylesheet">
+  <link href="../../assets/diagrams.css?v=dg1" rel="stylesheet">
+  <style>
+    .site-footer, .top-nav { display: none !important; }
+    html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {
+      --canvas-ink: #000000; --muted: #8c8c8c; --link-blue: #dc143c;
+    }
+    /* the site's name pinned in the top-right corner */
+    .site-title, body.footer-in-view .site-title {
+      position: fixed; z-index: 10; top: 32px; right: 40px; left: auto; bottom: auto;
+      margin: 0; text-align: right; opacity: 1; pointer-events: auto;
+    }
+    @media (max-width: 960px) { .site-title, body.footer-in-view .site-title { top: 26px; right: 24px; } }
+    @media (max-width: 900px) { .site-title, body.footer-in-view .site-title { position: absolute; } }
+    @media (max-width: 600px) { .site-title, body.footer-in-view .site-title { top: 22px; right: 16px; } }
+  </style>
+</head>
+<body class="no-band diagram-page" data-diagram="attractor-states">
+  <a class="back-arrow" href="../" aria-label="Back to the diagrams" data-direct>
+    <svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter">
+      <path d="M10,1.5 L5,6 L18,6 A4,4 0 0 1 18,14 L1,14"/>
+      <path d="M10,10.5 L5,6"/>
+    </svg>
+  </a>
+  <main class="dg-main">
+    <p class="dg-kicker"><a href="../">Diagrams</a> &middot; III</p>
+    <h1 class="dg-title">Attractor States</h1>
+    <p class="dg-lede">The <a href="../../#attractor-states">attractor states</a> towards which the generative dynamics vector: the three trajectories from the world-system as it stands, the matrix of the two failure modes they resolve or leave open, and the ways the attractors drive one another.</p>
+    <div class="dg-tabs" role="tablist">
+      <button class="dg-tab" type="button" role="tab" data-view="trajectories">Trajectories</button>
+      <button class="dg-tab" type="button" role="tab" data-view="matrix">Matrix</button>
+      <button class="dg-tab" type="button" role="tab" data-view="interconnections">Interconnections</button>
+    </div>
+    <section class="dg-view" id="view-trajectories" role="tabpanel">
+      <p class="dg-hint">Select a trajectory, or the world-system it starts from.</p>
+      <figure class="dg-figure"></figure>
+      <div class="dg-panel" aria-live="polite"></div>
+    </section>
+    <section class="dg-view" id="view-matrix" role="tabpanel">
+      <p class="dg-hint">Rows: whether multipolar competition is resolved. Columns: whether control is concentrated.</p>
+      <div class="dg-matrix">
+        <div class="dg-head dg-corner"></div>
+        <div class="dg-head">Unstable uni-polar control</div>
+        <div class="dg-head">Solves coordination failure</div>
+        <div class="dg-head dg-row">Unstable multipolar competition</div>
+        <button class="dg-cell" type="button" data-id="mutual-reinforcement"><small>1.5. Mutual reinforcement</small><span>Catastrophes ⇄ Dystopias</span></button>
+        <button class="dg-cell" type="button" data-id="dystopias"><small>2. The second attractor</small><span>Dystopias</span></button>
+        <div class="dg-head dg-row">Solves power concentration</div>
+        <button class="dg-cell" type="button" data-id="catastrophes"><small>1. The first attractor</small><span>Catastrophes</span></button>
+        <button class="dg-cell" type="button" data-id="alignment"><small>3. The third attractor</small><span>Civilisation Alignment</span></button>
+      </div>
+      <div class="dg-panel" aria-live="polite"></div>
+    </section>
+    <section class="dg-view" id="view-interconnections" role="tabpanel">
+      <p class="dg-hint">Select a line to see how one attractor drives the other.</p>
+      <figure class="dg-figure"></figure>
+      <div class="dg-panel" aria-live="polite"></div>
+    </section>
+<p class="dg-source">Adapted from <a href="https://maxramsahoye.github.io/themetacrisismap/" target="_blank" rel="noopener"><em>The Metacrisis Map</em></a>. Terms are defined in <a href="https://maxramsahoye.github.io/civilisationtheory/" target="_blank" rel="noopener"><em>The Civilisational Map</em></a>.</p>
+    <nav class="dg-pager" aria-label="Diagrams">
+      <a href="../generative-dynamics/"><small>II. Previous</small>Generative Dynamics</a>
+      <a class="dg-next" href="../"><small>All diagrams</small>Diagrams</a>
+    </nav>
+  </main>
+  <button class="scroll-top-btn" type="button" aria-label="Scroll to top">
+    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+      <polygon points="14,9.078 20.328,18.922 14,15.969 7.672,18.922"/>
+    </svg>
+  </button>
+  <script>
+    (function () {
+      var up = document.querySelector('.scroll-top-btn');
+      function show() { up.classList.toggle('visible', window.scrollY > 600); }
+      window.addEventListener('scroll', show, { passive: true });
+      show();
+    })();
+  </script>
+  <a class="site-title" href="../../">The<br>Metacrisis</a>
+  <script src="../../assets/diagrams-data.js?v=dg1"></script>
+  <script src="../../assets/diagrams.js?v=dg1"></script>
+  <script src="../../assets/site.js?v=dg1" data-base="../../"></script>
+  <script src="../../assets/tools.js?v=dg1"></script>
+</body>
+</html>

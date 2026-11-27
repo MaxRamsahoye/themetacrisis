@@ -1,0 +1,346 @@
+// The diagram pages: the problem complex, the generative dynamics and the
+// attractor states, drawn as SVG from the data in diagrams-data.js (after
+// themetacrisismap). Each page says which diagram it holds in
+// <body data-diagram="...">; a selected line or node is described in the
+// panel beneath it. Views of the same diagram are tabs, kept in the address.
+(function () {
+  'use strict';
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var page = document.body.getAttribute('data-diagram');
+
+  // ---- helpers ----------------------------------------------------------
+
+  var decoder = document.createElement('textarea');
+  function plain(html) { decoder.innerHTML = html; return decoder.value; }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  // words onto lines of at most n characters, breaking long compounds after
+  // their hyphens
+  function wrap(text, n) {
+    var tokens = [];
+    plain(text).split(/\s+/).forEach(function (w) {
+      if (w.length <= n) { tokens.push(w); return; }
+      var parts = w.split(/(?<=-)/);
+      parts.forEach(function (p, i) { tokens.push(i < parts.length - 1 ? p + '\u0000' : p); });
+    });
+    var lines = [], line = '';
+    tokens.forEach(function (t) {
+      var glue = line === '' || /\u0000$/.test(line) ? '' : ' ';
+      var next = line + glue + t;
+      if (line && next.replace(/\u0000/g, '').length > n) { lines.push(line); line = t; }
+      else line = next;
+    });
+    if (line) lines.push(line);
+    return lines.map(function (l) { return l.replace(/\u0000/g, ''); });
+  }
+
+  function textBlock(x, y, lines, size, cls, lh) {
+    lh = lh || size * 1.25;
+    var y0 = y - (lines.length - 1) * lh / 2;
+    return '<text class="' + (cls || '') + '" x="' + x + '" y="' + y0 + '" font-size="' + size + '" text-anchor="middle" dominant-baseline="middle">' +
+      lines.map(function (l, i) { return '<tspan x="' + x + '" dy="' + (i ? lh : 0) + '">' + esc(l) + '</tspan>'; }).join('') + '</text>';
+  }
+
+  // an open chevron pointing along (ux, uy), its tip at (x, y)
+  function chevron(x, y, ux, uy, s) {
+    var px = -uy, py = ux;
+    return (x - ux * s + px * s) + ',' + (y - uy * s + py * s) + ' ' + x + ',' + y + ' ' + (x - ux * s - px * s) + ',' + (y - uy * s - py * s);
+  }
+
+  function edgeSvg(id, x1, y1, x2, y2, arrows, label) {
+    var dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+    var marks = (arrows || []).map(function (a) {
+      var t = a[0], dir = a[1];
+      return '<polyline class="dg-arrow" points="' + chevron(x1 + dx * t, y1 + dy * t, ux * dir, uy * dir, 11) + '"/>';
+    }).join('');
+    return '<g class="dg-edge" data-id="' + id + '" tabindex="0" role="button" aria-label="' + esc(label) + '">' +
+      '<line class="dg-stroke" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>' + marks +
+      '<line class="dg-hit" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/></g>';
+  }
+
+  function boxSvg(id, cx, cy, w, h, title, size, chars) {
+    var lines = wrap(title, chars);
+    return '<g class="dg-node" data-id="' + id + '" tabindex="0" role="button" aria-label="' + esc(plain(title)) + '">' +
+      '<rect class="dg-box" x="' + (cx - w / 2) + '" y="' + (cy - h / 2) + '" width="' + w + '" height="' + h + '" rx="10"/>' +
+      textBlock(cx, cy, lines, size, 'dg-label') + '</g>';
+  }
+
+  function svg(el, viewBox, inner) {
+    el.innerHTML = '<svg xmlns="' + NS + '" viewBox="' + viewBox + '" role="img">' + inner + '</svg>';
+    return el.firstChild;
+  }
+
+  function list(items) {
+    return '<ul>' + items.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+  }
+
+  // selection within one drawing: marks the chosen line or node, and runs
+  // its handler; Enter and Space choose as a click does
+  function selectable(root, onPick) {
+    function pick(el) {
+      root.querySelectorAll('.is-on, .is-near').forEach(function (n) { n.classList.remove('is-on', 'is-near'); });
+      el.classList.add('is-on');
+      onPick(el.getAttribute('data-id'), el);
+    }
+    root.addEventListener('click', function (e) {
+      var el = e.target.closest('.dg-edge, .dg-node');
+      if (el && root.contains(el)) pick(el);
+    });
+    root.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var el = e.target.closest('.dg-edge, .dg-node');
+      if (!el) return;
+      e.preventDefault();
+      pick(el);
+    });
+    return function (id) {
+      var el = root.querySelector('[data-id="' + id + '"]');
+      if (el) pick(el);
+    };
+  }
+
+  function panel(view) { return view.querySelector('.dg-panel'); }
+
+  // tabs: one view of a diagram at a time, its name kept in the address
+  function tabs() {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.dg-tab'));
+    if (!buttons.length) return;
+    function show(name, push) {
+      var found = buttons.some(function (b) { return b.getAttribute('data-view') === name; });
+      if (!found) name = buttons[0].getAttribute('data-view');
+      buttons.forEach(function (b) {
+        var on = b.getAttribute('data-view') === name;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        document.getElementById('view-' + b.getAttribute('data-view')).hidden = !on;
+      });
+      if (push) try { history.replaceState(null, '', name === buttons[0].getAttribute('data-view') ? location.pathname : '#' + name); } catch (e) {}
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-view'), true); }); });
+    show(location.hash.slice(1), false);
+    window.addEventListener('hashchange', function () { show(location.hash.slice(1), false); });
+  }
+
+  // ---- I. the problem complex -------------------------------------------
+
+  var DOMAINS = [
+    { id: 'ai', label: 'Technological', ang: -Math.PI / 2,
+      desc: 'Power amplification: nuclear weapons, synthetic biology and, above all here, artificial intelligence, giving states, small groups and individuals a destructive reach that advances faster than the institutions, norms and wisdom needed to control it.' },
+    { id: 'macro', label: 'Macroeconomic', ang: -Math.PI / 6,
+      desc: 'Major disruption: financial instability, unsustainable debt, the displacement of work by technology and the ageing of populations, each straining the growth-dependent model on which modern economies rely.' },
+    { id: 'cult', label: 'Cultural', ang: Math.PI / 6,
+      desc: 'Collective sensemaking: the breakdown of a society’s shared capacity to understand what is happening, agree on what is true and deliberate about what to do – the sensemaking and meaning crises.' },
+    { id: 'bio', label: 'Bio-Psycho-Social', ang: Math.PI / 2,
+      desc: 'Population-level pathology: the decline of physical, mental and social health across whole populations – chronic disease, mental illness, loneliness and the spread of dark triad traits.' },
+    { id: 'eco', label: 'Ecological', ang: 5 * Math.PI / 6,
+      desc: 'Substrate destruction: climate, biodiversity, soils, water and the biogeochemical cycles that keep the Earth habitable. Its limits are physical, and it undermines every other system by degrading the ground they stand on.' },
+    { id: 'geo', label: 'Geopolitical', ang: 7 * Math.PI / 6,
+      desc: 'World-order contestation: rising and established powers, rival civilisational blocs and new technologies of conflict raising the risk of a third world war at a time when global problems demand cooperation.' }
+  ];
+
+  function problemComplex() {
+    var view = document.getElementById('view-network');
+    var cx = 500, cy = 500, R = 380, LR = 455;
+    var byId = {};
+    DOMAINS.forEach(function (d) {
+      d.x = cx + R * Math.cos(d.ang); d.y = cy + R * Math.sin(d.ang);
+      d.lx = cx + LR * Math.cos(d.ang); d.ly = cy + LR * Math.sin(d.ang);
+      byId[d.id] = d;
+    });
+    // each pair once, in the order its interactions are written (A on B first)
+    var edges = '';
+    var keys = Object.keys(hexInteractions);
+    keys.forEach(function (k) {
+      var ab = k.split('-'), A = byId[ab[0]], B = byId[ab[1]];
+      var L = Math.hypot(B.x - A.x, B.y - A.y);
+      var t = L > 700 ? [0.42, 0.58] : [0.25, 0.75];
+      edges += edgeSvg(k, A.x, A.y, B.x, B.y, [[t[0], -1], [t[1], 1]], A.label + ' and ' + B.label);
+    });
+    var nodes = DOMAINS.map(function (d) {
+      var anchor = Math.abs(Math.cos(d.ang)) < 0.2 ? 'middle' : (Math.cos(d.ang) > 0 ? 'start' : 'end');
+      var ly = d.ly + (Math.abs(Math.cos(d.ang)) < 0.2 ? (Math.sin(d.ang) < 0 ? -6 : 10) : 0);
+      return '<g class="dg-node" data-id="' + d.id + '" tabindex="0" role="button" aria-label="' + d.label + '">' +
+        '<circle class="dg-dot" cx="' + d.x + '" cy="' + d.y + '" r="13"/>' +
+        '<circle cx="' + d.x + '" cy="' + d.y + '" r="34" fill="transparent"/>' +
+        '<text class="dg-label" x="' + (anchor === 'middle' ? d.x : d.x + (anchor === 'start' ? 34 : -34)) + '" y="' + ly + '" font-size="30" text-anchor="' + anchor + '" dominant-baseline="middle">' + d.label + '</text></g>';
+    }).join('');
+    var root = svg(view.querySelector('.dg-figure'), '-150 0 1300 1000', '<g>' + edges + '</g><g>' + nodes + '</g>');
+    var out = panel(view);
+    var choose = selectable(root, function (id, el) {
+      if (el.classList.contains('dg-node')) {
+        var d = byId[id];
+        root.querySelectorAll('.dg-edge').forEach(function (e) {
+          if (e.getAttribute('data-id').split('-').indexOf(id) >= 0) e.classList.add('is-near');
+        });
+        out.innerHTML = '<p class="dg-eyebrow">Domain</p><h2>' + d.label + '</h2><p>' + d.desc + '</p>' +
+          '<p class="dg-hint">Select one of its five lines to see how it acts on, and is acted on by, the other domains.</p>';
+        return;
+      }
+      var ab = id.split('-'), A = byId[ab[0]].label, B = byId[ab[1]].label, x = hexInteractions[id];
+      out.innerHTML = '<p class="dg-eyebrow">Interaction</p><h2>' + A + ' ⇄ ' + B + '</h2>' +
+        '<div class="dg-pair">' +
+        '<div><h3>' + A + ' → ' + B + ': crises</h3>' + list(x.c1) + '</div>' +
+        '<div><h3>' + B + ' → ' + A + ': crises</h3>' + list(x.c2) + '</div>' +
+        '<div class="dg-good"><h3>' + A + ' → ' + B + ': possibilities</h3>' + list(x.ch1) + '</div>' +
+        '<div class="dg-good"><h3>' + B + ' → ' + A + ': possibilities</h3>' + list(x.ch2) + '</div>' +
+        '</div>';
+    });
+    choose('ai-geo');
+  }
+
+  // ---- II. the generative dynamics --------------------------------------
+
+  function concept(id) {
+    for (var i = 0; i < genConcepts.length; i++) if (genConcepts[i].id === id) return genConcepts[i];
+    return null;
+  }
+
+  function conceptPanel(out, id, eyebrow) {
+    var c = concept(id);
+    if (!c) return;
+    var links = Object.keys(genInterconnections).filter(function (k) { return k.indexOf(id + '-') === 0 || k.slice(-id.length - 1) === '-' + id; });
+    var related = links.map(function (k) {
+      var other = k.indexOf(id + '-') === 0 ? k.slice(id.length + 1) : k.slice(0, k.length - id.length - 1);
+      var o = concept(other);
+      return o ? '<strong>' + (o.shortTitle || o.title) + ':</strong> ' + genInterconnections[k] : '';
+    }).filter(Boolean);
+    out.innerHTML = '<p class="dg-eyebrow">' + eyebrow + '</p><h2>' + c.title + '</h2><p>' + c.desc + '</p>' +
+      (related.length ? '<h3 class="dg-eyebrow" style="margin-top:22px">Connections</h3>' + list(related) : '');
+  }
+
+  var LEVELS = ['Emergent Civilisational Patterns', 'Geopolitical / Macroeconomic / Mass-Psychological', 'Game / Systems / Evolutionary Theory', 'Ontological / Phenomenological'];
+
+  function generativeChains() {
+    var view = document.getElementById('view-chains');
+    var W = 290, H = 96, xs = [345, 685, 1025], ys = [70, 290, 450, 610];
+    var pos = {};
+    var origins = genConcepts.filter(function (c) { return c.group === 'origin'; });
+    origins.forEach(function (c, i) { pos[c.id] = { x: xs[i], y: ys[0] }; });
+    genChainLanes.forEach(function (lane, i) { lane.ids.forEach(function (id, j) { pos[id] = { x: xs[i], y: ys[j + 1] }; }); });
+    var bg = '<rect class="dg-lane" x="' + (xs[0] - W / 2 - 22) + '" y="' + (ys[0] - H / 2 - 22) + '" width="' + (xs[2] - xs[0] + W + 44) + '" height="' + (H + 44) + '" rx="18"/>';
+    xs.forEach(function (x) { bg += '<rect class="dg-lane" x="' + (x - W / 2 - 22) + '" y="' + (ys[1] - H / 2 - 22) + '" width="' + (W + 44) + '" height="' + (ys[3] - ys[1] + H + 44) + '" rx="18"/>'; });
+    var labels = LEVELS.map(function (l, i) { return textBlock(85, ys[i], wrap(l, 17), 13, 'dg-small', 17); }).join('');
+    var edges = genChainEdges.map(function (e) {
+      var A = pos[e[0]], B = pos[e[1]];
+      return edgeSvg(e[0] + '-' + e[1], A.x, A.y + H / 2, B.x, B.y - H / 2, [[1, 1]], plain(concept(e[0]).title) + ' to ' + plain(concept(e[1]).title));
+    }).join('');
+    var nodes = Object.keys(pos).map(function (id) { return boxSvg(id, pos[id].x, pos[id].y, W, H, concept(id).title, 18, 26); }).join('');
+    var root = svg(view.querySelector('.dg-figure'), '0 0 1200 690', bg + labels + '<g>' + edges + '</g><g>' + nodes + '</g>');
+    var out = panel(view);
+    var choose = selectable(root, function (id, el) {
+      if (el.classList.contains('dg-node')) { conceptPanel(out, id, concept(id).group === 'origin' ? 'Emergent pattern' : 'Generative dynamic'); return; }
+      var ab = null;
+      genChainEdges.forEach(function (e) { if (e[0] + '-' + e[1] === id) ab = e; });
+      out.innerHTML = '<p class="dg-eyebrow">How one gives rise to the next</p><h2>' + concept(ab[0]).title + ' → ' + concept(ab[1]).title + '</h2><p>' + (genInterconnections[id] || '') + '</p>';
+    });
+    choose('exp-tech-accel');
+  }
+
+  // the registers, a row of them at a time, as the map lays them out
+  var REGISTER_ROWS = [['Game-Theoretic', 'Systems-Theoretic'], ['Behavioural-Economic', 'Techno-Economic'], ['Cultural-Psychological'], ['Ontological-Phenomenological', 'Mytho-Poetic']];
+
+  function generativeRegisters() {
+    var view = document.getElementById('view-registers');
+    var groups = {};
+    genCategoryGroups.forEach(function (g) { groups[g.label] = g; });
+    var W = 208, H = 92, PITCH = 224, GAP = 56, ROW = 172, inner = '', y = 64;
+    REGISTER_ROWS.forEach(function (row) {
+      var total = row.reduce(function (n, l) { return n + groups[l].ids.length * PITCH - (PITCH - W); }, 0) + GAP * (row.length - 1);
+      var x = (1200 - total) / 2;
+      row.forEach(function (label) {
+        var g = groups[label], width = g.ids.length * PITCH - (PITCH - W);
+        inner += '<rect class="dg-lane" x="' + (x - 14) + '" y="' + (y - 34) + '" width="' + (width + 28) + '" height="' + (H + 50) + '" rx="16"/>';
+        inner += '<text class="dg-small" x="' + x + '" y="' + (y - 14) + '" font-size="13">' + label + '</text>';
+        g.ids.forEach(function (id, i) { inner += boxSvg(id, x + i * PITCH + W / 2, y + 12 + H / 2, W, H, concept(id).shortTitle || concept(id).title, 16, 22); });
+        x += width + GAP;
+      });
+      y += ROW;
+    });
+    var root = svg(view.querySelector('.dg-figure'), '0 10 1200 ' + (y - 40), inner);
+    var out = panel(view);
+    var choose = selectable(root, function (id) {
+      var reg = genCategoryGroups.filter(function (g) { return g.ids.indexOf(id) >= 0; })[0];
+      conceptPanel(out, id, reg ? reg.label + ' register' : 'Generative dynamic');
+    });
+    choose('multipolar-traps');
+  }
+
+  // ---- III. the attractor states ----------------------------------------
+
+  function attractorTrajectories() {
+    var view = document.getElementById('view-trajectories');
+    var sx = 500, sy = 720;
+    var ends = [
+      { id: 'attr-1', x: 80, y: 300, title: 'Decentralised Destruction', sub: 'The First Attractor' },
+      { id: 'attr-3', x: 500, y: 130, title: 'Autopoietic Alignment', sub: 'The Third Attractor' },
+      { id: 'attr-2', x: 920, y: 300, title: 'Centralised Control', sub: 'The Second Attractor' }
+    ];
+    var inner = ends.map(function (e) {
+      return edgeSvg(e.id, sx, sy, e.x, e.y, [[0.5, 1], [1, 1]], e.sub + ': ' + e.title) +
+        '<text class="dg-label" x="' + e.x + '" y="' + (e.y - 62) + '" font-size="27" text-anchor="middle">' + e.title + '</text>' +
+        '<text class="dg-small" x="' + e.x + '" y="' + (e.y - 30) + '" font-size="15" text-anchor="middle">' + e.sub + '</text>';
+    }).join('');
+    inner += '<g class="dg-node" data-id="world-system" tabindex="0" role="button" aria-label="The World-System">' +
+      '<circle class="dg-dot" cx="' + sx + '" cy="' + sy + '" r="13"/><circle cx="' + sx + '" cy="' + sy + '" r="36" fill="transparent"/>' +
+      '<text class="dg-label" x="' + sx + '" y="' + (sy + 52) + '" font-size="24" text-anchor="middle">The World-System</text></g>';
+    var root = svg(view.querySelector('.dg-figure'), '-120 40 1240 760', inner);
+    var out = panel(view);
+    var choose = selectable(root, function (id) {
+      var d = attractorData[id];
+      out.innerHTML = '<p class="dg-eyebrow">' + (id === 'world-system' ? 'The starting point' : 'Trajectory') + '</p><h2>' + d.title + '</h2><p>' + d.desc + '</p>' + list(d.points);
+    });
+    choose('world-system');
+  }
+
+  function attractorMatrix() {
+    var view = document.getElementById('view-matrix');
+    var cells = view.querySelectorAll('.dg-cell');
+    var out = panel(view);
+    function pick(cell) {
+      cells.forEach(function (c) { c.setAttribute('aria-pressed', c === cell ? 'true' : 'false'); });
+      var d = attrMatrixData[cell.getAttribute('data-id')];
+      out.innerHTML = '<p class="dg-eyebrow">' + cell.querySelector('small').textContent + '</p><h2>' + d.title + '</h2><p>' + d.desc + '</p>' + list(d.points);
+    }
+    cells.forEach(function (c) { c.addEventListener('click', function () { pick(c); }); });
+    pick(cells[0]);
+  }
+
+  function attractorInterconnections() {
+    var view = document.getElementById('view-interconnections');
+    var cx = 500, cy = 470, R = 340;
+    var nodes = [
+      { id: 'alignment', label: 'Protopia', full: 'Autopoietic Alignment', ang: -Math.PI / 2 },
+      { id: 'control', label: 'Dystopias', full: 'Centralised Control', ang: Math.PI / 6 },
+      { id: 'destruction', label: 'Catastrophes', full: 'Decentralised Destruction', ang: 5 * Math.PI / 6 }
+    ];
+    var byId = {};
+    nodes.forEach(function (n) { n.x = cx + R * Math.cos(n.ang); n.y = cy + R * Math.sin(n.ang); byId[n.id] = n; });
+    var inner = Object.keys(attrInterconnections).map(function (k) {
+      var ab = k.split('-'), A = byId[ab[0]], B = byId[ab[1]];
+      return edgeSvg(k, A.x, A.y, B.x, B.y, [[0.4, -1], [0.6, 1]], A.label + ' and ' + B.label);
+    }).join('');
+    inner += nodes.map(function (n) {
+      var below = n.ang > 0;
+      return '<g class="dg-node" data-id="' + n.id + '"><circle class="dg-dot" cx="' + n.x + '" cy="' + n.y + '" r="13"/>' +
+        '<text class="dg-label" x="' + n.x + '" y="' + (n.y + (below ? 52 : -60)) + '" font-size="28" text-anchor="middle">' + n.label + '</text>' +
+        '<text class="dg-small" x="' + n.x + '" y="' + (n.y + (below ? 82 : -30)) + '" font-size="14" text-anchor="middle">' + n.full + '</text></g>';
+    }).join('');
+    var root = svg(view.querySelector('.dg-figure'), '80 40 840 690', inner);
+    root.querySelectorAll('.dg-node').forEach(function (n) { n.style.pointerEvents = 'none'; });
+    var out = panel(view);
+    var choose = selectable(root, function (id) {
+      var ab = id.split('-'), A = byId[ab[0]], B = byId[ab[1]], x = attrInterconnections[id];
+      out.innerHTML = '<p class="dg-eyebrow">Interaction</p><h2>' + A.label + ' ⇄ ' + B.label + '</h2>' +
+        '<div class="dg-pair"><div><h3>' + A.label + ' → ' + B.label + '</h3>' + list(x.a1) + '</div>' +
+        '<div><h3>' + B.label + ' → ' + A.label + '</h3>' + list(x.a2) + '</div></div>';
+    });
+    choose('destruction-control');
+  }
+
+  // ---- the page ---------------------------------------------------------
+
+  if (page === 'problem-complex') problemComplex();
+  if (page === 'generative-dynamics') { generativeChains(); generativeRegisters(); }
+  if (page === 'attractor-states') { attractorTrajectories(); attractorMatrix(); attractorInterconnections(); }
+  tabs();
+})();

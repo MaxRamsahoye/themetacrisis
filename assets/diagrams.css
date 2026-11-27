@@ -1,0 +1,318 @@
+/* The diagram pages: the article's three parts drawn as interactive
+   diagrams, after themetacrisismap. Shares the site's colours (site.css):
+   lines in the ink, the selected line or box in the accent crimson. */
+
+body.diagram-page {
+  --dg-ink: var(--canvas-ink);
+  --dg-line: color-mix(in srgb, var(--canvas-ink) 28%, var(--canvas-bg));
+  --dg-faint: color-mix(in srgb, var(--canvas-ink) 7%, var(--canvas-bg));
+  --dg-accent: var(--link-blue);
+  --dg-accent-tint: color-mix(in srgb, var(--link-blue) 10%, var(--canvas-bg));
+  background: var(--canvas-bg);
+  color: var(--canvas-ink);
+}
+
+.dg-main {
+  box-sizing: border-box;
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  padding: 132px 40px 120px;
+}
+
+.dg-kicker {
+  margin: 0 0 14px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dg-accent);
+}
+
+.dg-kicker a { color: inherit; text-decoration: none; }
+.dg-kicker a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.dg-title {
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-size: clamp(40px, 6vw, 60px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.dg-lede {
+  max-width: 760px;
+  margin: 0 0 36px;
+  font-family: var(--serif);
+  font-size: clamp(20px, 0.485vw + 14.3px, 23px);
+  line-height: 1.35;
+}
+
+.dg-lede a, .dg-panel a, .dg-cards a { color: var(--dg-accent); }
+
+/* tabs between the views of a diagram */
+.dg-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0 0 28px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--dg-line);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 14px;
+}
+
+.dg-tab {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.dg-tab:hover { color: var(--canvas-ink); }
+.dg-tab[aria-selected="true"] { color: var(--dg-accent); font-weight: 500; }
+
+.dg-view[hidden] { display: none; }
+
+.dg-hint {
+  margin: 0 0 8px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* the drawing itself; a wide one scrolls sideways on a phone rather than
+   shrinking its type out of reach */
+.dg-figure {
+  margin: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dg-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.dg-figure.dg-wide svg { min-width: 760px; }
+
+.dg-figure text { fill: var(--dg-ink); }
+.dg-figure .dg-label { font-weight: 500; }
+.dg-figure .dg-small { fill: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* lines, and the wide invisible stroke that makes them easy to pick */
+.dg-edge { cursor: pointer; }
+.dg-edge .dg-stroke { stroke: var(--dg-line); stroke-width: 2; fill: none; transition: stroke 0.25s ease, stroke-width 0.25s ease; }
+.dg-edge .dg-arrow { stroke: var(--dg-line); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.25s ease; }
+.dg-edge .dg-hit { stroke: transparent; stroke-width: 28; fill: none; pointer-events: stroke; }
+.dg-edge:hover .dg-stroke, .dg-edge:hover .dg-arrow { stroke: var(--canvas-ink); }
+.dg-edge.is-on .dg-stroke, .dg-edge.is-on .dg-arrow { stroke: var(--dg-accent); stroke-width: 3.5; }
+.dg-edge.is-near .dg-stroke { stroke: color-mix(in srgb, var(--dg-accent) 55%, var(--canvas-bg)); }
+
+/* nodes: a point with a label, or a box */
+.dg-node { cursor: pointer; }
+.dg-node .dg-dot { fill: var(--canvas-bg); stroke: var(--canvas-ink); stroke-width: 3; transition: fill 0.25s ease, stroke 0.25s ease; }
+.dg-node:hover .dg-dot { stroke: var(--dg-accent); }
+.dg-node.is-on .dg-dot { fill: var(--dg-accent); stroke: var(--dg-accent); }
+.dg-node .dg-box { fill: var(--canvas-bg); stroke: var(--dg-line); stroke-width: 1.5; transition: fill 0.25s ease, stroke 0.25s ease; }
+.dg-node:hover .dg-box { stroke: var(--canvas-ink); }
+.dg-node.is-on .dg-box { fill: var(--dg-accent-tint); stroke: var(--dg-accent); stroke-width: 2.5; }
+.dg-node.is-on text.dg-label { fill: var(--dg-accent); }
+.dg-lane { fill: var(--dg-faint); stroke: none; }
+.dg-node:focus-visible { outline: none; }
+.dg-node:focus-visible .dg-box, .dg-node:focus-visible .dg-dot, .dg-edge:focus-visible .dg-stroke { stroke: var(--dg-accent); }
+
+/* what a selected line or node says, beneath the drawing */
+.dg-panel {
+  max-width: 760px;
+  margin: 28px 0 0;
+  min-height: 160px;
+}
+
+.dg-panel h2 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.dg-panel .dg-eyebrow {
+  margin: 0 0 8px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dg-accent);
+}
+
+.dg-panel p, .dg-panel li {
+  font-family: var(--serif);
+  font-size: clamp(19px, 0.485vw + 13.3px, 21px);
+  line-height: 1.38;
+}
+
+.dg-panel p { margin: 0 0 14px; }
+
+.dg-panel ul {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.dg-panel li {
+  margin: 0 0 10px;
+  padding-left: 1.3em;
+  text-indent: -1.3em;
+}
+
+.dg-panel li::before { content: '\2014\00a0\00a0'; }
+
+.dg-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 40px;
+  max-width: 960px;
+}
+
+.dg-pair h3 {
+  margin: 10px 0 8px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dg-pair .dg-good h3 { color: var(--muted); }
+
+@media (max-width: 760px) {
+  .dg-pair { grid-template-columns: 1fr; }
+}
+
+/* the matrix of attractor states */
+.dg-matrix {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.7fr) 1fr 1fr;
+  gap: 10px;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.dg-matrix .dg-head {
+  display: flex;
+  align-items: flex-end;
+  padding: 6px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dg-matrix .dg-head.dg-row { align-items: center; }
+
+.dg-cell {
+  min-height: 140px;
+  padding: 18px;
+  border: 1.5px solid var(--dg-line);
+  border-radius: 10px;
+  background: var(--canvas-bg);
+  color: var(--canvas-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.dg-cell:hover { border-color: var(--canvas-ink); }
+.dg-cell[aria-pressed="true"] { border-color: var(--dg-accent); background: var(--dg-accent-tint); }
+.dg-cell small { display: block; margin-bottom: 8px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dg-accent); }
+.dg-cell span { font-family: var(--serif); font-size: 26px; line-height: 1.1; }
+
+@media (max-width: 600px) {
+  .dg-matrix { grid-template-columns: 1fr 1fr; }
+  .dg-matrix .dg-corner, .dg-matrix .dg-head.dg-row { display: none; }
+  .dg-cell span { font-size: 21px; }
+}
+
+/* previous and next diagram, and back to the article */
+.dg-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 80px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--dg-line);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 14px;
+}
+
+.dg-pager a { color: var(--canvas-ink); text-decoration: none; }
+.dg-pager a:hover { color: var(--dg-accent); }
+.dg-pager small { display: block; color: var(--muted); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.dg-pager .dg-next { text-align: right; margin-left: auto; }
+
+/* the index of diagrams */
+.dg-cards {
+  display: grid;
+  gap: 0;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--dg-line);
+}
+
+.dg-cards li { border-bottom: 1px solid var(--dg-line); }
+
+.dg-card {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 32px;
+  align-items: center;
+  padding: 28px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.dg-cards .dg-card { color: inherit; }
+.dg-card svg { width: 120px; height: 104px; overflow: visible; }
+.dg-card svg * { vector-effect: non-scaling-stroke; }
+.dg-card .dg-ic-line { stroke: var(--dg-line); stroke-width: 1.5; fill: none; }
+.dg-card .dg-ic-ink { stroke: var(--canvas-ink); stroke-width: 2; fill: var(--canvas-bg); }
+.dg-card .dg-ic-accent { stroke: var(--dg-accent); stroke-width: 2.5; fill: none; }
+.dg-card .dg-ic-fill { fill: var(--dg-faint); stroke: var(--dg-line); stroke-width: 1.2; }
+.dg-card h2 { margin: 0 0 6px; font-family: var(--serif); font-size: 32px; font-weight: 400; font-style: italic; transition: color 0.2s ease; }
+.dg-card p { margin: 0; font-family: var(--serif); font-size: 20px; line-height: 1.35; }
+.dg-card:hover h2 { color: var(--dg-accent); }
+.dg-card small { display: block; margin-bottom: 6px; font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dg-accent); }
+
+.dg-source {
+  margin: 40px 0 0;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.dg-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+@media (max-width: 900px) {
+  .dg-main { padding: 104px 24px 96px; }
+}
+
+@media (max-width: 600px) {
+  .dg-main { padding: 92px 16px 80px; }
+  .dg-card { grid-template-columns: 72px 1fr; gap: 18px; }
+  .dg-card svg { width: 72px; height: 64px; }
+  .dg-card h2 { font-size: 26px; }
+  .dg-card p { font-size: 18px; }
+}

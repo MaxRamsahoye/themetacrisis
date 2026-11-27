@@ -424,7 +424,7 @@
       transform: translate(1px, -1px);
     }
 
-    /* hamburger: left of the theme toggle, opens the Pages menu */
+    /* the diagrams: left of the theme toggle, opens the Diagrams pages */
     .menu-btn {
       display: flex;
       color: var(--muted);
@@ -2554,6 +2554,16 @@
       </svg>
       <span class="ctl-note" aria-live="polite">Copy email</span>
     </button>
+    <a class="menu-btn" href="diagrams/" aria-label="Diagrams">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 4 20 18H4Z"/>
+        <circle cx="12" cy="4" r="1.6" fill="currentColor"/>
+        <circle cx="20" cy="18" r="1.6" fill="currentColor"/>
+        <circle cx="4" cy="18" r="1.6" fill="currentColor"/>
+        <path d="M12 4v9.5M4 18l8-4.5 8 4.5"/>
+      </svg>
+      <span class="ctl-note" aria-hidden="true">Diagrams <kbd>M</kbd></span>
+    </a>
     <button class="theme-toggle" type="button" aria-label="Toggle theme">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
         <circle cx="12" cy="12" r="4.5"/>
@@ -2755,6 +2765,8 @@
               <p>What makes these a complex rather than a list is that they compound one another. Ecological stress drives migration and resource conflict; conflict drives arms races in dangerous technology; a degraded information ecology makes every other problem harder to perceive and to coordinate around; and economic fragility makes every transition harder to afford. The attempt to solve each in isolation tends to worsen the others: a solution in one domain exports its costs, as new problems, into the rest.</p>
 
               <p>The complex also has a temporal dimension. Its crises are not only present conditions but <em>critical trajectories</em> &ndash; curves of emissions, compute, debt and armament whose direction matters more than their current value &ndash; and these trajectories terminate in <em>catastrophic risks</em>: events that would kill a large fraction of humanity or devastate civilisation, and, at the limit, <a href="https://maxramsahoye.github.io/civilisationtheory/#existential-risk" target="_blank" rel="noopener">existential risks</a> that threaten its extinction or the permanent curtailment of its potential (Bostrom). Toby Ord&rsquo;s <em>The Precipice</em> (2020) puts the chance of existential catastrophe this century at around one in six. Existential risk studies usually treats these hazards one by one; seen through the metacrisis, they appear instead as emergent outcomes of shared underlying dynamics. That is the step from the problem complex to its generators.</p>
+              <p class="see-also"><em>See also</em> the diagram: <a href="diagrams/problem-complex/"><em>Problem Complex</em></a>.</p>
+
             </section>
 
             <section id="generative-dynamics" class="divided">
@@ -2839,6 +2851,8 @@
               </ul>
 
               <p>Causal primacy, then, is not transcendent but contingent and contextual. The structures differ in timescale and inertia &ndash; evolved psychology changes over millennia, culture over generations, political economy over decades, technology over years or months &ndash; and individual and collective agency matter most at moments of instability and phase transition. What is critical is not which structure is most fundamental, but which is the binding constraint or leverage point in a given situation and on a given timescale. A response confined to one structure &ndash; inner development alone, institutional reform alone, technological fixes alone &ndash; is itself a form of isolated problem-solving, and so reproduces the generator function it means to escape.</p>
+              <p class="see-also"><em>See also</em> the diagram: <a href="diagrams/generative-dynamics/"><em>Generative Dynamics</em></a>.</p>
+
             </section>
 
             <section id="attractor-states" class="divided">
@@ -2886,6 +2900,8 @@
               <p>The criteria answer the generative dynamics point by point. Where the multipolar trap decouples the incentive of each agent from the well-being of the others and the commons, alignment recouples them; where complicated, extractive systems replace self-organising ones, a viable civilisation must be compatible with the living systems it depends on; and where the wisdom gap widens, sensemaking and choicemaking must keep pace with power. The third attractor must also be evolutionarily stable &ndash; able to withstand defection and resist rival strategies rather than relying on universal goodwill &ndash; or it will be displaced by the very dynamics it sets out to overcome. Its premise is that the few willing to risk catastrophe are not a fixed quantity but a product of social conditions: since most people have no wish to destroy civilisation, the conditions that make this so can in principle be identified and extended to everyone.</p>
 
               <p class="see-also"><em>See also</em> <a href="https://globalmaximum.substack.com/p/still-in-search-of-the-third-attractor" target="_blank" rel="noopener">Still <em>In Search of the Third Attractor?</em></a></p>
+              <p class="see-also"><em>See also</em> the diagram: <a href="diagrams/attractor-states/"><em>Attractor States</em></a>.</p>
+
             </section>
 
             <section id="responding" class="divided">
@@ -3654,6 +3670,17 @@
       }
 
       themeToggle.addEventListener('click', toggleTheme);
+
+      // m opens the diagrams, as the button does
+      var menuBtn = document.querySelector('.menu-btn');
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'm' && e.key !== 'M') return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        var tag = document.activeElement && document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || (document.activeElement && document.activeElement.isContentEditable)) return;
+        flashHover(menuBtn);
+        menuBtn.click();
+      });
 
       document.addEventListener('keydown', function (e) {
         if (e.key !== 't' && e.key !== 'T') return;
