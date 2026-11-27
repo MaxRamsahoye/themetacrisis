@@ -110,7 +110,7 @@
   var VIEWS = {
     'overview-main': { title: 'Diagrams', slug: '', desc: OVERVIEW_DESC },
     'problem-main': { section: 'view-network', title: 'Problem Complex', slug: 'problem-complex', wideDesc: true,
-      desc: 'What makes the crises of the metacrisis a complex rather than a list is that they compound one another. Each line joins two of the <a href="../#six-domains">six domains</a>: select one to see the crises each drives in the other, and the possibilities that run the other way; select a domain to see its lines.' },
+      desc: 'What makes the crises of the metacrisis a complex rather than a list is that they compound one another. Each line joins two of the <a href="../#problem-complex">six domains</a>: select one to see the crises each drives in the other, and the possibilities that run the other way; select a domain to see its lines.' },
     'generative-main': { section: 'view-chains', title: 'Generative Dynamics: Chains', slug: 'generative-dynamics',
       desc: 'The <a href="../#generative-dynamics">generative dynamics</a> as chains: three emergent civilisational patterns running down through geopolitics and economics, game, systems and evolutionary theory, to their ontological roots.' },
     'generative-verticals-alt': { section: 'view-verticals', title: 'Generative Dynamics: Verticals', slug: 'generative-dynamics-verticals',
