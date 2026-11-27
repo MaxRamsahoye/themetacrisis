@@ -1,0 +1,167 @@
+#!/usr/bin/env node
+// Render the article as The Metacrisis.pdf (named after the
+// article, so that it saves under its title however the browser fetches it),
+// the file the PDF icon on the Article page downloads.
+//
+// Usage (from the repository root): node tools/make-pdf.js
+// Needs Playwright (NODE_PATH=$(npm root -g) where it is installed globally)
+// and a Chromium (PLAYWRIGHT_BROWSERS_PATH, or CHROMIUM=/path/to/chromium).
+//
+// The article's header and sections are lifted out of index.html into a
+// plain document set for print: one column, the site's typefaces, no bands,
+// buttons or menus, the site's name and page numbers in the margins. Run it again whenever the
+// article changes (after each sync from the Live doc).
+const path = require('path');
+const { chromium } = require('playwright');
+
+const ROOT = path.resolve(__dirname, '..');
+const OUT = path.join(ROOT, 'The Metacrisis.pdf');
+
+const CSS = `
+  @font-face { font-family: 'ET Bembo'; src: url('fonts/ETBembo-RomanOSF.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+  @font-face { font-family: 'ET Bembo'; src: url('fonts/ETBembo-SemiBoldOSF.woff2') format('woff2'); font-weight: 600; font-style: normal; }
+  @font-face { font-family: 'ET Bembo'; src: url('fonts/et-book-bold-line-figures.woff') format('woff'); font-weight: 700; font-style: normal; }
+  @font-face { font-family: 'ET Bembo'; src: url('fonts/ETBembo-DisplayItalic.woff2') format('woff2'); font-weight: 400; font-style: italic; }
+  /* the site's name and page numbers in the page margins, in IBM Plex as
+     on the site; on the first page its name in the top right corner too */
+  /* (no side margins, so that the rules can run edge to edge: the text is
+     set in by the body's own padding instead, and the margin type by its) */
+  @page {
+    size: A4;
+    margin: 24mm 0 22mm;
+    @bottom-left { content: 'themetacrisis'; padding-left: 24mm; font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; color: #167e49; vertical-align: middle; }
+    @bottom-right { content: counter(page); padding-right: 24mm; font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; color: #777; vertical-align: middle; }
+  }
+  @page :first {
+    @top-right { content: 'The\\A Metacrisis'; white-space: pre; font-family: 'IBM Plex Sans', sans-serif; font-weight: 500; font-size: 10pt; line-height: 1.15; letter-spacing: 0.06em; text-transform: uppercase; text-align: right; vertical-align: bottom; padding-bottom: 2mm; padding-right: 24mm; color: #000; }
+  }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; padding: 0 24mm; font-family: 'ET Bembo', Georgia, serif; font-size: 13.5pt; line-height: 1.42; color: #000; }
+  a { color: #167e49; text-decoration: none; }
+  .amp { font-style: normal; }
+  /* the title on a page of its own, a little below the middle */
+  .title-page { padding-top: 92mm; break-after: page; }
+  /* set as on the site, in proportion: the author in grey IBM Plex, the
+     title in Inter Bold (its second line the width of the text), the
+     subtitle in semibold ET Bembo */
+  .author { margin: 0 0 18pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 10pt; color: #8c8c8c; }
+  .author a { color: inherit; }
+  h1 { margin: 0 0 14pt; font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: -0.02em; font-size: 29pt; line-height: 1.08; }
+  h1 .title-line { display: block; white-space: nowrap; }
+  .subtitle { margin: 0; font-weight: 600; font-size: 14.5pt; line-height: 1.3; }
+  section { margin: 0 0 8pt; }
+  /* the rule above each part: in the link green, edge to edge */
+  section.divided { position: relative; margin-top: 22pt; padding-top: 22pt; }
+  section.divided::before { content: ''; position: absolute; top: 0; left: -24mm; right: -24mm; height: 1.5pt; background: #167e49; }
+  section.divided > h2:first-child { margin-top: 0; }
+  h2 { margin: 28pt 0 9pt; font-size: 20pt; font-weight: 600; line-height: 1.2; break-after: avoid; }
+  /* the top-level headings (the parts) in ET Bembo's true italic */
+  body > section > h2 { font-style: italic; font-weight: 400; font-synthesis: none; -webkit-text-stroke: 0.45pt currentColor; }
+  h3 { margin: 20pt 0 7pt; font-size: 15.5pt; font-weight: 600; font-style: normal; break-after: avoid; }
+  h4, h5 { margin: 16pt 0 5pt; font-size: 13.5pt; font-weight: 600; break-after: avoid; }
+  /* within a frame, as on the site: a small IBM Plex label, then italic */
+  h4 { margin: 18pt 0 7pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+  h5 { margin: 14pt 0 4pt; font-size: 13.5pt; font-weight: 400; font-style: italic; }
+  h4 + h5 { margin-top: 8pt; }
+  strong, strong a { font-weight: 700; }
+  p { margin: 0 0 9pt; orphans: 3; widows: 3; }
+  /* the sections in the site's band (the Overview, Structure and Contents)
+     together on a page of their own in its midnight green, edge to edge,
+     their text centred on the page */
+  @page band { margin: 0; background: #0a2d1b; @bottom-left { content: none; } @bottom-right { content: none; } }
+  .band-page {
+    page: band; break-before: page; break-inside: avoid;
+    box-sizing: border-box; min-height: 296.5mm; margin: 0 -24mm; padding: 18mm 24mm;
+    display: flex; flex-direction: column; justify-content: center;
+    background: #0a2d1b; color: #fbf6ec;
+  }
+  .band-page a { color: inherit; text-decoration: underline; text-underline-offset: 2pt; }
+  /* a little smaller than the article's text, so that the Overview keeps to its page */
+  .band-page { font-size: 11.5pt; line-height: 1.36; }
+  .band-page h2 { font-size: 17pt; }
+  .band-page section + section { margin-top: 20pt; }
+  .band-page h2 { margin-top: 0; }
+  .band-page p + h2 { margin-top: 14pt; }
+  .band-page section > :last-child { margin-bottom: 0; }
+  /* the darker band of the site (Structure): edge to edge across its page, in
+     the darker shade of the midnight green */
+  .band-page section.band-alt { margin: 0 -24mm; padding: 11mm 24mm; background: #092617; }
+  /* first on its page, it runs up to the top edge: the top of the page, not
+     a band across it, and what follows sits below it rather than centred */
+  .band-page:has(> section.band-alt:first-child) { justify-content: flex-start; }
+  .band-page > section.band-alt:first-child { margin-top: -24mm; padding-top: 30mm; padding-bottom: 20mm; }
+  .band-page section.band-alt + section { margin-top: 26pt; }
+  /* the article proper starts on a page of its own */
+  .article-start { break-before: page; }
+  .article-start > h2:first-child { margin-top: 0; }
+  .overview-keywords { margin-top: 26pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 9pt; letter-spacing: 0.02em; }
+  ul { margin: 6pt 0 10pt; padding: 0; list-style: none; }
+  li { margin: 0 0 4pt; padding-left: 1.3em; text-indent: -1.3em; }
+  .live-list > li::before { content: '\\2014\\00a0\\00a0'; }
+  .live-sub { margin: 4pt 0 0; }
+  .live-sub li::before { content: '\\25CB\\00a0\\00a0'; font-size: 0.75em; vertical-align: 0.1em; }
+  #contents .live-list:not(.live-sub) { font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5pt; }
+  /* the Contents in three columns, a group to each, as on the site */
+  #contents .live-list:not(.live-sub) { columns: 3; column-gap: 8mm; }
+  #contents .live-list:not(.live-sub) > li { break-inside: avoid; }
+  #contents .live-sub { font-size: 9pt; }
+  hr { border: 0; border-top: 0.75pt solid #999; margin: 16pt 0; }
+  /* See also lines in IBM Plex Sans */
+  p.see-also { font-family: 'IBM Plex Sans', sans-serif; font-size: 10pt; }
+  /* numbered definitions (I, II): the numeral in the left margin */
+  p.definition { position: relative; }
+  p.definition::before { content: attr(data-num); position: absolute; top: 0.3em; right: calc(100% + 9pt); font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; font-weight: 500; letter-spacing: 0.08em; color: #167e49; }
+  /* quotations set in, with a rule down the left */
+  blockquote { margin: 10pt 0 12pt; padding-left: 14pt; border-left: 1pt solid #000; font-size: 12pt; }
+  blockquote p:last-child { margin-bottom: 0; }
+  blockquote .quote-source { display: block; margin-top: 5pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; color: #555; }
+`;
+
+(async () => {
+  const exe = process.env.CHROMIUM || (process.env.PLAYWRIGHT_BROWSERS_PATH ? path.join(process.env.PLAYWRIGHT_BROWSERS_PATH, 'chromium') : undefined);
+  const browser = await chromium.launch(exe ? { executablePath: exe } : {});
+  const page = await browser.newPage();
+  // read the article out of the page as it is written, before any script runs
+  await page.goto('file://' + path.join(ROOT, 'index.html'), { waitUntil: 'domcontentloaded' });
+  const parts = await page.evaluate(() => {
+    const q = (s) => document.querySelector(s);
+    const body = q('.article-body').cloneNode(true);
+    body.querySelectorAll('button, .sidenote, .sidenote-label').forEach((n) => n.remove());
+    // headings lose their self-links, keeping their text
+    body.querySelectorAll('.heading-link').forEach((a) => a.replaceWith(...a.childNodes));
+    const sections = Array.from(body.children);
+    // the sections in the Overview's band, kept together as the lead-in
+    let n = 0;
+    while (n < sections.length && (sections[n].id === 'overview' || sections[n].classList.contains('in-band'))) n++;
+    const html = (els) => els.map((e) => e.outerHTML).join('\n');
+    const title = q('.article-title').cloneNode(true);
+    title.querySelectorAll('.heading-link').forEach((a) => a.replaceWith(...a.childNodes));
+    return {
+      author: q('.article-author').innerHTML,
+      title: title.innerHTML,
+      titleText: q('.article-title').textContent.replace(/\s+/g, ' ').trim(),
+      subtitle: q('.article-subtitle').innerHTML,
+      // the Overview and the sections after it in the band, on one page
+      bandPages: n ? [html(sections.slice(0, n))] : [],
+      rest: html(sections.slice(n)),
+    };
+  });
+  const doc = '<!doctype html><html><head><meta charset="utf-8"><base href="file://' + ROOT + '/">' +
+    '<title>' + parts.titleText + '</title>' +
+    '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@700&display=swap" rel="stylesheet">' +
+    '<style>' + CSS + '</style></head><body>' +
+    '<div class="title-page"><p class="author">' + parts.author + '</p><h1>' + parts.title + '</h1><p class="subtitle">' + parts.subtitle + '</p></div>' +
+    parts.bandPages.map((h) => '<div class="band-page">' + h + '</div>').join('') +
+    parts.rest.replace('<section', '<section class="article-start"') + '</body></html>';
+  await page.setContent(doc, { waitUntil: 'load', timeout: 20000 }).catch(() => page.setContent(doc, { waitUntil: 'domcontentloaded' }));
+  // the margins' type is not in the page itself, so load it by name
+  await page.evaluate(() => Promise.all(['400 8pt "IBM Plex Sans"', '500 10pt "IBM Plex Sans"', '700 29pt "Inter"'].map((f) => document.fonts.load(f))).then(() => document.fonts.ready));
+  await page.pdf({
+    path: OUT,
+    format: 'A4',
+    preferCSSPageSize: true,
+    printBackground: true,
+  });
+  await browser.close();
+  console.log('Wrote ' + path.relative(ROOT, OUT));
+})().catch((e) => { console.error(e); process.exit(1); });
