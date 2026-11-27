@@ -70,6 +70,9 @@ body.diagram-page {
 /* the attractors' interconnections: a triangle of three, drawn smaller */
 #view-interconnections .dg-figure svg { max-width: 560px; margin: 0 auto; }
 
+/* the problem complex's hexagon, drawn smaller too */
+#view-network .dg-figure svg { max-width: 680px; margin: 0 auto; }
+
 .dg-figure text { fill: var(--dg-ink); }
 .dg-figure .dg-label { font-weight: 500; }
 .dg-figure .dg-small { fill: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }

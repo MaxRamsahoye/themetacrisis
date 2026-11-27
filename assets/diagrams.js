@@ -251,7 +251,7 @@
       return '<g class="dg-node" data-id="' + d.id + '" tabindex="0" role="button" aria-label="' + d.label + '">' +
         '<circle class="dg-dot" cx="' + d.x + '" cy="' + d.y + '" r="13"/>' +
         '<circle cx="' + d.x + '" cy="' + d.y + '" r="34" fill="transparent"/>' +
-        '<text class="dg-label" x="' + (anchor === 'middle' ? d.x : d.x + (anchor === 'start' ? 34 : -34)) + '" y="' + ly + '" font-size="30" text-anchor="' + anchor + '" dominant-baseline="middle">' + d.label + '</text></g>';
+        '<text class="dg-label" x="' + (anchor === 'middle' ? d.x : d.x + (anchor === 'start' ? 34 : -34)) + '" y="' + ly + '" font-size="36" text-anchor="' + anchor + '" dominant-baseline="middle">' + d.label + '</text></g>';
     }).join('');
     var root = svg(view.querySelector('.dg-figure'), '-150 0 1300 1000', '<g>' + edges + '</g><g>' + nodes + '</g>');
     var out = panel(view);
