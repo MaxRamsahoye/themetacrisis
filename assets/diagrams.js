@@ -265,6 +265,71 @@
     choose('multipolar-traps');
   }
 
+  // the verticals: one generative dynamic (or the conditions of an outcome)
+  // as tiers, its root at the bottom and what it gives rise to above;
+  // the lines carry it upwards, through a bus between each pair of tiers
+  var VERTICALS = [
+    { key: 'mpt', name: 'The Multi-Polar Trap', tiers: function () { return genVerticals.mpt; },
+      hint: 'From structural separation at the root, through the multipolar trap and its races, to the planetary multiplier of exponential techno-economic development.' },
+    { key: 'nmo', name: 'Narrow Metric Optimisation', tiers: function () { return genVerticals.nmo; },
+      hint: 'From isolated problem-solving, through narrow metric optimisation and its instantiations across institutions, to perverse incentives and negative externalities.' },
+    { key: 'risk', name: 'Conditions of Existential Risk', tiers: function () { return genConditionsDiagrams['existential-risk']; },
+      hint: 'The generative conditions of existential risk, read from the bottom up: from scarcity and divergence, through the dynamics and structure they produce, to self-termination.' },
+    { key: 'flourishing', name: 'Conditions of Existential Flourishing', tiers: function () { return genConditionsDiagrams['existential-flourishing']; },
+      hint: 'Their inverse: from post-scarcity and cultural convergence, through the dynamics and structure they make possible, to existential security and flourishing.' }
+  ];
+
+  function drawVertical(fig, out, v) {
+    var tiers = v.tiers();
+    var X0 = 230, X1 = 1180, BH = 96, PITCH = 176, GAP = 16, top = 40;
+    var rows = tiers.map(function (t, i) {
+      var n = t.boxes.length, w = Math.min(320, (X1 - X0 - GAP * (n - 1)) / n);
+      var span = n * w + GAP * (n - 1), x = X0 + (X1 - X0 - span) / 2;
+      return { tier: t, y: top + i * PITCH + BH / 2, w: w, xs: t.boxes.map(function (b, j) { return x + j * (w + GAP) + w / 2; }) };
+    });
+    var lines = '', labels = '', nodes = '';
+    rows.forEach(function (r, i) {
+      labels += textBlock(105, r.y, wrap(r.tier.label, 18), 13, 'dg-small', 17);
+      var size = r.w < 170 ? 14 : 17, chars = Math.max(12, Math.floor(r.w / (size * 0.56)));
+      r.tier.boxes.forEach(function (b, j) { nodes += boxSvg(v.key + '-' + i + '-' + j, r.xs[j], r.y, r.w, BH, b.title, size, chars); });
+      var below = rows[i + 1];
+      if (!below) return;
+      // from each box below up to a bus, and from the bus up into each box above
+      var yTop = r.y + BH / 2, yBot = below.y - BH / 2, yBus = (yTop + yBot) / 2;
+      var xsAll = r.xs.concat(below.xs);
+      below.xs.forEach(function (x) { lines += '<line class="dg-wire" x1="' + x + '" y1="' + yBot + '" x2="' + x + '" y2="' + yBus + '"/>'; });
+      if (xsAll.length > 2 || r.xs[0] !== below.xs[0]) lines += '<line class="dg-wire" x1="' + Math.min.apply(null, xsAll) + '" y1="' + yBus + '" x2="' + Math.max.apply(null, xsAll) + '" y2="' + yBus + '"/>';
+      r.xs.forEach(function (x) {
+        lines += '<line class="dg-wire" x1="' + x + '" y1="' + yBus + '" x2="' + x + '" y2="' + (yTop + 3) + '"/>' +
+          '<polyline class="dg-wire" points="' + chevron(x, yTop + 2, 0, -1, 8) + '"/>';
+      });
+    });
+    var h = top + rows.length * PITCH - (PITCH - BH) + 30;
+    var root = svg(fig, '0 0 1200 ' + h, '<g>' + lines + '</g>' + labels + '<g>' + nodes + '</g>');
+    var choose = selectable(root, function (id) {
+      var ij = id.split('-').slice(-2).map(Number), t = tiers[ij[0]], b = t.boxes[ij[1]];
+      var from = tiers[ij[0] + 1], to = tiers[ij[0] - 1];
+      out.innerHTML = '<p class="dg-eyebrow">' + esc(t.label) + '</p><h2>' + esc(b.title) + '</h2><p>' + b.desc + '</p>' +
+        (from ? '<p class="dg-hint">Arises from: ' + from.boxes.map(function (x) { return esc(x.title); }).join(', ') + '.</p>' : '') +
+        (to ? '<p class="dg-hint">Gives rise to: ' + to.boxes.map(function (x) { return esc(x.title); }).join(', ') + '.</p>' : '');
+    });
+    choose(v.key + '-' + (tiers.length - 1) + '-0');
+  }
+
+  function generativeVerticals() {
+    var view = document.getElementById('view-verticals');
+    var bar = view.querySelector('.dg-subtabs'), fig = view.querySelector('.dg-figure'), out = panel(view), hint = view.querySelector('.dg-hint');
+    bar.innerHTML = VERTICALS.map(function (v) { return '<button class="dg-subtab" type="button" data-key="' + v.key + '">' + v.name + '</button>'; }).join('');
+    function show(key) {
+      var v = VERTICALS.filter(function (x) { return x.key === key; })[0] || VERTICALS[0];
+      bar.querySelectorAll('.dg-subtab').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-key') === v.key ? 'true' : 'false'); });
+      hint.textContent = v.hint + ' Select a dynamic.';
+      drawVertical(fig, out, v);
+    }
+    bar.addEventListener('click', function (e) { var b = e.target.closest('.dg-subtab'); if (b) show(b.getAttribute('data-key')); });
+    show('mpt');
+  }
+
   // ---- III. the attractor states ----------------------------------------
 
   function attractorTrajectories() {
@@ -340,7 +405,7 @@
   // ---- the page ---------------------------------------------------------
 
   if (page === 'problem-complex') problemComplex();
-  if (page === 'generative-dynamics') { generativeChains(); generativeRegisters(); }
+  if (page === 'generative-dynamics') { generativeChains(); generativeVerticals(); generativeRegisters(); }
   if (page === 'attractor-states') { attractorTrajectories(); attractorMatrix(); attractorInterconnections(); }
   tabs();
 })();

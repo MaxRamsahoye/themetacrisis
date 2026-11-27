@@ -7,6 +7,8 @@ concepts. Spelling is brought into line with the article (British -ise,
 
 Usage: python3 tools/make-diagrams-data.py path/to/themetacrisismap/index.html
 """
+import html
+import json
 import re
 import sys
 
@@ -21,8 +23,30 @@ def literal(name, opener):
 blocks = [literal('hexInteractions', '{'), literal('attractorData', '{'),
           literal('attrInterconnections', '{'), literal('attrMatrixData', '{'),
           literal('genConcepts', '['), literal('genChainLanes', '['), literal('genChainEdges', '['),
-          literal('genInterconnections', '{'), literal('genCategoryGroups', '[')]
+          literal('genInterconnections', '{'), literal('genCategoryGroups', '['),
+          literal('genConditionsDiagrams', '{')]
 out = ';\n'.join('var ' + b for b in blocks) + ';\n'
+
+
+def vertical(div_id):
+    # the tiers of one of the map's verticals, written as static HTML: a side
+    # label, then a row of nodes (title and description), top tier first
+    a = src.index('<div id="%s"' % div_id)
+    b = src.index('<div id="gen-', a + 10)
+    part = src[a:b]
+    tiers = []
+    for chunk in part.split('<div class="gen-side-cell')[1:]:
+        label = chunk[chunk.index('>') + 1:chunk.index('</div>')]
+        label = html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<br\s*/?>', ' ', label)))
+        boxes = [{'title': html.unescape(re.sub(r'<[^>]+>', '', t)).strip(), 'desc': d.strip()} for t, d in
+                 re.findall(r'class="gen-node-title">(.*?)</div>\s*<p class="gen-desc">(.*?)</p>', chunk, re.S)]
+        if boxes:
+            tiers.append({'label': re.sub(r'\s+', ' ', label).strip(), 'boxes': boxes})
+    return tiers
+
+
+verticals = {'mpt': vertical('gen-mpt'), 'nmo': vertical('gen-nmo')}
+out += 'var genVerticals = ' + json.dumps(verticals, ensure_ascii=False, indent=1) + ';\n'
 
 KEEP = {'size', 'sizes', 'sized', 'seize', 'seized', 'prize', 'prizes', 'capsize'}
 def brit(m):

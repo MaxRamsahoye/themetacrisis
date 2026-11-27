@@ -247,3 +247,158 @@ var genCategoryGroups = [
     {label: 'Ontological-Phenomenological', ids: ['structural-separation', 'isolated-problem-solving', 'reductionist-modelling']},
     {label: 'Mytho-Poetic', ids: ['wisdom-gaps', 'moloch']}
 ];
+var genConditionsDiagrams = {
+    "existential-risk": [
+        {label:"Self-Termination", boxes:[
+            {title:"Existential Risk", desc:"Amplified by exponential technology, the zero-sum competitive structure below generates capabilities and incentives capable of imposing permanent, civilisation-scale damage."},
+            {title:"Exterminism", desc:"In the limit, this trajectory culminates in the deliberate or incidental self-termination of civilisation, as competitive dynamics scaled by technological power overwhelm every mechanism for restraint."}
+        ]},
+        {label:"Emergent Escalation", boxes:[
+            {title:"Exponential Technology", desc:"Within the zero-sum structure below, compounding technological and economic development acts as a force multiplier, continuously raising the stakes and destructive potential of the underlying competitive dynamics."}
+        ]},
+        {label:"Game-Theoretic Structure", boxes:[
+            {title:"Zero-Sum Games", desc:"The adaptive pressures below crystallise into a formal game-theoretic structure in which no actor can unilaterally cooperate without being exploited by rivals who defect, mathematically foreclosing collectively optimal outcomes."}
+        ]},
+        {label:"Civilisational Evolutionary Process", boxes:[
+            {title:"Military-Economic Adaptationism", desc:"Civilisations under sustained competitive pressure selectively favour institutions, technologies and strategies optimised for military and economic dominance, regardless of their broader costs to wellbeing or sustainability."},
+            {title:"Cultural-Psychological Adaptationism", desc:"The same selection pressure operates on minds and cultures, favouring dispositions – tribalism, status-seeking, short-termism – that succeed at competition even when they degrade long-run collective welfare."}
+        ]},
+        {label:"Political-Economic Dynamics", boxes:[
+            {title:"Hierarchy & Inequality (Power Asymmetries)", desc:"Material scarcity and cultural divergence crystallise into stratified structures where some actors accumulate disproportionate control over resources and decision-making, entrenching asymmetries that self-reinforce over time."},
+            {title:"Competition & Conflict (Arms Races)", desc:"Power asymmetries incentivise rival actors to compete for relative advantage rather than absolute gain, locking parties into escalating investment in coercive or competitive capacity purely to avoid falling behind."}
+        ]},
+        {label:"Generative Conditions", boxes:[
+            {title:"Material Scarcity", desc:"Finite resources relative to population and desire create zero-sum pressure at civilisation's most basic material level, since gains for one party structurally require losses for another under a fixed or shrinking overall pool."},
+            {title:"Cultural Divergence", desc:"Populations separated by geography and history developed incompatible values, identities and worldviews, denying civilisation a shared frame within which competing claims over scarce resources could be resolved cooperatively."}
+        ]}
+    ],
+    "existential-flourishing": [
+        {label:"Self-Sustainability", boxes:[
+            {title:"Existential Security & Flourishing", desc:"This trajectory culminates in a stable, self-reinforcing equilibrium in which civilisational security and flourishing perpetuate themselves indefinitely."}
+        ]},
+        {label:"Emergent Intentionality", boxes:[
+            {title:"Appropriate-Axiological-Aligned Technology", desc:"Within the positive-sum structure below, technological development is deliberately steered by and aligned with genuine human and civilisational values, rather than compounding in a values-neutral or adversarial direction."}
+        ]},
+        {label:"Game-Theoretic Structure", boxes:[
+            {title:"Positive-Sum Games", desc:"The conditions below crystallise into a game-theoretic structure in which actors can cooperate to mutual benefit without fear of exploitation, replacing the zero-sum logic of competitive rivalry."}
+        ]},
+        {label:"Civilisational Evolutionary Process", boxes:[
+            {title:"Demilitarisation", desc:"Reduced incentives for relative advantage allow civilisation to systematically divest from coercive and competitive capacity, freeing resources and attention for cooperative ends."},
+            {title:"Collective Actualisation", desc:"Freed from competitive pressure, institutions and cultures can select for genuinely beneficial outcomes, jointly cultivating the wellbeing and potential of the whole rather than surviving rivals."}
+        ]},
+        {label:"Political-Economic Dynamics", boxes:[
+            {title:"Egalitarianism", desc:"Post-scarcity and cultural convergence together support the dissolution of entrenched hierarchies, distributing power and resources broadly enough that no single actor can capture disproportionate control."},
+            {title:"Integralism", desc:"With power broadly distributed, previously separate actors and institutions integrate into more cohesive, mutually accountable wholes rather than remaining locked in adversarial competition."}
+        ]},
+        {label:"Generative Conditions", boxes:[
+            {title:"Post-Scarcity", desc:"Advanced production and resource abundance remove the zero-sum material constraint underlying competitive conflict, making cooperative, positive-sum outcomes structurally available for the first time."},
+            {title:"Cultural Convergence", desc:"Shared exposure, communication and mutual understanding across previously divergent populations produce overlapping values and a common frame within which cooperation over shared resources becomes tractable."}
+        ]}
+    ]
+};
+var genVerticals = {
+ "mpt": [
+  {
+   "label": "Fourth-Order",
+   "boxes": [
+    {
+     "title": "Exponential Techno-Economic Development",
+     "desc": "The continuous, compounding acceleration of global economic throughput and technological power amplification acts as a planetary multiplier, drastically raising the stakes and speed of all underlying structural traps. It transforms historically localised failure modes into immediate, inescapable global catastrophic risks."
+    }
+   ]
+  },
+  {
+   "label": "Third-Order",
+   "boxes": [
+    {
+     "title": "The AI Arms Race",
+     "desc": "Competing actors race to develop AGI to avoid losing global strategic dominance, structurally sidelining safety protocols and ethical guardrails in favour of rapid deployment. This accelerates existential risk trajectories as unaligned models saturate critical infrastructure."
+    },
+    {
+     "title": "The Environmental Tragedy of the Commons",
+     "desc": "Individual actors rationally maximise extraction and fossil-fuel combustion for short-term profit, while the cumulative ecological externalities are distributed globally, destabilising the Earth's biosphere. No single actor can unilaterally halt extraction without suffering immediate economic suicide."
+    }
+   ]
+  },
+  {
+   "label": "Second-Order",
+   "boxes": [
+    {
+     "title": "The Multi-polar Trap",
+     "desc": "A game-theoretic dynamic where individual rational incentives directly conflict with collective wellbeing locks actors into a race to the bottom, compelling them to defect even when cooperation is globally optimal. This structural inevitability makes solving global-scale coordination problems mathematically hostile."
+    }
+   ]
+  },
+  {
+   "label": "First-Order",
+   "boxes": [
+    {
+     "title": "Super-Structural Separation",
+     "desc": "The global political economy organises humanity into deeply separated collective agents—nation-states and corporations—as its fundamental structural units, legitimised by the cultural software of nationalism and tribalism that hijacks evolutionary dispositions like in/out-group bias. These impermeable self/other boundaries act as the structural and phenomenological \"walls\" that artificially divide agents, hard-coding the prisoner's dilemma into civilisation."
+    }
+   ]
+  }
+ ],
+ "nmo": [
+  {
+   "label": "Cross-Cutting Dynamic & Effect",
+   "boxes": [
+    {
+     "title": "Perverse Incentive Structures",
+     "desc": "Economic and structural frameworks systematically reward extractive and harmful behaviours over regenerative action, entirely externalising the costs of ecological and social degradation so they fail to impact the optimising agent. Good actors are competitively disadvantaged and quickly driven out of the ecosystem by ruthless systemic forces."
+    },
+    {
+     "title": "Negative Externalities",
+     "desc": "The inevitable result of maximising a narrow proxy metric is the creation of unforeseen harm in the broader system, since the proxy cannot capture the full complexity of reality and optimised systems systematically degrade unmeasured dimensions. These consequences accumulate silently outside the system's awareness until they trigger catastrophic, systemic failures."
+    }
+   ]
+  },
+  {
+   "label": "Instantiations",
+   "boxes": [
+    {
+     "title": "National Growth (GDP)",
+     "desc": "States ruthlessly optimise for Gross Domestic Product to maintain geopolitical power, aggressively incentivising environmental extraction and resource consumption. Steady-state or degrowth economics are rejected as total strategic suicide."
+    },
+    {
+     "title": "Corporate Profit (MCAP)",
+     "desc": "Fiduciary duty mandates the continuous maximisation of shareholder value, making monopolistic behaviour and aggressive market capture structurally necessary. Complex social value is collapsed into single-dimensional financial returns."
+    },
+    {
+     "title": "Algorithmic Attention (TOS)",
+     "desc": "Tech platforms optimise exclusively for Time-On-Site to maximise ad revenue, with content algorithms hijacking evolutionary psychology using outrage and tribalism. This inevitably degrades public sensemaking and drastically polarises populations."
+    },
+    {
+     "title": "Technological Efficiency",
+     "desc": "Tech platforms and engineering maximise for pure computational or energy efficiency, but rebound effects (Jevons paradox) completely offset efficiency gains with proportionally higher consumption. Broader systemic resilience and critical redundancy are sacrificed to maximise pure throughput."
+    },
+    {
+     "title": "Non-profits & Charity Initiatives",
+     "desc": "Organisations optimise for donor-pleasing KPIs like outcome achievement rates and raw beneficiary reach, so focus inevitably narrows to measurable, short-term interventions over complex, systemic paradigm change. Deep root causes of suffering are structurally ignored to maintain steady, attractive metric reporting."
+    },
+    {
+     "title": "Educational Results (GPA)",
+     "desc": "Educational systems optimise for standardised testing and measurable proxies, discarding holistic human development, civic wisdom, and ethical reasoning. Society produces highly competent technicians lacking broader systemic context."
+    }
+   ]
+  },
+  {
+   "label": "Second-Order",
+   "boxes": [
+    {
+     "title": "Narrow Metric Optimisation",
+     "desc": "The systemic imperative to infinitely maximise singular proxies over holistic reality blindly sacrifices unmeasured parameters that are often essential for systemic health. This creates \"Goodhart's Law\" scenarios where the proxy completely destroys the original goal."
+    }
+   ]
+  },
+  {
+   "label": "First-Order",
+   "boxes": [
+    {
+     "title": "Isolated Problem-Solving",
+     "desc": "Institutions attack singular problems without grasping the deeply interconnected whole, so specialised \"solutions\" routinely become the generative source of new, worse meta-crises. Ontological separation fully prevents the coordination required for systemic paradigm shifts."
+    }
+   ]
+  }
+ ]
+};

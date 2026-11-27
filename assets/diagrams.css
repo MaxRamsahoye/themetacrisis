@@ -79,6 +79,31 @@ body.diagram-page {
 
 .dg-view[hidden] { display: none; }
 
+/* the choice of vertical, within its tab */
+.dg-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.dg-subtab {
+  padding: 6px 14px;
+  border: 1px solid var(--dg-line);
+  border-radius: 999px;
+  background: var(--canvas-bg);
+  color: var(--canvas-ink);
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.dg-subtab:hover { border-color: var(--canvas-ink); }
+.dg-subtab[aria-pressed="true"] { border-color: var(--dg-accent); background: var(--dg-accent-tint); color: var(--dg-accent); }
+
+.dg-figure .dg-wire { stroke: var(--dg-line); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
 .dg-hint {
   margin: 0 0 8px;
   font-family: 'IBM Plex Sans', sans-serif;

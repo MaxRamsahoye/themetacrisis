@@ -110,7 +110,7 @@ PAGES = [
     ('problem-complex', 'I', 'Problem Complex',
      'The six domains of the problem complex and the crises, and possibilities, that pass between each pair of them.'),
     ('generative-dynamics', 'II', 'Generative Dynamics',
-     'The generative dynamics as chains, from emergent civilisational patterns down to their ontological roots, and as registers.'),
+     'The generative dynamics as chains, from emergent civilisational patterns down to their ontological roots, as verticals and as registers.'),
     ('attractor-states', 'III', 'Attractor States',
      'The three attractors: the trajectories from the world-system, the matrix of their two failure modes, and how they drive one another.'),
 ]
@@ -180,9 +180,15 @@ BODIES = {
     'generative-dynamics': lambda: (
         '    <p class="dg-lede">The <a href="../../#generative-dynamics">generative dynamics</a> that (re)produce the problem complex, in two views: '
         'as <em>chains</em>, in which three emergent civilisational patterns run down through game, systems and evolutionary theory to '
-        'ontological roots; and as <em>registers</em>, the disciplinary lenses through which each can be read.</p>\n' +
-        tabs([('chains', 'Chains'), ('registers', 'Registers')]) +
+        'ontological roots; as <em>verticals</em>, single dynamics traced from their roots to what they give rise to; and as <em>registers</em>, '
+        'the disciplinary lenses through which each can be read.</p>\n' +
+        tabs([('chains', 'Chains'), ('verticals', 'Verticals'), ('registers', 'Registers')]) +
         view('chains', 'Select a dynamic, or a line to see how one gives rise to the next.', wide=True) +
+        '    <section class="dg-view" id="view-verticals" role="tabpanel">\n'
+        '      <div class="dg-subtabs" role="group" aria-label="Verticals"></div>\n'
+        '      <p class="dg-hint"></p>\n'
+        '      <figure class="dg-figure dg-wide"></figure>\n'
+        '      <div class="dg-panel" aria-live="polite"></div>\n    </section>\n' +
         view('registers', 'Select a dynamic. The map reads them in seven registers; the article folds techno-economic into the systems-theoretic, and ontological-phenomenological into the epistemic-ontological.', wide=True)),
     'attractor-states': lambda: (
         '    <p class="dg-lede">The <a href="../../#attractor-states">attractor states</a> towards which the generative dynamics vector: '
