@@ -50,9 +50,8 @@ const CSS = `
   h1 .title-line { display: block; white-space: nowrap; }
   .subtitle { margin: 0; font-weight: 600; font-size: 14.5pt; line-height: 1.3; }
   section { margin: 0 0 8pt; }
-  /* the rule above each part: in the link crimson, edge to edge */
   section.divided { position: relative; margin-top: 22pt; padding-top: 22pt; }
-  section.divided::before { content: ''; position: absolute; top: 0; left: -24mm; right: -24mm; height: 1.5pt; background: #dc143c; }
+  /* (the space above each part, without a dividing line) */
   section.divided > h2:first-child { margin-top: 0; }
   h2 { margin: 28pt 0 9pt; font-size: 20pt; font-weight: 600; line-height: 1.2; break-after: avoid; }
   /* the top-level headings (the parts) in ET Bembo's true italic */
