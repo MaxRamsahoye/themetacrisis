@@ -1,6 +1,8 @@
-/* The diagram pages: the article's three parts drawn as interactive
-   diagrams, after themetacrisismap. Shares the site's colours (site.css):
-   lines in the ink, the selected line or box in the accent crimson. */
+/* The diagrams page: the article's three parts drawn as interactive
+   diagrams, after themetacrisismap, on the Models/Typologies page pattern
+   of complexemergencemodel.systems and mechanicsofmetautopia.ai. Shares the
+   site's colours (site.css): lines in the ink, the selected line or box in
+   the accent crimson. */
 
 body.diagram-page {
   --dg-ink: var(--canvas-ink);
@@ -11,71 +13,6 @@ body.diagram-page {
   background: var(--canvas-bg);
   color: var(--canvas-ink);
 }
-
-.dg-main {
-  box-sizing: border-box;
-  width: min(100%, 1040px);
-  margin: 0 auto;
-  padding: 132px 40px 120px;
-}
-
-.dg-kicker {
-  margin: 0 0 14px;
-  font-family: 'IBM Plex Sans', sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--dg-accent);
-}
-
-.dg-kicker a { color: inherit; text-decoration: none; }
-.dg-kicker a:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-.dg-title {
-  margin: 0 0 18px;
-  font-family: var(--serif);
-  font-size: clamp(40px, 6vw, 60px);
-  font-weight: 400;
-  font-style: italic;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-}
-
-.dg-lede {
-  max-width: 760px;
-  margin: 0 0 36px;
-  font-family: var(--serif);
-  font-size: clamp(20px, 0.485vw + 14.3px, 23px);
-  line-height: 1.35;
-}
-
-.dg-lede a, .dg-panel a, .dg-cards a { color: var(--dg-accent); }
-
-/* tabs between the views of a diagram */
-.dg-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  margin: 0 0 28px;
-  padding: 0 0 12px;
-  border-bottom: 1px solid var(--dg-line);
-  font-family: 'IBM Plex Sans', sans-serif;
-  font-size: 14px;
-}
-
-.dg-tab {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--muted);
-  font: inherit;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-}
-
-.dg-tab:hover { color: var(--canvas-ink); }
-.dg-tab[aria-selected="true"] { color: var(--dg-accent); font-weight: 500; }
 
 .dg-view[hidden] { display: none; }
 
@@ -269,59 +206,9 @@ body.diagram-page {
   .dg-cell span { font-size: 21px; }
 }
 
-/* previous and next diagram, and back to the article */
-.dg-pager {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  margin: 80px 0 0;
-  padding: 20px 0 0;
-  border-top: 1px solid var(--dg-line);
-  font-family: 'IBM Plex Sans', sans-serif;
-  font-size: 14px;
-}
-
-.dg-pager a { color: var(--canvas-ink); text-decoration: none; }
-.dg-pager a:hover { color: var(--dg-accent); }
-.dg-pager small { display: block; color: var(--muted); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
-.dg-pager .dg-next { text-align: right; margin-left: auto; }
-
-/* the index of diagrams */
-.dg-cards {
-  display: grid;
-  gap: 0;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--dg-line);
-}
-
-.dg-cards li { border-bottom: 1px solid var(--dg-line); }
-
-.dg-card {
-  display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 32px;
-  align-items: center;
-  padding: 28px 0;
-  color: inherit;
-  text-decoration: none;
-}
-
-.dg-cards .dg-card { color: inherit; }
-.dg-card svg { width: 120px; height: 104px; overflow: visible; }
-.dg-card svg * { vector-effect: non-scaling-stroke; }
-.dg-card .dg-ic-line { stroke: var(--dg-line); stroke-width: 1.5; fill: none; }
-.dg-card .dg-ic-ink { stroke: var(--canvas-ink); stroke-width: 2; fill: var(--canvas-bg); }
-.dg-card .dg-ic-accent { stroke: var(--dg-accent); stroke-width: 2.5; fill: none; }
-.dg-card .dg-ic-fill { fill: var(--dg-faint); stroke: var(--dg-line); stroke-width: 1.2; }
-.dg-card h2 { margin: 0 0 6px; font-family: var(--serif); font-size: 32px; font-weight: 400; font-style: italic; transition: color 0.2s ease; }
-.dg-card p { margin: 0; font-family: var(--serif); font-size: 20px; line-height: 1.35; }
-.dg-card:hover h2 { color: var(--dg-accent); }
-.dg-card small { display: block; margin-bottom: 6px; font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dg-accent); }
-
 .dg-source {
-  margin: 40px 0 0;
+  margin-top: 40px;
+  margin-bottom: 0;
   font-family: 'IBM Plex Sans', sans-serif;
   font-size: 13px;
   line-height: 1.5;
@@ -330,14 +217,256 @@ body.diagram-page {
 
 .dg-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
-@media (max-width: 900px) {
-  .dg-main { padding: 104px 24px 96px; }
+.dg-panel a { color: var(--dg-accent); }
+
+/* ---------- the Models page pattern (complexemergencemodel.systems,
+   mechanicsofmetautopia.ai) ---------- */
+
+.site-footer { display: none; }
+
+/* the top section, on the page's own background */
+.diagram-top {
+  position: relative;
+  z-index: 0;
+  margin-bottom: 64px;
+}
+
+.diagram-top::before {
+  content: '';
+  position: absolute;
+  top: -180px;
+  bottom: -64px;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: var(--canvas-bg);
+  z-index: -1;
 }
 
 @media (max-width: 600px) {
-  .dg-main { padding: 92px 16px 80px; }
-  .dg-card { grid-template-columns: 72px 1fr; gap: 18px; }
-  .dg-card svg { width: 72px; height: 64px; }
-  .dg-card h2 { font-size: 26px; }
-  .dg-card p { font-size: 18px; }
+  .diagram-top::before { top: -140px; }
+}
+
+/* the title and description as one block, as wide as the title */
+.diagram-head {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.diagram-top .page-title a { color: inherit; text-decoration: none; }
+
+.diagram-desc {
+  max-width: 760px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+/* a diagram's description runs the length of its title */
+body:not([data-show="overview-main"]) .diagram-desc {
+  width: 0;
+  min-width: 100%;
+  max-width: none;
+}
+
+.diagram-desc a { color: var(--dg-accent); }
+.diagram-desc .plain-link { color: inherit; }
+
+/* the site name sits in the top-right corner, as on the other pages */
+.site-title,
+body.footer-in-view .site-title {
+  position: absolute;
+  z-index: 10;
+  top: 32px;
+  right: 40px;
+  left: auto;
+  bottom: auto;
+  margin: 0;
+  text-align: right;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 960px) {
+  .site-title, body.footer-in-view .site-title { top: 26px; right: 24px; }
+}
+
+@media (max-width: 600px) {
+  .site-title, body.footer-in-view .site-title { top: 22px; right: 16px; }
+}
+
+/* the views: all the diagrams, or one of them; each diagram's other views
+   in smaller type under it */
+.view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  row-gap: 18px;
+  margin: 48px 0 0;
+  font-family: var(--mono-caps);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tab-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 22px;
+}
+
+.view-tabs button {
+  padding: 0 0 6px;
+  border: none;
+  border-bottom: 1.5px solid transparent;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  white-space: nowrap;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.view-tabs [data-show$="-alt"] { font-size: 11px; }
+
+.view-tabs button:hover,
+.view-tabs button[aria-selected="true"] { color: var(--canvas-ink); }
+
+.view-tabs button[aria-selected="true"] { border-bottom-color: var(--dg-accent); }
+
+/* in the margin to the left wherever it fits (elsewhere a row above) */
+@media (min-width: 1440px) {
+  .view-tabs {
+    position: absolute;
+    top: 50%;
+    left: calc((var(--wide-col) - 100vw) / 2 + 24px);
+    font-size: 11px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin: 0;
+    transform: translateY(-50%);
+  }
+
+  .tab-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .view-tabs [data-show$="-alt"] { margin-left: 14px; }
+}
+
+/* in the margin, the menu is out of sight until the pointer comes into the
+   left fifth of the window; it stays in view for the keyboard */
+@media (hover: hover) {
+  body.side-menu .view-tabs { opacity: 0; transition: opacity 0.35s ease; }
+  body.side-menu.menu-near .view-tabs,
+  body.side-menu .view-tabs:focus-within { opacity: 1; }
+}
+
+/* each view across the wide column */
+.overview-view,
+.dg-view {
+  width: var(--wide-col);
+  margin: 0 0 120px calc((100% - var(--wide-col)) / 2);
+  animation: view-in 0.4s ease;
+}
+
+.overview-view[hidden],
+.dg-view[hidden] { display: none; }
+
+@keyframes view-in {
+  from { opacity: 0; }
+}
+
+/* All Diagrams: a card for each, with a small drawing of it */
+.ov-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.ov-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 26px 28px;
+  border: 1.5px solid color-mix(in srgb, currentColor 28%, transparent);
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ov-card:hover,
+.ov-card:focus-visible {
+  border-color: var(--dg-accent);
+  background: color-mix(in srgb, var(--dg-accent) 8%, transparent);
+  outline: none;
+}
+
+.ov-thumb {
+  display: block;
+  width: 100%;
+  height: 170px;
+  margin-bottom: 24px;
+  overflow: visible;
+}
+
+.ov-thumb * { vector-effect: non-scaling-stroke; }
+.ov-thumb .t-line { stroke: var(--dg-line); stroke-width: 1.5; fill: none; }
+.ov-thumb .t-ink { stroke: var(--canvas-ink); stroke-width: 2; fill: var(--canvas-bg); }
+.ov-thumb .t-accent { stroke: var(--dg-accent); stroke-width: 2.5; fill: none; }
+.ov-thumb .t-box { fill: var(--dg-faint); stroke: var(--dg-line); stroke-width: 1.2; }
+.ov-thumb .t-cell { fill: var(--canvas-bg); stroke: var(--dg-line); stroke-width: 1.2; }
+.ov-thumb .t-cell-on { fill: var(--dg-accent-tint); stroke: var(--dg-accent); stroke-width: 1.8; }
+
+.ov-kicker {
+  margin: 0 0 8px;
+  font-family: var(--mono-caps);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ov-title {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.ov-desc {
+  margin: 0 0 14px;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.38;
+}
+
+.ov-views {
+  margin: auto 0 0;
+  font-family: var(--mono-caps);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (max-width: 1180px) {
+  .ov-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .ov-grid { grid-template-columns: 1fr; gap: 20px; }
+  .ov-thumb { height: 140px; }
 }

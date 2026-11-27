@@ -1,13 +1,13 @@
-// The diagram pages: the problem complex, the generative dynamics and the
+// The diagrams page: the problem complex, the generative dynamics and the
 // attractor states, drawn as SVG from the data in diagrams-data.js (after
-// themetacrisismap). Each page says which diagram it holds in
-// <body data-diagram="...">; a selected line or node is described in the
-// panel beneath it. Views of the same diagram are tabs, kept in the address.
+// themetacrisismap), on one page with a view for each (see views() below,
+// after the Models page of complexemergencemodel.systems and the Typologies
+// page of mechanicsofmetautopia.ai). A selected line or node is described in
+// the panel beneath it.
 (function () {
   'use strict';
 
   var NS = 'http://www.w3.org/2000/svg';
-  var page = document.body.getAttribute('data-diagram');
 
   // ---- helpers ----------------------------------------------------------
 
@@ -102,23 +102,100 @@
 
   function panel(view) { return view.querySelector('.dg-panel'); }
 
-  // tabs: one view of a diagram at a time, its name kept in the address
-  function tabs() {
-    var buttons = Array.prototype.slice.call(document.querySelectorAll('.dg-tab'));
-    if (!buttons.length) return;
-    function show(name, push) {
-      var found = buttons.some(function (b) { return b.getAttribute('data-view') === name; });
-      if (!found) name = buttons[0].getAttribute('data-view');
-      buttons.forEach(function (b) {
-        var on = b.getAttribute('data-view') === name;
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-        document.getElementById('view-' + b.getAttribute('data-view')).hidden = !on;
+  // the views, as on the Models page of complexemergencemodel.systems and
+  // the Typologies page of mechanicsofmetautopia.ai: All Diagrams, or one
+  // view of one diagram, at its own address; the title and description
+  // above change with it
+  var OVERVIEW_DESC = 'The three parts of <a class="plain-link" href="../"><em>The Metacrisis</em></a> drawn as interactive diagrams, after <a href="https://maxramsahoye.github.io/themetacrisismap/" target="_blank" rel="noopener"><em>The Metacrisis Map</em></a>: what is in crisis, what produces the crisis, and where it leads.';
+  var VIEWS = {
+    'overview-main': { title: 'Diagrams', slug: '', desc: OVERVIEW_DESC },
+    'problem-main': { section: 'view-network', title: 'Problem Complex', slug: 'problem-complex',
+      desc: 'What makes the crises of the metacrisis a complex rather than a list is that they compound one another. Each line joins two of the <a href="../#six-domains">six domains</a>: select one to see the crises each drives in the other, and the possibilities that run the other way; select a domain to see its lines.' },
+    'generative-main': { section: 'view-chains', title: 'Generative Dynamics: Chains', slug: 'generative-dynamics',
+      desc: 'The <a href="../#generative-dynamics">generative dynamics</a> as chains: three emergent civilisational patterns running down through geopolitics and economics, game, systems and evolutionary theory, to their ontological roots.' },
+    'generative-verticals-alt': { section: 'view-verticals', title: 'Generative Dynamics: Verticals', slug: 'generative-dynamics-verticals',
+      desc: 'Single generative dynamics traced from their roots, through each order, to what they give rise to &ndash; and the generative conditions of existential risk, and of existential flourishing.' },
+    'generative-registers-alt': { section: 'view-registers', title: 'Generative Dynamics: Registers', slug: 'generative-dynamics-registers',
+      desc: 'The generative dynamics grouped by the disciplinary lenses through which each can be read: the map&rsquo;s seven registers, of which the article folds techno-economic into the systems-theoretic and ontological-phenomenological into the epistemic-ontological.' },
+    'attractors-main': { section: 'view-trajectories', title: 'Attractor States: Trajectories', slug: 'attractor-states',
+      desc: 'The <a href="../#attractor-states">attractor states</a> towards which the generative dynamics vector: the three trajectories from the world-system as it stands.' },
+    'attractors-matrix-alt': { section: 'view-matrix', title: 'Attractor States: Matrix', slug: 'attractor-states-matrix',
+      desc: 'The attractors as a matrix of the two failure modes they resolve or leave open: multipolar competition, and the concentration of control.' },
+    'attractors-interconnections-alt': { section: 'view-interconnections', title: 'Attractor States: Interconnections', slug: 'attractor-states-interconnections',
+      desc: 'How the attractors drive one another: the fear of catastrophe legitimating control, control provoking fragmentation, and each standing in the way of alignment.' }
+  };
+
+  function views() {
+    var body = document.body;
+    var titleLink = document.querySelector('.diagram-top .page-title a');
+    var desc = document.querySelector('.diagram-desc');
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.view-tabs [data-show]'));
+    var overview = document.querySelector('.overview-view');
+    var show = 'overview-main';
+
+    function render(push) {
+      var v = VIEWS[show];
+      body.setAttribute('data-show', show);
+      buttons.forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-show') === show ? 'true' : 'false'); });
+      overview.hidden = show !== 'overview-main';
+      Object.keys(VIEWS).forEach(function (k) {
+        if (VIEWS[k].section) document.getElementById(VIEWS[k].section).hidden = k !== show;
       });
-      if (push) try { history.replaceState(null, '', name === buttons[0].getAttribute('data-view') ? location.pathname : '#' + name); } catch (e) {}
+      titleLink.textContent = v.title;
+      document.title = (show === 'overview-main' ? 'Diagrams' : v.title + ' — Diagrams') + ' — The Metacrisis';
+      desc.innerHTML = v.desc;
+      if (push) try { history.replaceState(null, '', v.slug ? '#' + v.slug : location.pathname); } catch (e) {}
+      fitDesc();
     }
-    buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-view'), true); }); });
-    show(location.hash.slice(1), false);
-    window.addEventListener('hashchange', function () { show(location.hash.slice(1), false); });
+
+    // a diagram's description runs exactly the length of its title's
+    // longest line, however the title wraps
+    function fitDesc() {
+      desc.style.minWidth = '';
+      if (show === 'overview-main') return;
+      var left = titleLink.getBoundingClientRect().left, right = left;
+      Array.prototype.forEach.call(titleLink.getClientRects(), function (r) { right = Math.max(right, r.right); });
+      desc.style.minWidth = Math.round(right - left) + 'px';
+    }
+    window.addEventListener('resize', fitDesc);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDesc);
+
+    function fromAddress() {
+      show = 'overview-main';
+      Object.keys(VIEWS).forEach(function (k) { if (VIEWS[k].slug && location.hash === '#' + VIEWS[k].slug) show = k; });
+    }
+
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { show = b.getAttribute('data-show'); render(true); });
+    });
+    document.querySelectorAll('.ov-card[data-go]').forEach(function (c) {
+      c.addEventListener('click', function () { show = c.getAttribute('data-go'); render(true); window.scrollTo({ top: 0 }); });
+    });
+    // the title goes back to All Diagrams
+    titleLink.addEventListener('click', function (e) {
+      if (show === 'overview-main') return;
+      e.preventDefault();
+      show = 'overview-main';
+      render(true);
+    });
+    window.addEventListener('hashchange', function () { fromAddress(); render(false); });
+    fromAddress();
+    render(false);
+
+    // the menu in the left margin fades in while the pointer is within the
+    // left fifth of the window (not when the menu is a row above the page)
+    var tabs = document.querySelector('.view-tabs');
+    function sideMode() {
+      var cs = getComputedStyle(tabs);
+      body.classList.toggle('side-menu', cs.position === 'absolute' && cs.flexDirection === 'column');
+    }
+    document.addEventListener('mousemove', function (e) {
+      sideMode();
+      body.classList.toggle('menu-near', e.clientX < window.innerWidth / 5);
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', function () { body.classList.remove('menu-near'); });
+    window.addEventListener('resize', sideMode);
+    sideMode();
   }
 
   // ---- I. the problem complex -------------------------------------------
@@ -404,8 +481,8 @@
 
   // ---- the page ---------------------------------------------------------
 
-  if (page === 'problem-complex') problemComplex();
-  if (page === 'generative-dynamics') { generativeChains(); generativeVerticals(); generativeRegisters(); }
-  if (page === 'attractor-states') { attractorTrajectories(); attractorMatrix(); attractorInterconnections(); }
-  tabs();
+  problemComplex();
+  generativeChains(); generativeVerticals(); generativeRegisters();
+  attractorTrajectories(); attractorMatrix(); attractorInterconnections();
+  views();
 })();

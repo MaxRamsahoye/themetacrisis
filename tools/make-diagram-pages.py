@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Write the diagram pages: diagrams/ (the index) and a page for each part of
-the article - the problem complex, the generative dynamics and the attractor
-states. Each shares the site's head (theme, band, favicons, type) and its
-chrome (back arrow, title, theme key), and is drawn by assets/diagrams.js
-from assets/diagrams-data.js.
+"""Write the diagrams page, diagrams/: the article's three parts - the problem
+complex, the generative dynamics and the attractor states - drawn as
+interactive diagrams from assets/diagrams-data.js by assets/diagrams.js.
+
+The page follows the Models page of complexemergencemodel.systems and the
+Typologies page of mechanicsofmetautopia.ai: a title and description that
+change with the view; a menu of views (All Diagrams, then each diagram, its
+other views in smaller type beneath it), a row above the page or in the left
+margin where there is room; a card for each diagram on All Diagrams; and an
+address for every view. The diagrams' earlier pages (diagrams/problem-complex/
+and the rest) are kept as redirects to their views.
 
 Usage (from the repository root): python3 tools/make-diagram-pages.py
 """
@@ -58,31 +64,23 @@ HEAD = '''<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="{b}assets/site.css?v=dg2" rel="stylesheet">
-  <link href="{b}assets/diagrams.css?v=dg1" rel="stylesheet">
+  <link href="{b}assets/site.css?v=dg3" rel="stylesheet">
+  <link href="{b}assets/diagrams.css?v=dg3" rel="stylesheet">
   <style>
     .site-footer {{ display: none !important; }}
     html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {{
       --canvas-ink: #000000; --muted: #8c8c8c; --link-blue: #dc143c;
     }}
-    /* the site's name pinned in the top-right corner */
-    .site-title, body.footer-in-view .site-title {{
-      position: fixed; z-index: 10; top: 32px; right: 40px; left: auto; bottom: auto;
-      margin: 0; text-align: right; opacity: 1; pointer-events: auto;
-    }}
-    @media (max-width: 960px) {{ .site-title, body.footer-in-view .site-title {{ top: 26px; right: 24px; }} }}
-    @media (max-width: 900px) {{ .site-title, body.footer-in-view .site-title {{ position: absolute; }} }}
-    @media (max-width: 600px) {{ .site-title, body.footer-in-view .site-title {{ top: 22px; right: 16px; }} }}
   </style>
 </head>
-<body class="no-band diagram-page" data-diagram="{key}">
+<body class="no-band diagram-page" data-show="overview-main">
   <a class="back-arrow" href="{back}" aria-label="{back_label}" data-direct>
     <svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter">
       <path d="M10,1.5 L5,6 L18,6 A4,4 0 0 1 18,14 L1,14"/>
       <path d="M10,10.5 L5,6"/>
     </svg>
   </a>
-  <main class="dg-main">
+  <main class="page-main">
 '''
 
 FOOT = '''  </main>
@@ -100,116 +98,88 @@ FOOT = '''  </main>
     }})();
   </script>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
-{scripts}  <script src="{b}assets/site.js?v=dg1" data-base="{b}"></script>
-  <script src="{b}assets/tools.js?v=nav1"></script>
+  <script src="{b}assets/diagrams-data.js?v=dg3"></script>
+  <script src="{b}assets/diagrams.js?v=dg3"></script>
+  <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
+  <script src="{b}assets/tools.js?v=nav1" data-hide-until=".diagram-top"></script>
 </body>
 </html>
 '''
 
-PAGES = [
-    ('problem-complex', 'I', 'Problem Complex',
-     'The six domains of the problem complex and the crises, and possibilities, that pass between each pair of them.'),
-    ('generative-dynamics', 'II', 'Generative Dynamics',
-     'The generative dynamics as chains, from emergent civilisational patterns down to their ontological roots, as verticals and as registers.'),
-    ('attractor-states', 'III', 'Attractor States',
-     'The three attractors: the trajectories from the world-system, the matrix of their two failure modes, and how they drive one another.'),
+# the menu of views: each diagram a group, its other views after it
+GROUPS = [
+    ('All Diagrams', [('overview-main', 'All Diagrams')]),
+    ('Problem Complex', [('problem-main', 'Problem Complex')]),
+    ('Generative Dynamics', [('generative-main', 'Generative Dynamics'), ('generative-verticals-alt', 'Verticals'),
+                             ('generative-registers-alt', 'Registers')]),
+    ('Attractor States', [('attractors-main', 'Attractor States'), ('attractors-matrix-alt', 'Matrix'),
+                          ('attractors-interconnections-alt', 'Interconnections')]),
 ]
 
-SOURCE = ('<p class="dg-source">Adapted from <a href="https://maxramsahoye.github.io/themetacrisismap/" target="_blank" rel="noopener">'
-          '<em>The Metacrisis Map</em></a>. Terms are defined in <a href="https://maxramsahoye.github.io/civilisationtheory/" '
-          'target="_blank" rel="noopener"><em>The Civilisational Map</em></a>.</p>\n')
-
-# little drawings for the index: a hexagon of six, a chain of three, a fan of three
-ICONS = {
-    'problem-complex': '<svg viewBox="0 0 120 104" aria-hidden="true">' + ''.join(
-        '<line class="dg-ic-line" x1="%s" y1="%s" x2="%s" y2="%s"/>' % (a + b) for a, b in [
-            ((60, 4), (108, 32)), ((60, 4), (108, 72)), ((60, 4), (60, 100)), ((60, 4), (12, 72)), ((60, 4), (12, 32)),
-            ((108, 32), (108, 72)), ((108, 32), (60, 100)), ((108, 32), (12, 72)), ((108, 32), (12, 32)),
-            ((108, 72), (60, 100)), ((108, 72), (12, 72)), ((108, 72), (12, 32)),
-            ((60, 100), (12, 72)), ((60, 100), (12, 32)), ((12, 72), (12, 32))]) +
-        '<line class="dg-ic-accent" x1="60" y1="4" x2="12" y2="72"/>' + ''.join(
-        '<circle class="dg-ic-ink" cx="%s" cy="%s" r="5"/>' % p for p in [(60, 4), (108, 32), (108, 72), (60, 100), (12, 72), (12, 32)]) + '</svg>',
-    'generative-dynamics': '<svg viewBox="0 0 120 104" aria-hidden="true">' +
-        '<rect class="dg-ic-fill" x="6" y="2" width="108" height="22" rx="5"/>' +
-        ''.join('<line class="dg-ic-line" x1="%s" y1="24" x2="%s" y2="40"/>' % (a, b) for a in (22, 60, 98) for b in (22, 60, 98)) +
-        ''.join('<rect class="dg-ic-fill" x="%s" y="%s" width="32" height="16" rx="4"/>' % (x - 16, y) for x in (22, 60, 98) for y in (40, 63, 86)) +
-        '<line class="dg-ic-accent" x1="60" y1="56" x2="60" y2="63"/><line class="dg-ic-accent" x1="60" y1="79" x2="60" y2="86"/>' + '</svg>',
-    'attractor-states': '<svg viewBox="0 0 120 104" aria-hidden="true">' +
-        '<line class="dg-ic-line" x1="60" y1="96" x2="8" y2="36"/><line class="dg-ic-line" x1="60" y1="96" x2="112" y2="36"/>' +
-        '<line class="dg-ic-accent" x1="60" y1="96" x2="60" y2="8"/>' +
-        '<polyline class="dg-ic-accent" points="52,18 60,8 68,18"/>' +
-        '<circle class="dg-ic-ink" cx="60" cy="96" r="5"/></svg>',
+# a small drawing of each diagram for its card
+THUMBS = {
+    'problem-main': (
+        '<svg class="ov-thumb" viewBox="0 0 300 180" aria-hidden="true">' +
+        ''.join('<line class="t-line" x1="%s" y1="%s" x2="%s" y2="%s"/>' % (a + b) for i, a in enumerate(
+            [(150, 12), (222, 54), (222, 126), (150, 168), (78, 126), (78, 54)]) for b in
+            [(150, 12), (222, 54), (222, 126), (150, 168), (78, 126), (78, 54)][i + 1:]) +
+        '<line class="t-accent" x1="150" y1="12" x2="78" y2="54"/>' +
+        ''.join('<circle class="t-ink" cx="%s" cy="%s" r="6"/>' % p for p in
+                [(150, 12), (222, 54), (222, 126), (150, 168), (78, 126), (78, 54)]) + '</svg>'),
+    'generative-main': (
+        '<svg class="ov-thumb" viewBox="0 0 300 180" aria-hidden="true">' +
+        '<rect class="t-box" x="60" y="6" width="180" height="34" rx="6"/>' +
+        ''.join('<line class="t-line" x1="%s" y1="40" x2="%s" y2="62"/>' % (a, b) for a in (90, 150, 210) for b in (90, 150, 210)) +
+        ''.join('<rect class="%s" x="%s" y="%s" width="48" height="26" rx="5"/>' % ('t-cell-on' if (x, y) == (150, 106) else 't-cell', x - 24, y)
+                for x in (90, 150, 210) for y in (62, 106, 150)) +
+        '<line class="t-accent" x1="150" y1="88" x2="150" y2="106"/><line class="t-accent" x1="150" y1="132" x2="150" y2="150"/>' +
+        '</svg>'),
+    'attractors-main': (
+        '<svg class="ov-thumb" viewBox="0 0 300 180" aria-hidden="true">' +
+        '<line class="t-line" x1="150" y1="166" x2="62" y2="62"/><line class="t-line" x1="150" y1="166" x2="238" y2="62"/>' +
+        '<line class="t-accent" x1="150" y1="166" x2="150" y2="16"/><polyline class="t-accent" points="140,28 150,16 160,28"/>' +
+        '<polyline class="t-line" points="70,74 62,62 76,64"/><polyline class="t-line" points="224,64 238,62 230,74"/>' +
+        '<circle class="t-ink" cx="150" cy="166" r="6"/></svg>'),
 }
 
+CARDS = [
+    ('problem-main', 'Diagram I', 'Problem Complex',
+     'The six domains of the problem complex, and the crises and possibilities that pass between each pair of them.',
+     'One view'),
+    ('generative-main', 'Diagram II', 'Generative Dynamics',
+     'The generative dynamics as chains from emergent civilisational patterns to their ontological roots; traced one by one; and by register.',
+     'Chains &middot; Verticals &middot; Registers'),
+    ('attractors-main', 'Diagram III', 'Attractor States',
+     'The three attractors: the trajectories from the world-system, the matrix of their failure modes, and how they drive one another.',
+     'Trajectories &middot; Matrix &middot; Interconnections'),
+]
 
-def pager(i):
-    prev = PAGES[i - 1] if i > 0 else None
-    nxt = PAGES[i + 1] if i < len(PAGES) - 1 else None
-    out = '    <nav class="dg-pager" aria-label="Diagrams">\n'
-    if prev:
-        out += '      <a href="../%s/"><small>%s. Previous</small>%s</a>\n' % (prev[0], prev[1], prev[2])
-    else:
-        out += '      <a href="../../#problem-complex"><small>The article</small>Problem Complex</a>\n'
-    if nxt:
-        out += '      <a class="dg-next" href="../%s/"><small>%s. Next</small>%s</a>\n' % (nxt[0], nxt[1], nxt[2])
-    else:
-        out += '      <a class="dg-next" href="../"><small>All diagrams</small>Diagrams</a>\n'
-    return out + '    </nav>\n'
-
-
-def tabs(views):
-    return ('    <div class="dg-tabs" role="tablist">\n' +
-            ''.join('      <button class="dg-tab" type="button" role="tab" data-view="%s">%s</button>\n' % v for v in views) +
-            '    </div>\n')
+SOURCE = ('    <p class="dg-source wide-top">Adapted from <a href="https://maxramsahoye.github.io/themetacrisismap/" target="_blank" rel="noopener">'
+          '<em>The Metacrisis Map</em></a>; the page follows the diagram pages of <a href="https://maxramsahoye.github.io/complexemergencemodel.systems/diagram/" '
+          'target="_blank" rel="noopener"><em>Complex Emergence</em></a> and <a href="https://maxramsahoye.github.io/mechanicsofmetautopia.ai/diagrams/" '
+          'target="_blank" rel="noopener"><em>The Mechanics of Meta-Utopia</em></a>. Terms are defined in '
+          '<a href="https://maxramsahoye.github.io/civilisationtheory/" target="_blank" rel="noopener"><em>The Civilisational Map</em></a>.</p>\n')
 
 
-def view(name, hint, wide=False, extra=''):
-    return ('    <section class="dg-view" id="view-%s" role="tabpanel">\n' % name +
-            '      <p class="dg-hint">%s</p>\n' % hint + extra +
-            ('      <figure class="dg-figure%s"></figure>\n' % (' dg-wide' if wide else '') if not extra else '') +
-            '      <div class="dg-panel" aria-live="polite"></div>\n    </section>\n')
+def section(view_id, hint, wide=False, inner=None, label=''):
+    body = inner if inner is not None else '      <figure class="dg-figure%s"></figure>\n' % (' dg-wide' if wide else '')
+    return ('    <section class="dg-view" id="%s" aria-label="%s" hidden>\n' % (view_id, label) +
+            ('      <p class="dg-hint">%s</p>\n' % hint if hint is not None else '') + body +
+            '      <div class="dg-panel" aria-live="polite"></div>\n    </section>\n\n')
 
 
-BODIES = {
-    'problem-complex': lambda: (
-        '    <p class="dg-lede">What makes the crises of the metacrisis a complex rather than a list is that they compound one another. '
-        'Each line joins two of the <a href="../../#six-domains">six domains</a>: select one to see the crises each drives in the other, '
-        'and the possibilities that run the other way; select a domain to see its lines.</p>\n' +
-        '    <section class="dg-view" id="view-network">\n      <p class="dg-hint">Select a line or a domain.</p>\n'
-        '      <figure class="dg-figure"></figure>\n      <div class="dg-panel" aria-live="polite"></div>\n    </section>\n'),
-    'generative-dynamics': lambda: (
-        '    <p class="dg-lede">The <a href="../../#generative-dynamics">generative dynamics</a> that (re)produce the problem complex, in two views: '
-        'as <em>chains</em>, in which three emergent civilisational patterns run down through game, systems and evolutionary theory to '
-        'ontological roots; as <em>verticals</em>, single dynamics traced from their roots to what they give rise to; and as <em>registers</em>, '
-        'the disciplinary lenses through which each can be read.</p>\n' +
-        tabs([('chains', 'Chains'), ('verticals', 'Verticals'), ('registers', 'Registers')]) +
-        view('chains', 'Select a dynamic, or a line to see how one gives rise to the next.', wide=True) +
-        '    <section class="dg-view" id="view-verticals" role="tabpanel">\n'
-        '      <div class="dg-subtabs" role="group" aria-label="Verticals"></div>\n'
-        '      <p class="dg-hint"></p>\n'
-        '      <figure class="dg-figure dg-wide"></figure>\n'
-        '      <div class="dg-panel" aria-live="polite"></div>\n    </section>\n' +
-        view('registers', 'Select a dynamic. The map reads them in seven registers; the article folds techno-economic into the systems-theoretic, and ontological-phenomenological into the epistemic-ontological.', wide=True)),
-    'attractor-states': lambda: (
-        '    <p class="dg-lede">The <a href="../../#attractor-states">attractor states</a> towards which the generative dynamics vector: '
-        'the three trajectories from the world-system as it stands, the matrix of the two failure modes they resolve or leave open, '
-        'and the ways the attractors drive one another.</p>\n' +
-        tabs([('trajectories', 'Trajectories'), ('matrix', 'Matrix'), ('interconnections', 'Interconnections')]) +
-        view('trajectories', 'Select a trajectory, or the world-system it starts from.') +
-        view('matrix', 'Rows: whether multipolar competition is resolved. Columns: whether control is concentrated.', extra=(
-            '      <div class="dg-matrix">\n'
-            '        <div class="dg-head dg-corner"></div>\n'
-            '        <div class="dg-head">Unstable uni-polar control</div>\n'
-            '        <div class="dg-head">Solves coordination failure</div>\n'
-            '        <div class="dg-head dg-row">Unstable multipolar competition</div>\n'
-            '        <button class="dg-cell" type="button" data-id="mutual-reinforcement"><small>1.5. Mutual reinforcement</small><span>Catastrophes ⇄ Dystopias</span></button>\n'
-            '        <button class="dg-cell" type="button" data-id="dystopias"><small>2. The second attractor</small><span>Dystopias</span></button>\n'
-            '        <div class="dg-head dg-row">Solves power concentration</div>\n'
-            '        <button class="dg-cell" type="button" data-id="catastrophes"><small>1. The first attractor</small><span>Catastrophes</span></button>\n'
-            '        <button class="dg-cell" type="button" data-id="alignment"><small>3. The third attractor</small><span>Civilisation Alignment</span></button>\n'
-            '      </div>\n')) +
-        view('interconnections', 'Select a line to see how one attractor drives the other.')),
-}
+MATRIX = (
+    '      <div class="dg-matrix">\n'
+    '        <div class="dg-head dg-corner"></div>\n'
+    '        <div class="dg-head">Unstable uni-polar control</div>\n'
+    '        <div class="dg-head">Solves coordination failure</div>\n'
+    '        <div class="dg-head dg-row">Unstable multipolar competition</div>\n'
+    '        <button class="dg-cell" type="button" data-id="mutual-reinforcement"><small>1.5. Mutual reinforcement</small><span>Catastrophes \u21c4 Dystopias</span></button>\n'
+    '        <button class="dg-cell" type="button" data-id="dystopias"><small>2. The second attractor</small><span>Dystopias</span></button>\n'
+    '        <div class="dg-head dg-row">Solves power concentration</div>\n'
+    '        <button class="dg-cell" type="button" data-id="catastrophes"><small>1. The first attractor</small><span>Catastrophes</span></button>\n'
+    '        <button class="dg-cell" type="button" data-id="alignment"><small>3. The third attractor</small><span>Civilisation Alignment</span></button>\n'
+    '      </div>\n')
 
 
 def write(path, html):
@@ -218,28 +188,67 @@ def write(path, html):
     print('Wrote', path)
 
 
-# the index of diagrams
 b = '../'
+tabs = ''.join(
+    '      <div class="tab-group" role="tablist" aria-label="%s">\n' % name +
+    ''.join('        <button type="button" role="tab" aria-selected="%s" data-show="%s">%s</button>\n'
+            % ('true' if key == 'overview-main' else 'false', key, label) for key, label in buttons) +
+    '      </div>\n' for name, buttons in GROUPS)
 cards = ''.join(
-    '      <li><a class="dg-card" href="%s/">%s<div><small>%s</small><h2>%s</h2><p>%s</p></div></a></li>\n'
-    % (key, ICONS[key], num, title, desc) for key, num, title, desc in PAGES)
-write('diagrams/index.html',
-      HEAD.format(b=b, key='index', title='Diagrams — The Metacrisis', site=SITE, url=SITE + 'diagrams/',
-                  desc='The metacrisis as problem complex, generative dynamics and attractor states, drawn as interactive diagrams.',
-                  back='../', back_label='Back to the article') +
-      '    <p class="dg-kicker"><a href="../">The Metacrisis</a></p>\n'
-      '    <h1 class="dg-title">Diagrams</h1>\n'
-      '    <p class="dg-lede">The article&rsquo;s three parts drawn as interactive diagrams: what is in crisis, what produces the crisis, and where it leads.</p>\n'
-      '    <ul class="dg-cards">\n' + cards + '    </ul>\n' + SOURCE +
-      FOOT.format(b=b, scripts=''))
+    '        <button type="button" class="ov-card" data-go="%s">\n          %s\n          <p class="ov-kicker">%s</p>\n'
+    '          <h2 class="ov-title">%s</h2>\n          <p class="ov-desc">%s</p>\n          <p class="ov-views">%s</p>\n        </button>\n'
+    % (key, THUMBS[key], kicker, title, desc, views) for key, kicker, title, desc, views in CARDS)
 
-# a page for each part
-for i, (key, num, title, desc) in enumerate(PAGES):
-    b = '../../'
-    write('diagrams/%s/index.html' % key,
-          HEAD.format(b=b, key=key, title='%s — Diagrams — The Metacrisis' % title, site=SITE, url=SITE + 'diagrams/%s/' % key,
-                      desc=desc, back='../', back_label='Back to the diagrams') +
-          '    <p class="dg-kicker"><a href="../">Diagrams</a> &middot; %s</p>\n' % num +
-          '    <h1 class="dg-title">%s</h1>\n' % title +
-          BODIES[key]() + SOURCE + pager(i) +
-          FOOT.format(b=b, scripts='  <script src="%sassets/diagrams-data.js?v=dg1"></script>\n  <script src="%sassets/diagrams.js?v=dg1"></script>\n' % (b, b)))
+page = (HEAD.format(b=b, title='Diagrams \u2014 The Metacrisis', site=SITE, url=SITE + 'diagrams/',
+                    desc='The metacrisis as problem complex, generative dynamics and attractor states, drawn as interactive diagrams.',
+                    back='../', back_label='Back to the article') +
+        '    <div class="diagram-top wide-top">\n'
+        '    <div class="diagram-head">\n'
+        '    <h1 class="page-title"><a class="heading-link title-top" href="#">Diagrams</a></h1>\n'
+        '    <p class="diagram-desc"></p>\n'
+        '    </div>\n'
+        '    <div class="view-tabs" aria-label="Diagrams">\n' + tabs + '    </div>\n'
+        '    </div>\n\n'
+        '    <section class="overview-view" aria-label="All Diagrams">\n      <div class="ov-grid">\n' + cards + '      </div>\n    </section>\n\n' +
+        section('view-network', 'Select a line or a domain.', label='Problem Complex') +
+        section('view-chains', 'Select a dynamic, or a line to see how one gives rise to the next.', wide=True, label='Generative Dynamics: Chains') +
+        section('view-verticals', '', wide=True, label='Generative Dynamics: Verticals',
+                inner='      <div class="dg-subtabs" role="group" aria-label="Verticals"></div>\n      <p class="dg-hint"></p>\n'
+                      '      <figure class="dg-figure dg-wide"></figure>\n').replace('      <p class="dg-hint"></p>\n      <div class="dg-subtabs"', '      <div class="dg-subtabs"', 1) +
+        section('view-registers', 'Select a dynamic.', wide=True, label='Generative Dynamics: Registers') +
+        section('view-trajectories', 'Select a trajectory, or the world-system it starts from.', label='Attractor States: Trajectories') +
+        section('view-matrix', 'Rows: whether multipolar competition is resolved. Columns: whether control is concentrated.', inner=MATRIX, label='Attractor States: Matrix') +
+        section('view-interconnections', 'Select a line to see how one attractor drives the other.', label='Attractor States: Interconnections') +
+        SOURCE +
+        FOOT.format(b=b))
+write('diagrams/index.html', page)
+
+# the earlier pages, kept as redirects to their views (with the views they
+# had as tabs carried across)
+REDIRECTS = {
+    'problem-complex': ('problem-complex', {}),
+    'generative-dynamics': ('generative-dynamics', {'chains': 'generative-dynamics', 'verticals': 'generative-dynamics-verticals',
+                                                    'registers': 'generative-dynamics-registers'}),
+    'attractor-states': ('attractor-states', {'trajectories': 'attractor-states', 'matrix': 'attractor-states-matrix',
+                                              'interconnections': 'attractor-states-interconnections'}),
+}
+for old, (slug, tabmap) in REDIRECTS.items():
+    js_map = '{' + ', '.join("'%s': '%s'" % kv for kv in tabmap.items()) + '}'
+    write('diagrams/%s/index.html' % old, '''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Diagrams \u2014 The Metacrisis</title>
+  <link rel="canonical" href="%sdiagrams/#%s">
+  <meta http-equiv="refresh" content="0; url=../#%s">
+  <script>
+    // this diagram now has a view of its own on the Diagrams page
+    var tabs = %s;
+    location.replace('../#' + (tabs[location.hash.slice(1)] || '%s'));
+  </script>
+</head>
+<body>
+  <p><a href="../#%s">Diagrams</a></p>
+</body>
+</html>
+''' % (SITE, slug, slug, js_map, slug, slug))
