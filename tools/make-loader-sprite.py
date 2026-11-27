@@ -15,7 +15,7 @@ from PIL import Image, ImageSequence
 
 SRC = 'Penrose Triangle.gif'
 OUT = 'assets/loader-tribar.webp'
-SIZE = 200          # each frame, square (the loader is drawn at 120px)
+SIZE = 200          # each frame, square (the loader is drawn at 150px)
 QUALITY = 70
 PAPER = 235         # lighter than this is paper, and clears
 INK = 40            # darker than this is full line
