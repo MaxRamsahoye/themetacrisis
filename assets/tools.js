@@ -48,25 +48,24 @@
     '  font-family: Inter, sans-serif; font-size: 13px; border-radius: 999px; pointer-events: none;',
     '  transform: translate(-50%, -100%); opacity: 0; transition: opacity 0.2s ease; }',
     '.copy-toast.show { opacity: 1; }',
-    // the top menu: the site's pages across the top centre, the current one
-    // underlined in the accent crimson
-    '.top-nav { position: absolute; z-index: 30; top: 34px; left: 50%; transform: translateX(-50%);',
-    '  display: flex; gap: 32px; margin: 0; padding: 0; list-style: none;',
-    "  font-family: 'IBM Plex Sans', sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 0.01em;",
-    '  white-space: nowrap; }',
+    // the top menu: the site's pages across the top centre (as on
+    // mechanicsofmetautopia.ai)
+    '.top-nav { position: absolute; z-index: 30; top: 36px; left: 50%; transform: translateX(-50%);',
+    '  display: flex; gap: 36px; margin: 0; padding: 0; list-style: none;',
+    '  font-family: Inter, sans-serif; font-size: 15px; letter-spacing: -0.005em; white-space: nowrap; }',
     '.top-nav[hidden] { display: none; }',
-    '.top-nav a { color: var(--muted, #8c8c8c); text-decoration: none; padding: 4px 0;',
+    '.top-nav a { color: var(--muted, #8c8c8c); text-decoration: none; padding-bottom: 4px;',
     '  border-bottom: 1.5px solid transparent; transition: color 0.2s ease, border-color 0.2s ease; }',
     '.top-nav a:hover { color: var(--canvas-ink); }',
-    '.top-nav a[aria-current="page"] { color: var(--canvas-ink); border-bottom-color: #dc143c; }',
-    'html[data-theme="dark"] .top-nav a[aria-current="page"] { border-bottom-color: #ffb3bf; }',
-    '@media (max-width: 600px) { .top-nav { top: 26px; gap: 24px; font-size: 14px; } }',
-    // (on the article the corners are taken by the title and the controls,
-    // so on narrow screens the menu sits beneath the title instead)
+    '.top-nav a[aria-current="page"] { color: var(--canvas-ink); border-bottom-color: currentColor; }',
+    'html .top-nav a.top-nav-ext { color: var(--muted, #8c8c8c); }',
+    'html .top-nav a.top-nav-ext:hover { color: var(--canvas-ink); }',
+    // (two pages, so unlike MoMU's seven it stays on narrow screens: beneath
+    // the title on the article, where the corners are taken by the title and
+    // the controls, and beside the back arrow elsewhere)
     '@media (max-width: 760px) { body:has(.frame-header) .top-nav { top: 78px; left: 24px; transform: none; } }',
-    // (on the other pages, beside the back arrow, clear of the title in the corner)
-    '@media (max-width: 600px) { body:not(:has(.frame-header)) .top-nav { top: 19px; left: 60px; transform: none; } }',
-    '@media (max-width: 360px) { .top-nav { gap: 16px; font-size: 13px; } body:not(:has(.frame-header)) .top-nav { left: 52px; } }'
+    '@media (max-width: 600px) { .top-nav { gap: 24px; } body:not(:has(.frame-header)) .top-nav { top: 22px; left: 60px; transform: none; } }',
+    '@media (max-width: 360px) { .top-nav { gap: 18px; font-size: 14px; } body:not(:has(.frame-header)) .top-nav { left: 52px; } }'
   ].join('\n');
   var style = document.createElement('style');
   style.textContent = css;
@@ -76,20 +75,30 @@
 
   (function () {
     var base = new URL('../', script.src);
-    // each page, and the folder its pages share (so the diagrams' own pages
-    // count as Diagrams)
     var pages = [['Article', ''], ['Diagrams', 'diagrams/']];
+    // pages that count as one of those sections (none yet)
+    var sectionOf = {};
     var nav = document.createElement('nav');
     nav.className = 'top-nav';
     nav.setAttribute('aria-label', 'Pages');
     pages.forEach(function (pg) {
       var a = document.createElement('a');
       var url = new URL(pg[1], base);
-      a.href = url.pathname;
+      // pages on other sites open in a new tab
+      var external = /^https?:/.test(pg[1]);
+      a.href = external ? url.href : url.pathname;
+      if (external) {
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.className = 'top-nav-ext';
+      }
       a.textContent = pg[0];
+      // a section's subpages keep its menu entry marked
       var here = location.pathname.replace(/index\.html$/, '');
-      var current = pg[1] ? here.indexOf(url.pathname) === 0 : here === url.pathname;
-      if (current) a.setAttribute('aria-current', 'page');
+      if (url.pathname === here || (pg[1] && !external && here.indexOf(url.pathname) === 0)) a.setAttribute('aria-current', 'page');
+      Object.keys(sectionOf).forEach(function (k) {
+        if (sectionOf[k] === pg[1] && here.indexOf(new URL(k, base).pathname) === 0) a.setAttribute('aria-current', 'page');
+      });
       nav.appendChild(a);
     });
     document.body.insertBefore(nav, document.body.firstChild);
