@@ -111,7 +111,7 @@ GROUPS = [
     ('All Diagrams', [('overview-main', 'All Diagrams')]),
     ('Problem Complex', [('problem-main', 'Problem Complex')]),
     ('Generative Dynamics', [('generative-main', 'Generative Dynamics'), ('generative-verticals-alt', 'Verticals'),
-                             ('generative-registers-alt', 'Registers')]),
+                             ('generative-categories-alt', 'Categories')]),
     ('Attractor States', [('attractors-main', 'Attractor States'), ('attractors-matrix-alt', 'Matrix'),
                           ('attractors-interconnections-alt', 'Interconnections')]),
 ]
@@ -147,8 +147,8 @@ CARDS = [
      'The six domains of the problem complex, and the crises and possibilities that pass between each pair of them.',
      'One view'),
     ('generative-main', 'Diagram II', 'Generative Dynamics',
-     'The generative dynamics as chains from emergent civilisational patterns to their ontological roots; traced one by one; and by register.',
-     'Chains &middot; Verticals &middot; Registers'),
+     'The generative dynamics as chains from emergent civilisational patterns to their ontological roots; traced one by one; and by category.',
+     'Chains &middot; Verticals &middot; Categories'),
     ('attractors-main', 'Diagram III', 'Attractor States',
      'The three attractors: the trajectories from the world-system, the matrix of their failure modes, and how they drive one another.',
      'Trajectories &middot; Matrix &middot; Interconnections'),
@@ -215,11 +215,10 @@ page = (HEAD.format(b=b, title='Diagrams \u2014 The Metacrisis', site=SITE, url=
         section('view-verticals', '', wide=True, label='Generative Dynamics: Verticals',
                 inner='      <div class="dg-subtabs" role="group" aria-label="Verticals"></div>\n      <p class="dg-hint"></p>\n'
                       '      <figure class="dg-figure dg-wide"></figure>\n').replace('      <p class="dg-hint"></p>\n      <div class="dg-subtabs"', '      <div class="dg-subtabs"', 1) +
-        section('view-registers', 'Select a dynamic.', wide=True, label='Generative Dynamics: Registers') +
+        section('view-categories', 'Select a dynamic.', wide=True, label='Generative Dynamics: Categories') +
         section('view-trajectories', 'Select a trajectory, or the world-system it starts from.', label='Attractor States: Trajectories') +
         section('view-matrix', 'Rows: whether multipolar competition is resolved. Columns: whether control is concentrated.', inner=MATRIX, label='Attractor States: Matrix') +
         section('view-interconnections', 'Select a line to see how one attractor drives the other.', label='Attractor States: Interconnections') +
-        SOURCE +
         FOOT.format(b=b))
 write('diagrams/index.html', page)
 
@@ -228,7 +227,7 @@ write('diagrams/index.html', page)
 REDIRECTS = {
     'problem-complex': ('problem-complex', {}),
     'generative-dynamics': ('generative-dynamics', {'chains': 'generative-dynamics', 'verticals': 'generative-dynamics-verticals',
-                                                    'registers': 'generative-dynamics-registers'}),
+                                                    'registers': 'generative-dynamics-categories', 'categories': 'generative-dynamics-categories'}),
     'attractor-states': ('attractor-states', {'trajectories': 'attractor-states', 'matrix': 'attractor-states-matrix',
                                               'interconnections': 'attractor-states-interconnections'}),
 }

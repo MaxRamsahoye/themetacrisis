@@ -115,8 +115,8 @@
       desc: 'The <a href="../#generative-dynamics">generative dynamics</a> as chains: three emergent civilisational patterns running down through geopolitics and economics, game, systems and evolutionary theory, to their ontological roots.' },
     'generative-verticals-alt': { section: 'view-verticals', title: 'Generative Dynamics: Verticals', slug: 'generative-dynamics-verticals',
       desc: 'Single generative dynamics traced from their roots, through each order, to what they give rise to &ndash; and the generative conditions of existential risk, and of existential flourishing.' },
-    'generative-registers-alt': { section: 'view-registers', title: 'Generative Dynamics: Registers', slug: 'generative-dynamics-registers',
-      desc: 'The generative dynamics grouped by the disciplinary lenses through which each can be read: the map&rsquo;s seven registers, of which the article folds techno-economic into the systems-theoretic and ontological-phenomenological into the epistemic-ontological.' },
+    'generative-categories-alt': { section: 'view-categories', title: 'Generative Dynamics: Categories', slug: 'generative-dynamics-categories',
+      desc: 'The generative dynamics grouped by the disciplinary lenses through which each can be read: the map&rsquo;s seven categories, of which the article folds techno-economic into the systems-theoretic and ontological-phenomenological into the epistemic-ontological.' },
     'attractors-main': { section: 'view-trajectories', title: 'Attractor States: Trajectories', slug: 'attractor-states',
       desc: 'The <a href="../#attractor-states">attractor states</a> towards which the generative dynamics vector: the three trajectories from the world-system as it stands.' },
     'attractors-matrix-alt': { section: 'view-matrix', title: 'Attractor States: Matrix', slug: 'attractor-states-matrix',
@@ -162,7 +162,8 @@
 
     function fromAddress() {
       show = 'overview-main';
-      Object.keys(VIEWS).forEach(function (k) { if (VIEWS[k].slug && location.hash === '#' + VIEWS[k].slug) show = k; });
+      var hash = location.hash === '#generative-dynamics-registers' ? '#generative-dynamics-categories' : location.hash;  // (its earlier name)
+      Object.keys(VIEWS).forEach(function (k) { if (VIEWS[k].slug && hash === '#' + VIEWS[k].slug) show = k; });
     }
 
     buttons.forEach(function (b) {
@@ -313,15 +314,15 @@
     choose('exp-tech-accel');
   }
 
-  // the registers, a row of them at a time, as the map lays them out
-  var REGISTER_ROWS = [['Game-Theoretic', 'Systems-Theoretic'], ['Behavioural-Economic', 'Techno-Economic'], ['Cultural-Psychological'], ['Ontological-Phenomenological', 'Mytho-Poetic']];
+  // the categories, a row of them at a time, as the map lays them out
+  var CATEGORY_ROWS = [['Game-Theoretic', 'Systems-Theoretic'], ['Behavioural-Economic', 'Techno-Economic'], ['Cultural-Psychological'], ['Ontological-Phenomenological', 'Mytho-Poetic']];
 
-  function generativeRegisters() {
-    var view = document.getElementById('view-registers');
+  function generativeCategories() {
+    var view = document.getElementById('view-categories');
     var groups = {};
     genCategoryGroups.forEach(function (g) { groups[g.label] = g; });
     var W = 208, H = 92, PITCH = 224, GAP = 56, ROW = 172, inner = '', y = 64;
-    REGISTER_ROWS.forEach(function (row) {
+    CATEGORY_ROWS.forEach(function (row) {
       var total = row.reduce(function (n, l) { return n + groups[l].ids.length * PITCH - (PITCH - W); }, 0) + GAP * (row.length - 1);
       var x = (1200 - total) / 2;
       row.forEach(function (label) {
@@ -337,7 +338,7 @@
     var out = panel(view);
     var choose = selectable(root, function (id) {
       var reg = genCategoryGroups.filter(function (g) { return g.ids.indexOf(id) >= 0; })[0];
-      conceptPanel(out, id, reg ? reg.label + ' register' : 'Generative dynamic');
+      conceptPanel(out, id, reg ? reg.label + ' category' : 'Generative dynamic');
     });
     choose('multipolar-traps');
   }
@@ -464,10 +465,10 @@
     inner += nodes.map(function (n) {
       var below = n.ang > 0;
       return '<g class="dg-node" data-id="' + n.id + '"><circle class="dg-dot" cx="' + n.x + '" cy="' + n.y + '" r="13"/>' +
-        '<text class="dg-label" x="' + n.x + '" y="' + (n.y + (below ? 52 : -60)) + '" font-size="28" text-anchor="middle">' + n.label + '</text>' +
-        '<text class="dg-small" x="' + n.x + '" y="' + (n.y + (below ? 82 : -30)) + '" font-size="14" text-anchor="middle">' + n.full + '</text></g>';
+        '<text class="dg-label" x="' + n.x + '" y="' + (n.y + (below ? 62 : -76)) + '" font-size="38" text-anchor="middle">' + n.label + '</text>' +
+        '<text class="dg-small" x="' + n.x + '" y="' + (n.y + (below ? 96 : -36)) + '" font-size="20" text-anchor="middle">' + n.full + '</text></g>';
     }).join('');
-    var root = svg(view.querySelector('.dg-figure'), '80 40 840 690', inner);
+    var root = svg(view.querySelector('.dg-figure'), '20 0 960 760', inner);
     root.querySelectorAll('.dg-node').forEach(function (n) { n.style.pointerEvents = 'none'; });
     var out = panel(view);
     var choose = selectable(root, function (id) {
@@ -482,7 +483,7 @@
   // ---- the page ---------------------------------------------------------
 
   problemComplex();
-  generativeChains(); generativeVerticals(); generativeRegisters();
+  generativeChains(); generativeVerticals(); generativeCategories();
   attractorTrajectories(); attractorMatrix(); attractorInterconnections();
   views();
 })();
