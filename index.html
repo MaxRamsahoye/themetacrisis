@@ -13,6 +13,11 @@
         if ('scrollRestoration' in history) {
           history.scrollRestoration = 'manual';
         }
+        // a refresh always starts again at the top, even with a section in the
+        // address (as on the PDF page): the Overview stays hidden until the
+        // arrow is pressed or the page is scrolled
+        var navType = (performance.getEntriesByType && (performance.getEntriesByType('navigation')[0] || {}).type) || '';
+        if (navType === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search);
         if (!location.hash) window.scrollTo(0, 0);
       } catch (e) {}
       try {
