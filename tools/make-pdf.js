@@ -54,9 +54,9 @@ const CSS = `
   /* (the space above each part, without a dividing line) */
   section.divided > h2:first-child { margin-top: 0; }
   h2 { margin: 28pt 0 9pt; font-size: 20pt; font-weight: 600; line-height: 1.2; break-after: avoid; }
-  /* the top-level headings (the parts) in ET Bembo's true italic */
-  body > section > h2 { font-style: italic; font-weight: 400; font-synthesis: none; -webkit-text-stroke: 0.45pt currentColor; }
-  h3 { margin: 20pt 0 7pt; font-size: 15.5pt; font-weight: 600; font-style: normal; break-after: avoid; }
+  /* the top-level headings (the parts) upright; the subheadings in ET Bembo's true italic */
+  body > section > h2 { font-style: normal; font-weight: 400; -webkit-text-stroke: 0.45pt currentColor; }
+  h3 { margin: 20pt 0 7pt; font-size: 15.5pt; font-weight: 400; font-style: italic; font-synthesis: none; -webkit-text-stroke: 0.3pt currentColor; break-after: avoid; }
   h4, h5 { margin: 16pt 0 5pt; font-size: 13.5pt; font-weight: 600; break-after: avoid; }
   /* within a frame, as on the site: a small IBM Plex label, then italic */
   h4 { margin: 18pt 0 7pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }

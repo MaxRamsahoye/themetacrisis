@@ -333,11 +333,11 @@
       margin-top: 18px;
     }
 
-    /* the top-level headings (Civilisational, Meta, Macro: the doc's h1s)
-       in italic; ET Bembo has no bold italic, so its true italic takes on
-       weight from a hairline stroke rather than a faked bold */
+    /* the top-level headings (the parts: the doc's h1s) upright, and the
+       subheadings in italic; ET Bembo has no bold italic, so its true italic
+       takes on weight from a hairline stroke rather than a faked bold */
     .article-body > section:not(#overview):not(.in-band) > h2 {
-      font-style: italic;
+      font-style: normal;
     }
 
     html.serif-headings .article-body > section:not(#overview):not(.in-band) > h2 {
@@ -347,9 +347,11 @@
     }
 
     html.serif-headings .article-body h3 {
+      font-style: italic;
       font-weight: 400;
+      font-synthesis: none;
       font-size: 1.2em;
-      -webkit-text-stroke: 0.35px currentColor;
+      -webkit-text-stroke: 0.45px currentColor;
     }
 
     /* c: only links to other sites turn blue */
