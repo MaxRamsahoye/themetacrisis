@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="The Metacrisis: as Problem Complex, Generative Dynamics and Attractor States, as a PDF.">
-  <link id="favicon-ico" rel="icon" href="../favicon/favicon-light.ico?v=grid2" sizes="any">
-  <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32-light.png?v=grid2">
-  <link id="favicon-192" rel="icon" type="image/png" sizes="192x192" href="../favicon/favicon-192-light.png?v=grid2">
-  <link id="favicon-apple" rel="apple-touch-icon" href="../favicon/apple-touch-icon-light.png?v=grid2">
+  <link id="favicon-ico" rel="icon" href="../favicon/favicon-light.ico?v=penrose" sizes="any">
+  <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32-light.png?v=penrose">
+  <link id="favicon-192" rel="icon" type="image/png" sizes="192x192" href="../favicon/favicon-192-light.png?v=penrose">
+  <link id="favicon-apple" rel="apple-touch-icon" href="../favicon/apple-touch-icon-light.png?v=penrose">
   <script>
     try {
         if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -37,10 +37,10 @@
       if (t === 'dark') document.documentElement.setAttribute('data-theme', t);
       if (localStorage.getItem('tmc.blueLinks') !== 'off') document.documentElement.classList.add('colour');  // blue links (c): on by default
       if (localStorage.getItem('tmc.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
-      // the band colour (b): midnight green by default, or sepia, midnight blue or black
-      var band = localStorage.getItem('tmc.bandColour') || 'green';
-      if (band === 'purple') band = 'green';
-      if (band === 'green' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+      // the band colour (b): crimson by default, or sepia, midnight blue or black
+      var band = localStorage.getItem('tmc.bandColour') || 'crimson';
+      if (band === 'purple' || band === 'green') band = 'crimson';
+      if (band === 'crimson' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
     } catch (e) {}
   </script>
   <title>PDF — The Metacrisis</title>
@@ -62,7 +62,7 @@
     html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {
       --canvas-ink: #000000;
       --muted: #8c8c8c;
-      --link-blue: #167e49;
+      --link-blue: #dc143c;
     }
 
     /* (the site's name pinned in the top-right corner as the pages scroll;

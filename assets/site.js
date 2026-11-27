@@ -177,7 +177,7 @@
       'favicon-192': 'favicon-192-' + suffix + '.png', 'favicon-apple': 'apple-touch-icon-' + suffix + '.png' };
     Object.keys(ids).forEach(function (id) {
       var el = document.getElementById(id);
-      if (el) el.href = base + 'favicon/' + ids[id] + '?v=grid2';
+      if (el) el.href = base + 'favicon/' + ids[id] + '?v=penrose';
     });
   }
 
@@ -462,9 +462,9 @@
       playPianoClick();
       spawnRipple(pointer.x, pointer.y, getComputedStyle(document.body).color);
     } else if (e.key === 'b' || e.key === 'B') {
-      // b: cycle the band colour, green / sepia / midnight / black (shared with the article)
+      // b: cycle the band colour, crimson / sepia / midnight / black (shared with the article)
       var root = document.documentElement;
-      var bands = ['green', '', 'midnight', 'black'];
+      var bands = ['crimson', '', 'midnight', 'black'];
       var cur = bands.filter(function (b) { return b && root.classList.contains('band-' + b); })[0] || '';
       var next = bands[(bands.indexOf(cur) + 1) % bands.length];
       bands.forEach(function (b) { if (b) root.classList.remove('band-' + b); });

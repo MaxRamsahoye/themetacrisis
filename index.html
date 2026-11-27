@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link id="favicon-ico" rel="icon" href="favicon/favicon-light.ico?v=grid2" sizes="any">
-  <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32-light.png?v=grid2">
-  <link id="favicon-192" rel="icon" type="image/png" sizes="192x192" href="favicon/favicon-192-light.png?v=grid2">
-  <link id="favicon-apple" rel="apple-touch-icon" href="favicon/apple-touch-icon-light.png?v=grid2">
+  <link id="favicon-ico" rel="icon" href="favicon/favicon-light.ico?v=penrose" sizes="any">
+  <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32-light.png?v=penrose">
+  <link id="favicon-192" rel="icon" type="image/png" sizes="192x192" href="favicon/favicon-192-light.png?v=penrose">
+  <link id="favicon-apple" rel="apple-touch-icon" href="favicon/apple-touch-icon-light.png?v=penrose">
   <script>
     (function () {
       try {
@@ -38,20 +38,20 @@
         }
         if (t === 'dark') {
           var suffix = 'dark';
-          document.getElementById('favicon-ico').href = 'favicon/favicon-' + suffix + '.ico?v=grid2';
-          document.getElementById('favicon-32').href = 'favicon/favicon-32-' + suffix + '.png?v=grid2';
-          document.getElementById('favicon-192').href = 'favicon/favicon-192-' + suffix + '.png?v=grid2';
-          document.getElementById('favicon-apple').href = 'favicon/apple-touch-icon-' + suffix + '.png?v=grid2';
+          document.getElementById('favicon-ico').href = 'favicon/favicon-' + suffix + '.ico?v=penrose';
+          document.getElementById('favicon-32').href = 'favicon/favicon-32-' + suffix + '.png?v=penrose';
+          document.getElementById('favicon-192').href = 'favicon/favicon-192-' + suffix + '.png?v=penrose';
+          document.getElementById('favicon-apple').href = 'favicon/apple-touch-icon-' + suffix + '.png?v=penrose';
         }
       } catch (e) {}
       try {
         if (localStorage.getItem('tmc.blueLinks') !== 'off') document.documentElement.classList.add('colour');  // blue links (c): on by default
         // ET Bembo headings are the default; f switches to Inter and back
         if (localStorage.getItem('tmc.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
-        // the band colour (b): midnight green by default, or sepia, midnight blue or black
-        var band = localStorage.getItem('tmc.bandColour') || 'green';
-        if (band === 'purple') band = 'green';  // the default band was purple before it was green
-        if (band === 'green' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+        // the band colour (b): crimson by default, or sepia, midnight blue or black
+        var band = localStorage.getItem('tmc.bandColour') || 'crimson';
+        if (band === 'purple' || band === 'green') band = 'crimson';  // the default band was purple, then green, before it was crimson
+        if (band === 'crimson' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
         // design 2 is the default; d switches to design 1 and back
         if (localStorage.getItem('tmc.design') !== '1') document.documentElement.classList.add('design-2');
         // the Overview's shaded band is the default; h switches to dividing lines
@@ -69,7 +69,7 @@
   <meta property="og:image" content="https://maxramsahoye.github.io/themetacrisis/preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A three-by-three grid of green squares, its centre column darker: the site’s loading mark">
+  <meta property="og:image:alt" content="A Penrose triangle in cream on crimson: the site’s mark">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,7 +118,7 @@
 
     :root {
       /* the accent of the contents numbers, the progress ring and bar: the
-         link green, as the dividing lines (green in the light theme, mint
+         link crimson, as the dividing lines (crimson in the light theme, light crimson
          in the dark) */
       --mint: var(--link-blue);
       --frame-bg: var(--canvas-bg);
@@ -183,27 +183,27 @@
       --canvas-ink: #ffffff;
       --canvas-accent: #ffffff;
       --canvas-track-tint: rgba(255, 255, 255, 0.15);
-      --selection-bg: rgba(148, 218, 183, 0.35);
-      --note-highlight: #174b33;
-      --rule: #133e26;
+      --selection-bg: rgba(255, 138, 156, 0.35);
+      --note-highlight: #4b1722;
+      --rule: #3e1320;
       --muted: #8c8c8c;
-      --link-blue: #8dd9aa;
-      /* the midnight green, as with the white theme's default band */
-      --inverse-bg: #0a2d1b;
+      --link-blue: #ffb3bf;
+      /* the crimson, as with the white theme's default band */
+      --inverse-bg: #a50e2d;
       --inverse-ink: #fbf6ec;
-      --inverse-link: #8dd9aa;
+      --inverse-link: #ffb3bf;
     }
 
-    /* b (white theme only) cycles the Overview and footer: midnight green
+    /* b (white theme only) cycles the Overview and footer: crimson
        (the default), light sepia (above), midnight blue, black */
-    html.band-green:not([data-theme]) {
-      /* links and highlights green, rather than blue */
-      --link-blue: #167e49;
-      --selection-bg: rgba(73, 190, 137, 0.3);
-      --note-highlight: #d9efe4;
-      --inverse-bg: #0a2d1b;
+    html.band-crimson:not([data-theme]) {
+      /* links and highlights crimson, rather than blue */
+      --link-blue: #dc143c;
+      --selection-bg: rgba(220, 20, 60, 0.18);
+      --note-highlight: #fadde3;
+      --inverse-bg: #a50e2d;
       --inverse-ink: #fbf6ec;
-      --inverse-link: #8dd9aa;
+      --inverse-link: #ffb3bf;
     }
 
     html.band-midnight:not([data-theme]) {
@@ -855,7 +855,7 @@
       display: none;
     }
 
-    /* the progress bar down the right-hand edge, in the mint accent (as in
+    /* the progress bar down the right-hand edge, in the crimson accent (as in
        the PDF viewer); wider to the touch than it looks */
     .pv-progress {
       position: fixed;
@@ -1483,7 +1483,7 @@
       --inverse-bg-alt: color-mix(in srgb, var(--inverse-bg) 80%, #000);
     }
 
-    :root:not([data-theme]):not(.band-green):not(.band-midnight):not(.band-black) {
+    :root:not([data-theme]):not(.band-crimson):not(.band-midnight):not(.band-black) {
       --inverse-bg-alt: #f1e6d0;
     }
 
@@ -2540,7 +2540,7 @@
   </div>
 
   <!-- the progress through the article: a bar down the right-hand edge of
-       the window in the mint accent, in place of the browser's scrollbar (which
+       the window in the crimson accent, in place of the browser's scrollbar (which
        the page hides); it can be clicked or dragged to move through it -->
   <div class="pv-progress" aria-hidden="true"><div class="pv-progress-fill"></div></div>
   <script>
@@ -3567,10 +3567,10 @@
 
       function setFavicons(isDark) {
         var suffix = isDark ? 'dark' : 'light';
-        document.getElementById('favicon-ico').href = 'favicon/favicon-' + suffix + '.ico?v=grid2';
-        document.getElementById('favicon-32').href = 'favicon/favicon-32-' + suffix + '.png?v=grid2';
-        document.getElementById('favicon-192').href = 'favicon/favicon-192-' + suffix + '.png?v=grid2';
-        document.getElementById('favicon-apple').href = 'favicon/apple-touch-icon-' + suffix + '.png?v=grid2';
+        document.getElementById('favicon-ico').href = 'favicon/favicon-' + suffix + '.ico?v=penrose';
+        document.getElementById('favicon-32').href = 'favicon/favicon-32-' + suffix + '.png?v=penrose';
+        document.getElementById('favicon-192').href = 'favicon/favicon-192-' + suffix + '.png?v=penrose';
+        document.getElementById('favicon-apple').href = 'favicon/apple-touch-icon-' + suffix + '.png?v=penrose';
       }
 
       function currentTheme() {
@@ -3618,7 +3618,7 @@
       });
 
       // b cycles the Overview and footer colours (white theme); c toggles the blue accent.
-      var BANDS = ['green', '', 'midnight', 'black'];  // '' is light sepia; green is the default
+      var BANDS = ['crimson', '', 'midnight', 'black'];  // '' is light sepia; crimson is the default
 
       function cycleBand() {
         var current = BANDS.filter(function (b) { return b && root.classList.contains('band-' + b); })[0] || '';

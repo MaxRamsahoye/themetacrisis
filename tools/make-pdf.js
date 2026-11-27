@@ -29,7 +29,7 @@ const CSS = `
   @page {
     size: A4;
     margin: 24mm 0 22mm;
-    @bottom-left { content: 'themetacrisis'; padding-left: 24mm; font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; color: #167e49; vertical-align: middle; }
+    @bottom-left { content: 'themetacrisis'; padding-left: 24mm; font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; color: #dc143c; vertical-align: middle; }
     @bottom-right { content: counter(page); padding-right: 24mm; font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; color: #777; vertical-align: middle; }
   }
   @page :first {
@@ -37,7 +37,7 @@ const CSS = `
   }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { margin: 0; padding: 0 24mm; font-family: 'ET Bembo', Georgia, serif; font-size: 13.5pt; line-height: 1.42; color: #000; }
-  a { color: #167e49; text-decoration: none; }
+  a { color: #dc143c; text-decoration: none; }
   .amp { font-style: normal; }
   /* the title on a page of its own, a little below the middle */
   .title-page { padding-top: 92mm; break-after: page; }
@@ -50,9 +50,9 @@ const CSS = `
   h1 .title-line { display: block; white-space: nowrap; }
   .subtitle { margin: 0; font-weight: 600; font-size: 14.5pt; line-height: 1.3; }
   section { margin: 0 0 8pt; }
-  /* the rule above each part: in the link green, edge to edge */
+  /* the rule above each part: in the link crimson, edge to edge */
   section.divided { position: relative; margin-top: 22pt; padding-top: 22pt; }
-  section.divided::before { content: ''; position: absolute; top: 0; left: -24mm; right: -24mm; height: 1.5pt; background: #167e49; }
+  section.divided::before { content: ''; position: absolute; top: 0; left: -24mm; right: -24mm; height: 1.5pt; background: #dc143c; }
   section.divided > h2:first-child { margin-top: 0; }
   h2 { margin: 28pt 0 9pt; font-size: 20pt; font-weight: 600; line-height: 1.2; break-after: avoid; }
   /* the top-level headings (the parts) in ET Bembo's true italic */
@@ -66,14 +66,14 @@ const CSS = `
   strong, strong a { font-weight: 700; }
   p { margin: 0 0 9pt; orphans: 3; widows: 3; }
   /* the sections in the site's band (the Overview, Structure and Contents)
-     together on a page of their own in its midnight green, edge to edge,
+     together on a page of their own in its crimson, edge to edge,
      their text centred on the page */
-  @page band { margin: 0; background: #0a2d1b; @bottom-left { content: none; } @bottom-right { content: none; } }
+  @page band { margin: 0; background: #a50e2d; @bottom-left { content: none; } @bottom-right { content: none; } }
   .band-page {
     page: band; break-before: page; break-inside: avoid;
     box-sizing: border-box; min-height: 296.5mm; margin: 0 -24mm; padding: 18mm 24mm;
     display: flex; flex-direction: column; justify-content: center;
-    background: #0a2d1b; color: #fbf6ec;
+    background: #a50e2d; color: #fbf6ec;
   }
   .band-page a { color: inherit; text-decoration: underline; text-underline-offset: 2pt; }
   /* a little smaller than the article's text, so that the Overview keeps to its page */
@@ -84,8 +84,8 @@ const CSS = `
   .band-page p + h2 { margin-top: 14pt; }
   .band-page section > :last-child { margin-bottom: 0; }
   /* the darker band of the site (Structure): edge to edge across its page, in
-     the darker shade of the midnight green */
-  .band-page section.band-alt { margin: 0 -24mm; padding: 11mm 24mm; background: #092617; }
+     the darker shade of the crimson */
+  .band-page section.band-alt { margin: 0 -24mm; padding: 11mm 24mm; background: #840b24; }
   /* first on its page, it runs up to the top edge: the top of the page, not
      a band across it, and what follows sits below it rather than centred */
   .band-page:has(> section.band-alt:first-child) { justify-content: flex-start; }
@@ -110,7 +110,7 @@ const CSS = `
   p.see-also { font-family: 'IBM Plex Sans', sans-serif; font-size: 10pt; }
   /* numbered definitions (I, II): the numeral in the left margin */
   p.definition { position: relative; }
-  p.definition::before { content: attr(data-num); position: absolute; top: 0.3em; right: calc(100% + 9pt); font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; font-weight: 500; letter-spacing: 0.08em; color: #167e49; }
+  p.definition::before { content: attr(data-num); position: absolute; top: 0.3em; right: calc(100% + 9pt); font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; font-weight: 500; letter-spacing: 0.08em; color: #dc143c; }
   /* quotations set in, with a rule down the left */
   blockquote { margin: 10pt 0 12pt; padding-left: 14pt; border-left: 1pt solid #000; font-size: 12pt; }
   blockquote p:last-child { margin-bottom: 0; }
