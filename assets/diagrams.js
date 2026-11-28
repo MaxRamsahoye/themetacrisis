@@ -130,7 +130,7 @@
     'generative-verticals-alt': { section: 'view-verticals', title: 'Generative Dynamics: Verticals', slug: 'generative-dynamics-verticals',
       desc: 'Single generative dynamics traced from their roots, through each order, to what they give rise to &ndash; and the generative conditions of existential risk, and of existential flourishing.' },
     'generative-categories-alt': { section: 'view-categories', title: 'Generative Dynamics: Categories', slug: 'generative-dynamics-categories',
-      desc: 'The generative dynamics grouped by the disciplinary lenses through which each can be read: the map&rsquo;s seven categories, of which the article folds techno-economic into the systems-theoretic and ontological-phenomenological into the epistemic-ontological.' },
+      desc: 'The generative dynamics in their six categories, as <a href="https://maxramsahoye.github.io/civilisationtheory/" target="_blank" rel="noopener"><em>The Civilisational Map</em></a> and the <a href="../#categorisation">article</a> set them out: from the game-theoretic to the mytho-poetic.' },
     'attractors-main': { section: 'view-trajectories', title: 'Attractor States: Trajectories', slug: 'attractor-states',
       desc: 'The <a href="../#attractor-states">attractor states</a> towards which the generative dynamics vector: the three trajectories from the world-system as it stands.' },
     'attractors-matrix-alt': { section: 'view-matrix', title: 'Attractor States: Matrix', slug: 'attractor-states-matrix', wideDesc: true,
@@ -340,34 +340,33 @@
     choose('exp-tech-accel');
   }
 
-  // the categories, a row of them at a time, as the map lays them out
-  var CATEGORY_ROWS = [['Game-Theoretic', 'Systems-Theoretic'], ['Behavioural-Economic', 'Techno-Economic'], ['Cultural-Psychological'], ['Ontological-Phenomenological', 'Mytho-Poetic']];
-
+  // the categories: as The Civilisational Map has them (categories-data.js),
+  // and as the article sets them out; a row for each, its generators in the
+  // Map's order, any sub-entries after their own, in a dashed outline
   function generativeCategories() {
     var view = document.getElementById('view-categories');
-    var groups = {};
-    genCategoryGroups.forEach(function (g) { groups[g.label] = g; });
-    var W = 208, H = 92, PITCH = 224, GAP = 56, ROW = 176, inner = '', y = 64, n = 0;
-    CATEGORY_ROWS.forEach(function (row) {
-      var total = row.reduce(function (n, l) { return n + groups[l].ids.length * PITCH - (PITCH - W); }, 0) + GAP * (row.length - 1);
-      var x = (1200 - total) / 2;
-      row.forEach(function (label) {
-        var g = groups[label], width = g.ids.length * PITCH - (PITCH - W);
-        n++;
-        inner += '<text class="dg-small" x="' + x + '" y="' + (y - 18) + '" font-size="13"><tspan class="dg-num">' + (n < 10 ? '0' + n : n) + '</tspan><tspan dx="10">' + label + '</tspan></text>';
-        inner += '<line class="dg-rule" x1="' + x + '" y1="' + (y - 4) + '" x2="' + (x + width) + '" y2="' + (y - 4) + '"/>';
-        g.ids.forEach(function (id, i) { inner += boxSvg(id, x + i * PITCH + W / 2, y + 16 + H / 2, W, H, concept(id).shortTitle || concept(id).title, 19, 20); });
-        x += width + GAP;
+    var byId = {};
+    ctCategories.forEach(function (c, n) { c.items.forEach(function (it) { it.cat = c.label; it.n = n; byId[it.id] = it; }); });
+    var W = 182, H = 96, PITCH = 196, ROW = 178, inner = '', y = 64;
+    ctCategories.forEach(function (c, n) {
+      var x = 30, width = c.items.length * PITCH - (PITCH - W);
+      inner += '<text class="dg-small" x="' + x + '" y="' + (y - 18) + '" font-size="13"><tspan class="dg-num">' + (n < 9 ? '0' : '') + (n + 1) + '</tspan><tspan dx="10">' + c.label + '</tspan></text>';
+      inner += '<line class="dg-rule" x1="' + x + '" y1="' + (y - 4) + '" x2="' + (x + width) + '" y2="' + (y - 4) + '"/>';
+      c.items.forEach(function (it, i) {
+        var box = boxSvg(it.id, x + i * PITCH + W / 2, y + 16 + H / 2, W, H, it.title, 18, 19);
+        inner += it.parent ? box.replace('class="dg-node"', 'class="dg-node dg-sub"') : box;
       });
       y += ROW;
     });
-    var root = svg(view.querySelector('.dg-figure'), '0 10 1200 ' + (y - 40), inner);
+    var root = svg(view.querySelector('.dg-figure'), '0 10 1200 ' + (y - 50), inner);
     var out = panel(view);
     var choose = selectable(root, function (id) {
-      var reg = genCategoryGroups.filter(function (g) { return g.ids.indexOf(id) >= 0; })[0];
-      conceptPanel(out, id, reg ? reg.label + ' category' : 'Generative dynamic');
+      var it = byId[id], parent = it.parent && byId[it.parent];
+      var link = '<a href="https://maxramsahoye.github.io/civilisationtheory/#' + it.id + '" target="_blank" rel="noopener">The Civilisational Map</a>';
+      out.innerHTML = '<p class="dg-eyebrow">' + it.cat + (parent ? ' &middot; ' + parent.title : '') + '</p><h2>' + it.title + '</h2><p>' + it.desc + '</p>' +
+        '<p class="dg-hint">Its entry in ' + link + '.</p>';
     });
-    choose('multipolar-traps');
+    choose('multipolar-trap');
   }
 
   // the verticals: one generative dynamic (or the conditions of an outcome)

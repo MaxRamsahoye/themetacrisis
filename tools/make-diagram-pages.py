@@ -69,7 +69,7 @@ HEAD = '''<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="{b}assets/site.css?v=dg3" rel="stylesheet">
-  <link href="{b}assets/diagrams.css?v=dg9" rel="stylesheet">
+  <link href="{b}assets/diagrams.css?v=dg11" rel="stylesheet">
   <style>
     .site-footer {{ display: none !important; }}
     html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {{
@@ -103,7 +103,8 @@ FOOT = '''  </main>
   </script>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
   <script src="{b}assets/diagrams-data.js?v=dg3"></script>
-  <script src="{b}assets/diagrams.js?v=dg10"></script>
+  <script src="{b}assets/categories-data.js?v=cat1"></script>
+  <script src="{b}assets/diagrams.js?v=dg11"></script>
   <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
   <script src="{b}assets/tools.js?v=nav3" data-hide-until=".diagram-top"></script>
 </body>
@@ -219,7 +220,7 @@ page = (HEAD.format(b=b, title='Diagrams \u2014 The Metacrisis', site=SITE, url=
         section('view-verticals', '', wide=True, label='Generative Dynamics: Verticals',
                 inner='      <div class="dg-subtabs" role="group" aria-label="Verticals"></div>\n      <p class="dg-hint"></p>\n'
                       '      <figure class="dg-figure dg-wide"></figure>\n').replace('      <p class="dg-hint"></p>\n      <div class="dg-subtabs"', '      <div class="dg-subtabs"', 1) +
-        section('view-categories', 'Select a dynamic.', wide=True, label='Generative Dynamics: Categories') +
+        section('view-categories', 'Select a generator.', wide=True, label='Generative Dynamics: Categories') +
         section('view-trajectories', 'Select a trajectory, or the world-system it starts from.', label='Attractor States: Trajectories') +
         section('view-matrix', 'Rows: whether multipolar competition is resolved. Columns: whether control is concentrated.', inner=MATRIX, label='Attractor States: Matrix') +
         section('view-interconnections', 'Select a line to see how one attractor drives the other.', label='Attractor States: Interconnections') +

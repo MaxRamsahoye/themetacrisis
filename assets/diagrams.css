@@ -543,3 +543,6 @@ html.embed body {
 .dg-edge:hover .dg-arrowhead { fill: var(--canvas-ink); }
 .dg-edge.is-on .dg-curve { stroke-width: 2.5; }
 .dg-edge.is-on .dg-arrowhead { fill: var(--dg-accent); }
+
+/* (a generator's sub-entries in a dashed outline) */
+.dg-figure .dg-sub .dg-box { stroke-dasharray: 4 3; filter: none; }
