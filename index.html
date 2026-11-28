@@ -1614,6 +1614,26 @@
       line-height: 1.45;
     }
 
+    /* each entry leads to its part or subsection */
+    #contents a {
+      color: inherit;
+      font-weight: inherit;
+      text-decoration: none;
+    }
+
+    /* (the part names keep their plain italic, without the stroke given to
+       italics inside links) */
+    .article-body #contents a em {
+      -webkit-text-stroke: 0;
+    }
+
+    #contents a:hover,
+    #contents a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
     #contents .live-list li {
       margin-bottom: 12px;
     }
@@ -2626,31 +2646,31 @@
               <h2><a class="heading-link" href="#contents">Contents</a></h2>
 
               <ul class="dash-list live-list">
-                <li><em>The Metacrisis Defined</em>
+                <li><a href="#the-metacrisis-defined"><em>The Metacrisis Defined</em></a>
                   <ul class="dash-list live-sub">
-                    <li>The Definition</li>
-                    <li>Crisis Frames: Civilisational, Perma, Poly, Meta</li>
+                    <li><a href="#the-definition">The Definition</a></li>
+                    <li><a href="#crisis-frames">Crisis Frames: Civilisational, Perma, Poly, Meta</a></li>
                   </ul>
                 </li>
-                <li><em>The Problem Complex</em>
+                <li><a href="#problem-complex"><em>The Problem Complex</em></a>
                   <ul class="dash-list live-sub">
-                    <li>The Problem Set as a Complex Adaptive System</li>
+                    <li><a href="#complex-adaptive-system">The Problem Set as a Complex Adaptive System</a></li>
                   </ul>
                 </li>
-                <li><em>Generative Dynamics</em>
+                <li><a href="#generative-dynamics"><em>Generative Dynamics</em></a>
                   <ul class="dash-list live-sub">
-                    <li>Categorisation</li>
+                    <li><a href="#categorisation">Categorisation</a></li>
                   </ul>
                 </li>
-                <li><em>Attractor States</em>
+                <li><a href="#attractor-states"><em>Attractor States</em></a>
                   <ul class="dash-list live-sub">
-                    <li>Three Attractors</li>
-                    <li>Concurrent Tendencies</li>
+                    <li><a href="#three-attractors">Three Attractors</a></li>
+                    <li><a href="#concurrent-tendencies">Concurrent Tendencies</a></li>
                   </ul>
                 </li>
-                <li><em>Appendix</em>
+                <li><a href="#appendix"><em>Appendix</em></a>
                   <ul class="dash-list live-sub">
-                    <li>Genealogy of the Three Attractors Model</li>
+                    <li><a href="#genealogy">Genealogy of the Three Attractors Model</a></li>
                   </ul>
                 </li>
               </ul>
