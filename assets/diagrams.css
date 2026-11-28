@@ -107,6 +107,17 @@ body.diagram-page {
   min-height: 160px;
 }
 
+/* (a panel in two columns - an interaction's two directions - wider, so
+   that each column has room) */
+.dg-panel:has(.dg-pair) {
+  max-width: 1040px;
+}
+
+.dg-panel .dg-pair {
+  max-width: none;
+  gap: 8px 64px;
+}
+
 .dg-panel h2 {
   margin: 0 0 10px;
   font-family: var(--serif);
