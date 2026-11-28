@@ -9,26 +9,21 @@ var ctCategories = [
     "desc": "A <em>zero-sum game</em>, formalised by John von Neumann and Oskar Morgenstern in <em>Theory of Games and Economic Behavior</em> (1944), is one in which any gain for one party is exactly matched by a loss for another, so the total stays fixed. Many real situations are not zero-sum – trade, cooperation and innovation can enlarge the total – yet <em>zero-sum thinking</em>, the habit of treating them as if they were, drives rivalry, protectionism and arms races. Shifting from zero-sum to positive-sum games is a recurring theme in visions of a <a href=\"https://maxramsahoye.github.io/civilisationtheory/#win-win\" target=\"_blank\" rel=\"noopener\">win-win</a> civilisation."
    },
    {
-    "id": "arms-races-and-tragedies-of-the-commons",
-    "title": "Arms Races & Tragedies of the Commons",
-    "desc": "<em>Arms races</em> and <em>tragedies of the commons</em> are two forms of the same trap. In an <a href=\"https://maxramsahoye.github.io/civilisationtheory/#arms-race\" target=\"_blank\" rel=\"noopener\">arms race</a>, each party builds power to avoid falling behind, so all end up less secure; in a <a href=\"https://maxramsahoye.github.io/civilisationtheory/#tragedy-of-the-commons\" target=\"_blank\" rel=\"noopener\">tragedy of the commons</a>, each takes more from a shared resource, so it is exhausted. In both, actions that are rational for each are ruinous for all."
+    "id": "multipolar-trap",
+    "title": "Multipolar Trap",
+    "desc": "A <em>multipolar trap</em> is a situation in which each actor, acting rationally in competition with others, is driven towards an outcome that is worse for everyone – including itself – because no single actor can stop without losing ground to the rest. It generalises the prisoner’s dilemma and the tragedy of the commons to many actors, and appears in arms races, regulatory races to the bottom, the attention economy and the race to deploy powerful technologies before they are understood."
    },
    {
     "id": "arms-race",
     "title": "Arms Race",
     "desc": "An <em>arms race</em> is a competition in which rival parties each build up capability – weapons, above all, but also technology, market share or influence – in response to the others’ build-up, so that every gain is matched and no one ends up more secure. Lewis Fry Richardson modelled it mathematically in the 1930s as a pair of reactions in which each side’s armament grows with the other’s; the nuclear arms race of the Cold War is its defining case. As a game it is a form of the prisoner’s dilemma: restraint would leave all better off, but no party can afford to restrain unilaterally, so all are driven to escalate – a central instance of the <a href=\"https://maxramsahoye.github.io/civilisationtheory/#multipolar-trap\" target=\"_blank\" rel=\"noopener\">multipolar trap</a>, and one now applied to the race to develop artificial intelligence.",
-    "parent": "arms-races-and-tragedies-of-the-commons"
+    "parent": "multipolar-trap"
    },
    {
     "id": "tragedy-of-the-commons",
     "title": "Tragedy of the Commons",
     "desc": "The <em>tragedy of the commons</em> is the depletion of a shared resource by individuals who each benefit fully from using more of it while bearing only a fraction of the cost. It was set out by Garrett Hardin in 1968, who concluded that commons must be either privatised or regulated by the state. Elinor Ostrom’s <em>Governing the Commons</em> (1990) showed a third possibility: communities that successfully manage shared resources through their own institutions. The tragedy is a many-player form of the <a href=\"https://maxramsahoye.github.io/civilisationtheory/#prisoners-dilemma\" target=\"_blank\" rel=\"noopener\">prisoner’s dilemma</a>, and Ostrom’s answer informs the design of the <a href=\"https://maxramsahoye.github.io/civilisationtheory/#commons\" target=\"_blank\" rel=\"noopener\">commons</a>.",
-    "parent": "arms-races-and-tragedies-of-the-commons"
-   },
-   {
-    "id": "multipolar-trap",
-    "title": "Multipolar Trap",
-    "desc": "A <em>multipolar trap</em> is a situation in which each actor, acting rationally in competition with others, is driven towards an outcome that is worse for everyone – including itself – because no single actor can stop without losing ground to the rest. It generalises the prisoner’s dilemma and the tragedy of the commons to many actors, and appears in arms races, regulatory races to the bottom, the attention economy and the race to deploy powerful technologies before they are understood."
+    "parent": "multipolar-trap"
    },
    {
     "id": "instrumental-convergence-and-strategy-stealing",

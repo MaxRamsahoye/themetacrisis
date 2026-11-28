@@ -46,6 +46,20 @@ for head, items in re.findall(r"\{ head: '([^']+)', dropdown: true, items: \[(.*
             out.append(entry(tok.group(3)))
     cats.append({'label': head, 'items': out})
 
+# (as the article has them: Arms Race and Tragedy of the Commons beneath the
+# Multipolar Trap, without the entry that joins the two)
+for c in cats:
+    ids = [it['id'] for it in c['items']]
+    if 'multipolar-trap' not in ids:
+        continue
+    items = [it for it in c['items'] if it['id'] != 'arms-races-and-tragedies-of-the-commons']
+    kids = [it for it in items if it['id'] in ('arms-race', 'tragedy-of-the-commons')]
+    items = [it for it in items if it not in kids]
+    for k in kids:
+        k['parent'] = 'multipolar-trap'
+    at = [it['id'] for it in items].index('multipolar-trap') + 1
+    c['items'] = items[:at] + kids + items[at:]
+
 js = ('// The generative dynamics\' categories, from The Civilisational Map '
       '(tools/make-categories-data.py).\nvar ctCategories = ' + json.dumps(cats, ensure_ascii=False, indent=1) + ';\n')
 open('assets/categories-data.js', 'w', encoding='utf-8').write(js)
