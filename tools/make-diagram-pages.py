@@ -104,7 +104,8 @@ FOOT = '''  </main>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
   <script src="{b}assets/diagrams-data.js?v=dg3"></script>
   <script src="{b}assets/categories-data.js?v=cat3"></script>
-  <script src="{b}assets/diagrams.js?v=dg18"></script>
+  <script src="{b}assets/domains-data.js?v=dom1"></script>
+  <script src="{b}assets/diagrams.js?v=dg19"></script>
   <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
   <script src="{b}assets/tools.js?v=nav3" data-hide-until=".diagram-top"></script>
 </body>
@@ -114,7 +115,7 @@ FOOT = '''  </main>
 # the menu of views: each diagram a group, its other views after it
 GROUPS = [
     ('All Diagrams', [('overview-main', 'All Diagrams')]),
-    ('Problem Complex', [('problem-main', 'Problem Complex')]),
+    ('Problem Complex', [('problem-main', 'Problem Complex'), ('problem-domains-alt', 'Domains')]),
     ('Generative Dynamics', [('generative-main', 'Generative Dynamics'), ('generative-chains-alt', 'Chains'),
                              ('generative-verticals-alt', 'Verticals')]),
     ('Attractor States', [('attractors-main', 'Attractor States'), ('attractors-matrix-alt', 'Matrix'),
@@ -145,8 +146,8 @@ THUMBS = {
 
 CARDS = [
     ('problem-main', 'Diagram I', 'Problem Complex',
-     'The six domains of the problem complex, and the crises and possibilities that pass between each pair of them.',
-     'One view'),
+     'The six domains of the problem complex, the crises and possibilities that pass between each pair of them, and the crises within each.',
+     'Network &middot; Domains'),
     ('generative-main', 'Diagram II', 'Generative Dynamics',
      'The generative dynamics in their six categories; as chains from emergent civilisational patterns to their ontological roots; and traced one by one.',
      'Categories &middot; Chains &middot; Verticals'),
@@ -212,6 +213,11 @@ page = (HEAD.format(b=b, title='Diagrams \u2014 The Metacrisis', site=SITE, url=
         '    </div>\n\n'
         '    <section class="overview-view" aria-label="All Diagrams">\n      <div class="ov-grid">\n' + cards + '      </div>\n    </section>\n\n' +
         section('view-network', 'Select a line or a domain.', label='Problem Complex') +
+        '    <section class="dg-view" id="view-domains" aria-label="Problem Complex: Domains" hidden>\n'
+        '      <div class="dg-subtabs" role="group" aria-label="Domains"></div>\n'
+        '      <p class="dg-hint">Select a domain, then an entry to see its definition.</p>\n'
+        '      <figure class="dg-figure dg-wide"></figure>\n'
+        '      <div class="dg-panel" aria-live="polite"></div>\n    </section>\n\n' +
         section('view-chains', 'Select a dynamic, or a line to see how one gives rise to the next.', wide=True, label='Generative Dynamics: Chains') +
         section('view-verticals', '', wide=True, label='Generative Dynamics: Verticals',
                 inner='      <div class="dg-subtabs" role="group" aria-label="Verticals"></div>\n      <p class="dg-hint"></p>\n'
@@ -226,7 +232,7 @@ write('diagrams/index.html', page)
 # the earlier pages, kept as redirects to their views (with the views they
 # had as tabs carried across)
 REDIRECTS = {
-    'problem-complex': ('problem-complex', {}),
+    'problem-complex': ('problem-complex', {'domains': 'problem-complex-domains'}),
     'generative-dynamics': ('generative-dynamics', {'chains': 'generative-dynamics-chains', 'verticals': 'generative-dynamics-verticals',
                                                     'registers': 'generative-dynamics', 'categories': 'generative-dynamics'}),
     'attractor-states': ('attractor-states', {'trajectories': 'attractor-states', 'matrix': 'attractor-states-matrix',

@@ -125,6 +125,8 @@
     'overview-main': { title: 'Diagrams', slug: '', desc: OVERVIEW_DESC },
     'problem-main': { section: 'view-network', title: 'Problem Complex', slug: 'problem-complex', wideDesc: true,
       desc: 'What makes the crises of the metacrisis a complex rather than a list is that they compound one another. Each line joins two of the <a href="../#problem-complex">six domains</a>: select one to see the crises each drives in the other, and the possibilities that run the other way; select a domain to see its lines.' },
+    'problem-domains-alt': { section: 'view-domains', title: 'Problem Complex: Domains', slug: 'problem-complex-domains',
+      desc: 'Each domain of the <a href="../#problem-complex">problem complex</a> as <a href="https://maxramsahoye.github.io/civilisationtheory/" target="_blank" rel="noopener"><em>The Civilisational Map</em></a> sets it out: the crises, trajectories and risks within it, branch by branch.' },
     'generative-main': { section: 'view-categories', title: 'Generative Dynamics: Categories', slug: 'generative-dynamics',
       desc: 'The generative dynamics in their six categories, as <a href="https://maxramsahoye.github.io/civilisationtheory/" target="_blank" rel="noopener"><em>The Civilisational Map</em></a> and the <a href="../#categorisation">article</a> set them out: from the game-theoretic to the mytho-poetic.' },
     'generative-chains-alt': { section: 'view-chains', title: 'Generative Dynamics: Chains', slug: 'generative-dynamics-chains',
@@ -290,6 +292,58 @@
         '</div>';
     });
     choose('ai-geo');
+  }
+
+  // the domains: each the Civilisational Map's tree beneath it
+  // (domains-data.js), drawn left to right - the domain, its branches, and
+  // theirs - each parent centred on its own; a domain chosen at a time
+  function problemDomains() {
+    var view = document.getElementById('view-domains');
+    if (!view || typeof ctDomains === 'undefined') return;
+    var bar = view.querySelector('.dg-subtabs'), fig = view.querySelector('.dg-figure'), out = panel(view);
+    var short = function (d) { return d.title.split(':')[0].replace(/ Crisis$/, ''); };
+    bar.innerHTML = ctDomains.map(function (d) { return '<button class="dg-subtab" type="button" data-key="' + d.id + '">' + short(d) + '</button>'; }).join('');
+    var COLX = [130, 470, 860], COLW = [230, 330, 330], ROW = 62, H = 48, TOP = 40;
+    function draw(d) {
+      var byId = {}, leaves = 0, nodes = [], links = '';
+      // places: each leaf a row of its own; a parent at the middle of its children
+      function place(n, depth, parent) {
+        n.depth = depth; n.parentNode = parent; byId[n.id] = n;
+        if (!n.children.length || depth === 2) { n.y = TOP + (leaves++) * ROW + H / 2; }
+        else {
+          n.children.forEach(function (c) { place(c, depth + 1, n); });
+          n.y = (n.children[0].y + n.children[n.children.length - 1].y) / 2;
+        }
+        nodes.push(n);
+      }
+      place(d, 0, null);
+      nodes.forEach(function (n) {
+        if (!n.parentNode) return;
+        var p = n.parentNode, x1 = COLX[p.depth] + COLW[p.depth] / 2, x2 = COLX[n.depth] - COLW[n.depth] / 2, xm = x1 + 22;
+        links += '<path class="dg-bracket" d="M' + x1 + ',' + p.y + ' H' + xm + ' V' + n.y + ' H' + (x2 - 1) + '"/>';
+      });
+      var boxes = nodes.map(function (n) {
+        var w = COLW[n.depth], h = n.depth === 0 ? 76 : H, size = n.depth === 0 ? 20 : 17;
+        var title = n.depth === 0 ? n.title.replace(': ', ': ') : n.title;
+        return boxSvg(n.id, COLX[n.depth], n.y, w, h, n.depth === 0 ? short(n) + ' Crisis' : title, size, n.depth === 0 ? 20 : 34);
+      }).join('');
+      var hgt = TOP + leaves * ROW + 10;
+      var root = svg(fig, '0 0 1200 ' + Math.max(hgt, 160), '<g>' + links + '</g><g>' + boxes + '</g>');
+      var choose = selectable(root, function (id) {
+        var n = byId[id], trail = [], p = n.parentNode;
+        while (p) { trail.unshift(p.depth === 0 ? short(p) + ' Crisis' : p.title); p = p.parentNode; }
+        out.innerHTML = '<p class="dg-eyebrow">' + (trail.length ? trail.join(' &middot; ') : 'Domain of the problem complex') + '</p><h2>' + n.title + '</h2><p>' + n.desc + '</p>' +
+          '<p class="dg-hint">Its entry in <a href="https://maxramsahoye.github.io/civilisationtheory/#' + n.id + '" target="_blank" rel="noopener">The Civilisational Map</a>.</p>';
+      });
+      choose(d.id);
+    }
+    function show(id) {
+      var d = ctDomains.filter(function (x) { return x.id === id; })[0] || ctDomains[0];
+      bar.querySelectorAll('.dg-subtab').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-key') === d.id ? 'true' : 'false'); });
+      draw(d);
+    }
+    bar.addEventListener('click', function (e) { var b = e.target.closest('.dg-subtab'); if (b) show(b.getAttribute('data-key')); });
+    show(ctDomains[0].id);
   }
 
   // ---- II. the generative dynamics --------------------------------------
@@ -526,6 +580,7 @@
   // ---- the page ---------------------------------------------------------
 
   problemComplex();
+  problemDomains();
   generativeChains(); generativeVerticals(); generativeCategories();
   attractorTrajectories(); attractorMatrix(); attractorInterconnections();
   views();
