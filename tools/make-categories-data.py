@@ -60,6 +60,14 @@ for c in cats:
     at = [it['id'] for it in items].index('multipolar-trap') + 1
     c['items'] = items[:at] + kids + items[at:]
 
+# (and as the article has it: Moloch among the mytho-poetic, after the wisdom
+# gaps, named as the god of evolutionary game-theory)
+for c in cats:
+    if c['label'] == 'Mytho-Poetic' and 'moloch' not in [it['id'] for it in c['items']]:
+        m = entry('moloch')
+        m['title'] = 'Moloch: God of Evolutionary Game-Theory'
+        c['items'].append(m)
+
 js = ('// The generative dynamics\' categories, from The Civilisational Map '
       '(tools/make-categories-data.py).\nvar ctCategories = ' + json.dumps(cats, ensure_ascii=False, indent=1) + ';\n')
 open('assets/categories-data.js', 'w', encoding='utf-8').write(js)

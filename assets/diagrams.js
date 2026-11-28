@@ -348,18 +348,31 @@
     var view = document.getElementById('view-categories');
     var byId = {};
     ctCategories.forEach(function (c, n) { c.items.forEach(function (it) { it.cat = c.label; it.n = n; byId[it.id] = it; }); });
-    var W = 182, H = 96, PITCH = 196, ROW = 178, inner = '', y = 64;
+    var W = 182, H = 96, PITCH = 196, ROW = 196, inner = '', y = 64;
     ctCategories.forEach(function (c, n) {
       var x = 30, width = c.items.length * PITCH - (PITCH - W);
       inner += '<text class="dg-small" x="' + x + '" y="' + (y - 18) + '" font-size="13"><tspan class="dg-num">' + (n < 9 ? '0' : '') + (n + 1) + '</tspan><tspan dx="10">' + c.label + '</tspan></text>';
       inner += '<line class="dg-rule" x1="' + x + '" y1="' + (y - 4) + '" x2="' + (x + width) + '" y2="' + (y - 4) + '"/>';
+      // (a bracket beneath a generator and its sub-entries, from its own box
+      // along to the last of them)
+      var cx = function (i) { return x + i * PITCH + W / 2; }, below = y + 16 + H, idx = {};
+      c.items.forEach(function (it, i) { idx[it.id] = i; });
+      c.items.forEach(function (it) {
+        if (it.parent) return;
+        var kids = c.items.filter(function (k) { return k.parent === it.id; });
+        if (!kids.length) return;
+        var a = cx(idx[it.id]), z = cx(idx[kids[kids.length - 1].id]), yb = below + 14;
+        var d = 'M' + a + ',' + below + ' V' + yb + ' H' + z;
+        kids.forEach(function (k) { d += ' M' + cx(idx[k.id]) + ',' + below + ' V' + yb; });
+        inner += '<path class="dg-bracket" d="' + d + '"/>';
+      });
       c.items.forEach(function (it, i) {
-        var box = boxSvg(it.id, x + i * PITCH + W / 2, y + 16 + H / 2, W, H, it.title, 18, 19);
+        var box = boxSvg(it.id, cx(i), y + 16 + H / 2, W, H, it.title, 18, 19);
         inner += it.parent ? box.replace('class="dg-node"', 'class="dg-node dg-sub"') : box;
       });
       y += ROW;
     });
-    var root = svg(view.querySelector('.dg-figure'), '0 10 1200 ' + (y - 50), inner);
+    var root = svg(view.querySelector('.dg-figure'), '0 10 1200 ' + (y - 40), inner);
     var out = panel(view);
     var choose = selectable(root, function (id) {
       var it = byId[id], parent = it.parent && byId[it.parent];

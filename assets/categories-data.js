@@ -162,6 +162,11 @@ var ctCategories = [
     "title": "Epistemic Wisdom Gap",
     "desc": "The <em>epistemic wisdom gap</em> is the distance between the complexity of the problems a civilisation faces and its capacity to understand them – to know what is true and to model the consequences of its actions.",
     "parent": "the-wisdom-gap"
+   },
+   {
+    "id": "moloch",
+    "title": "Moloch: God of Evolutionary Game-Theory",
+    "desc": "<em>Moloch</em> is a personification of the <a href=\"https://maxramsahoye.github.io/civilisationtheory/#multipolar-trap\" target=\"_blank\" rel=\"noopener\">multipolar trap</a>: the impersonal force by which competition sacrifices every value that does not contribute to winning. The name comes from Allen Ginsberg’s poem <em>Howl</em> (1956) and was given its current sense by Scott Alexander’s essay <em>Meditations on Moloch</em> (2014), which describes how arms races, market pressures and evolutionary selection each drive actors to trade away what they care about for competitive advantage. To speak of Moloch is to recognise that no one needs to intend a harmful outcome for a system to produce it."
    }
   ]
  }
