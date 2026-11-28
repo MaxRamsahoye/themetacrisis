@@ -125,12 +125,12 @@
     'overview-main': { title: 'Diagrams', slug: '', desc: OVERVIEW_DESC },
     'problem-main': { section: 'view-network', title: 'Problem Complex', slug: 'problem-complex', wideDesc: true,
       desc: 'What makes the crises of the metacrisis a complex rather than a list is that they compound one another. Each line joins two of the <a href="../#problem-complex">six domains</a>: select one to see the crises each drives in the other, and the possibilities that run the other way; select a domain to see its lines.' },
-    'generative-main': { section: 'view-chains', title: 'Generative Dynamics: Chains', slug: 'generative-dynamics',
+    'generative-main': { section: 'view-categories', title: 'Generative Dynamics: Categories', slug: 'generative-dynamics',
+      desc: 'The generative dynamics in their six categories, as <a href="https://maxramsahoye.github.io/civilisationtheory/" target="_blank" rel="noopener"><em>The Civilisational Map</em></a> and the <a href="../#categorisation">article</a> set them out: from the game-theoretic to the mytho-poetic.' },
+    'generative-chains-alt': { section: 'view-chains', title: 'Generative Dynamics: Chains', slug: 'generative-dynamics-chains',
       desc: 'The <a href="../#generative-dynamics">generative dynamics</a> as chains: three emergent civilisational patterns running down through geopolitics and economics, game, systems and evolutionary theory, to their ontological roots.' },
     'generative-verticals-alt': { section: 'view-verticals', title: 'Generative Dynamics: Verticals', slug: 'generative-dynamics-verticals',
       desc: 'Single generative dynamics traced from their roots, through each order, to what they give rise to &ndash; and the generative conditions of existential risk, and of existential flourishing.' },
-    'generative-categories-alt': { section: 'view-categories', title: 'Generative Dynamics: Categories', slug: 'generative-dynamics-categories',
-      desc: 'The generative dynamics in their six categories, as <a href="https://maxramsahoye.github.io/civilisationtheory/" target="_blank" rel="noopener"><em>The Civilisational Map</em></a> and the <a href="../#categorisation">article</a> set them out: from the game-theoretic to the mytho-poetic.' },
     'attractors-main': { section: 'view-trajectories', title: 'Attractor States: Trajectories', slug: 'attractor-states',
       desc: 'The <a href="../#attractor-states">attractor states</a> towards which the generative dynamics vector: the three trajectories from the world-system as it stands.' },
     'attractors-matrix-alt': { section: 'view-matrix', title: 'Attractor States: Matrix', slug: 'attractor-states-matrix', wideDesc: true,
@@ -187,7 +187,8 @@
 
     function fromAddress() {
       show = 'overview-main';
-      var hash = location.hash === '#generative-dynamics-registers' ? '#generative-dynamics-categories' : location.hash;  // (its earlier name)
+      // (the Categories' earlier addresses open it, now the main view)
+      var hash = /^#generative-dynamics-(registers|categories)$/.test(location.hash) ? '#generative-dynamics' : location.hash;
       Object.keys(VIEWS).forEach(function (k) { if (VIEWS[k].slug && hash === '#' + VIEWS[k].slug) show = k; });
     }
 

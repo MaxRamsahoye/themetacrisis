@@ -104,7 +104,7 @@ FOOT = '''  </main>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
   <script src="{b}assets/diagrams-data.js?v=dg3"></script>
   <script src="{b}assets/categories-data.js?v=cat1"></script>
-  <script src="{b}assets/diagrams.js?v=dg12"></script>
+  <script src="{b}assets/diagrams.js?v=dg14"></script>
   <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
   <script src="{b}assets/tools.js?v=nav3" data-hide-until=".diagram-top"></script>
 </body>
@@ -115,8 +115,8 @@ FOOT = '''  </main>
 GROUPS = [
     ('All Diagrams', [('overview-main', 'All Diagrams')]),
     ('Problem Complex', [('problem-main', 'Problem Complex')]),
-    ('Generative Dynamics', [('generative-main', 'Generative Dynamics'), ('generative-verticals-alt', 'Verticals'),
-                             ('generative-categories-alt', 'Categories')]),
+    ('Generative Dynamics', [('generative-main', 'Generative Dynamics'), ('generative-chains-alt', 'Chains'),
+                             ('generative-verticals-alt', 'Verticals')]),
     ('Attractor States', [('attractors-main', 'Attractor States'), ('attractors-matrix-alt', 'Matrix'),
                           ('attractors-interconnections-alt', 'Interconnections')]),
 ]
@@ -133,11 +133,7 @@ THUMBS = {
                 [(150, 12), (222, 54), (222, 126), (150, 168), (78, 126), (78, 54)]) + '</svg>'),
     'generative-main': (
         '<svg class="ov-thumb" viewBox="0 0 300 180" aria-hidden="true">' +
-        '<rect class="t-box" x="60" y="6" width="180" height="34" rx="6"/>' +
-        ''.join('<line class="t-line" x1="%s" y1="40" x2="%s" y2="62"/>' % (a, b) for a in (90, 150, 210) for b in (90, 150, 210)) +
-        ''.join('<rect class="%s" x="%s" y="%s" width="48" height="26" rx="5"/>' % ('t-cell-on' if (x, y) == (150, 106) else 't-cell', x - 24, y)
-                for x in (90, 150, 210) for y in (62, 106, 150)) +
-        '<line class="t-accent" x1="150" y1="88" x2="150" y2="106"/><line class="t-accent" x1="150" y1="132" x2="150" y2="150"/>' +
+        '<line class="t-line" x1="40" y1="14" x2="216" y2="14"/><rect class="t-cell" x="40" y="22" width="38" height="30" rx="6"/><rect class="t-cell" x="86" y="22" width="38" height="30" rx="6"/><rect class="t-cell" x="132" y="22" width="38" height="30" rx="6"/><rect class="t-cell" x="178" y="22" width="38" height="30" rx="6"/><line class="t-line" x1="40" y1="68" x2="262" y2="68"/><rect class="t-cell" x="40" y="76" width="38" height="30" rx="6"/><rect class="t-cell-on" x="86" y="76" width="38" height="30" rx="6"/><rect class="t-cell" x="132" y="76" width="38" height="30" rx="6"/><rect class="t-cell" x="178" y="76" width="38" height="30" rx="6"/><rect class="t-cell" x="224" y="76" width="38" height="30" rx="6"/><line class="t-line" x1="40" y1="122" x2="170" y2="122"/><rect class="t-cell" x="40" y="130" width="38" height="30" rx="6"/><rect class="t-cell" x="86" y="130" width="38" height="30" rx="6"/><rect class="t-cell" x="132" y="130" width="38" height="30" rx="6"/>' +
         '</svg>'),
     'attractors-main': (
         '<svg class="ov-thumb" viewBox="0 0 300 180" aria-hidden="true">' +
@@ -152,8 +148,8 @@ CARDS = [
      'The six domains of the problem complex, and the crises and possibilities that pass between each pair of them.',
      'One view'),
     ('generative-main', 'Diagram II', 'Generative Dynamics',
-     'The generative dynamics as chains from emergent civilisational patterns to their ontological roots; traced one by one; and by category.',
-     'Chains &middot; Verticals &middot; Categories'),
+     'The generative dynamics in their six categories; as chains from emergent civilisational patterns to their ontological roots; and traced one by one.',
+     'Categories &middot; Chains &middot; Verticals'),
     ('attractors-main', 'Diagram III', 'Attractor States',
      'The three attractors: the trajectories from the world-system, the matrix of their failure modes, and how they drive one another.',
      'Trajectories &middot; Matrix &middot; Interconnections'),
@@ -231,8 +227,8 @@ write('diagrams/index.html', page)
 # had as tabs carried across)
 REDIRECTS = {
     'problem-complex': ('problem-complex', {}),
-    'generative-dynamics': ('generative-dynamics', {'chains': 'generative-dynamics', 'verticals': 'generative-dynamics-verticals',
-                                                    'registers': 'generative-dynamics-categories', 'categories': 'generative-dynamics-categories'}),
+    'generative-dynamics': ('generative-dynamics', {'chains': 'generative-dynamics-chains', 'verticals': 'generative-dynamics-verticals',
+                                                    'registers': 'generative-dynamics', 'categories': 'generative-dynamics'}),
     'attractor-states': ('attractor-states', {'trajectories': 'attractor-states', 'matrix': 'attractor-states-matrix',
                                               'interconnections': 'attractor-states-interconnections'}),
 }
