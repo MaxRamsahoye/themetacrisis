@@ -2324,6 +2324,15 @@
         font-size: clamp(19px, 0.485vw + 13.3px, 22px);
       }
     }
+
+    /* links into The Civilisational Map's entries read as the text around
+       them: no accent, no underline (they still lead to the entry) */
+    html .article-body a[href*="/civilisationtheory/#"],
+    html .article-body a[href*="/civilisationtheory/#"]:hover {
+      color: inherit;
+      font-weight: inherit;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>

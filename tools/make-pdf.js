@@ -38,6 +38,8 @@ const CSS = `
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { margin: 0; padding: 0 24mm; font-family: 'ET Bembo', Georgia, serif; font-size: 13.5pt; line-height: 1.42; color: #000; }
   a { color: #dc143c; text-decoration: none; }
+  /* links into The Civilisational Map's entries read as the text around them */
+  a[href*="/civilisationtheory/#"] { color: inherit; }
   .amp { font-style: normal; }
   /* the title on a page of its own, a little below the middle */
   .title-page { padding-top: 92mm; break-after: page; }
