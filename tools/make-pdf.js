@@ -111,6 +111,7 @@ const CSS = `
   hr { border: 0; border-top: 0.75pt solid #999; margin: 16pt 0; }
   /* See also lines in IBM Plex Sans */
   p.see-also { font-family: 'IBM Plex Sans', sans-serif; font-size: 10pt; }
+  p.gen-sub { margin-left: 14pt; padding-left: 8pt; border-left: 0.75pt solid #ccc; }
   p.see-also-top { margin-bottom: 20pt; }
   p.see-also-end { margin-top: 20pt; }
   /* numbered definitions (I, II): the numeral in the left margin */
