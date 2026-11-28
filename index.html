@@ -1324,11 +1324,44 @@
       margin: 0 0 72px;
     }
 
-    /* the Appendix set apart from the article by a line, edge to edge */
-    .article-body section#appendix::before {
+    /* the Appendix on a band of its own, across the window, in the darker
+       shade of the band colour (the Supplement's), so that it stands apart
+       from the footer's band that follows it */
+    .article-body section#appendix {
+      position: relative;
+      isolation: isolate;
+      margin-top: 120px;
+      padding: 8px 0 96px;
+      --canvas-ink: var(--inverse-ink);
+      color: var(--inverse-ink);
+    }
+
+    .article-body section#appendix::after {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 50%;
       width: 100vw;
-      margin-left: calc(50% - 50vw);
-      background: var(--link-blue);
+      transform: translateX(-50%);
+      background: var(--inverse-bg-alt);
+      z-index: -1;
+    }
+
+    .article-body section#appendix::before {
+      height: 0;
+      margin: 0 0 64px;
+    }
+
+    .article-body section#appendix a[href^="http"]:not([href*="/civilisationtheory/#"]) {
+      color: var(--inverse-link);
+    }
+
+    /* (the footer's band directly beneath it) */
+    body:has(#appendix) .site-footer {
+      margin-top: 0;
+    }
+
+    body:has(#appendix) .layout-grid {
+      padding-bottom: 0;
     }
 
     /* headings link to themselves; menu and heading links land with room above */
