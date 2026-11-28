@@ -328,7 +328,7 @@
       var A = pos[e[0]], B = pos[e[1]];
       return curveSvg(e[0] + '-' + e[1], A.x, A.y + H / 2, B.x, B.y - H / 2, plain(concept(e[0]).title) + ' to ' + plain(concept(e[1]).title));
     }).join('');
-    var nodes = Object.keys(pos).map(function (id) { return boxSvg(id, pos[id].x, pos[id].y, W, H, concept(id).title, 22, 24, { accent: concept(id).group === 'origin' }); }).join('');
+    var nodes = Object.keys(pos).map(function (id) { return boxSvg(id, pos[id].x, pos[id].y, W, H, concept(id).title, 22, 24); }).join('');
     var root = svg(view.querySelector('.dg-figure'), '0 0 1200 690', bg + labels + '<g>' + edges + '</g><g>' + nodes + '</g>');
     var out = panel(view);
     var choose = selectable(root, function (id, el) {

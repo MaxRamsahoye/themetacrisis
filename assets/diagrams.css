@@ -96,8 +96,26 @@ body.diagram-page {
 .dg-node.is-on .dg-box { fill: var(--dg-accent-tint); stroke: var(--dg-accent); stroke-width: 2.5; }
 .dg-node.is-on text.dg-label { fill: var(--dg-accent); }
 .dg-lane { fill: var(--dg-faint); stroke: none; }
+/* no browser focus box on a selected line, node or cell (the selection shows
+   in its own colours; from the keyboard, the item's border turns the accent) */
+.dg-figure :is(.dg-node, .dg-edge):focus,
+.dg-cell:focus,
+.dg-subtab:focus,
+.ov-card:focus {
+  outline: none;
+}
+
+.dg-figure,
+.dg-matrix,
+.dg-subtabs,
+.ov-grid {
+  -webkit-tap-highlight-color: transparent;
+}
+
 .dg-node:focus-visible { outline: none; }
 .dg-node:focus-visible .dg-box, .dg-node:focus-visible .dg-dot, .dg-edge:focus-visible .dg-stroke { stroke: var(--dg-accent); }
+.dg-cell:focus-visible { border-color: var(--dg-accent); }
+.dg-subtab:focus-visible { border-color: var(--dg-accent); }
 
 /* what a selected line or node says, beneath the drawing */
 /* centred beneath the drawing, its text set left */
@@ -546,3 +564,11 @@ html.embed body {
 
 /* (a generator's sub-entries in a dashed outline) */
 .dg-figure .dg-sub .dg-box { stroke-dasharray: 4 3; filter: none; }
+
+/* (from the keyboard, the focused item's border in the accent, over the
+   lighter borders above) */
+.dg-figure .dg-node:focus-visible .dg-box,
+.dg-figure .dg-node:focus-visible .dg-dot,
+.dg-figure .dg-edge:focus-visible .dg-stroke {
+  stroke: var(--dg-accent);
+}
