@@ -348,31 +348,34 @@
     var view = document.getElementById('view-categories');
     var byId = {};
     ctCategories.forEach(function (c, n) { c.items.forEach(function (it) { it.cat = c.label; it.n = n; byId[it.id] = it; }); });
-    var W = 182, H = 96, PITCH = 196, ROW = 196, inner = '', y = 64;
+    var W = 182, H = 96, PITCH = 196, ROW = 178, SUB = H + 46, inner = '', y = 64;
     ctCategories.forEach(function (c, n) {
-      var x = 30, width = c.items.length * PITCH - (PITCH - W);
+      var x = 30, cx = function (col) { return x + col * PITCH + W / 2; };
+      // the main generators along the row; any sub-entries on a row of their
+      // own beneath their generator, set in a little, a bracket down to them
+      var tops = c.items.filter(function (it) { return !it.parent; });
+      var col = {};
+      tops.forEach(function (it, j) { col[it.id] = j; });
+      var width = tops.length * PITCH - (PITCH - W), rowY = y + 16 + H / 2, subY = rowY + SUB, hasSub = false;
       inner += '<text class="dg-small" x="' + x + '" y="' + (y - 18) + '" font-size="13"><tspan class="dg-num">' + (n < 9 ? '0' : '') + (n + 1) + '</tspan><tspan dx="10">' + c.label + '</tspan></text>';
       inner += '<line class="dg-rule" x1="' + x + '" y1="' + (y - 4) + '" x2="' + (x + width) + '" y2="' + (y - 4) + '"/>';
-      // (a bracket beneath a generator and its sub-entries, from its own box
-      // along to the last of them)
-      var cx = function (i) { return x + i * PITCH + W / 2; }, below = y + 16 + H, idx = {};
-      c.items.forEach(function (it, i) { idx[it.id] = i; });
-      c.items.forEach(function (it) {
-        if (it.parent) return;
+      tops.forEach(function (it) {
         var kids = c.items.filter(function (k) { return k.parent === it.id; });
         if (!kids.length) return;
-        var a = cx(idx[it.id]), z = cx(idx[kids[kids.length - 1].id]), yb = below + 14;
-        var d = 'M' + a + ',' + below + ' V' + yb + ' H' + z;
-        kids.forEach(function (k) { d += ' M' + cx(idx[k.id]) + ',' + below + ' V' + yb; });
+        hasSub = true;
+        var px = cx(col[it.id]), rail = rowY + H / 2 + 22, indent = 24;
+        var kx = kids.map(function (k, i) { return cx(col[it.id] + i) + indent; });
+        var d = 'M' + px + ',' + (rowY + H / 2) + ' V' + rail + ' H' + kx[kx.length - 1];
+        kx.forEach(function (x2) { d += ' M' + x2 + ',' + rail + ' V' + (subY - H / 2); });
         inner += '<path class="dg-bracket" d="' + d + '"/>';
+        kids.forEach(function (k, i) {
+          inner += boxSvg(k.id, kx[i], subY, W, H, k.title, 18, 19).replace('class="dg-node"', 'class="dg-node dg-sub"');
+        });
       });
-      c.items.forEach(function (it, i) {
-        var box = boxSvg(it.id, cx(i), y + 16 + H / 2, W, H, it.title, 18, 19);
-        inner += it.parent ? box.replace('class="dg-node"', 'class="dg-node dg-sub"') : box;
-      });
-      y += ROW;
+      tops.forEach(function (it) { inner += boxSvg(it.id, cx(col[it.id]), rowY, W, H, it.title, 18, 19); });
+      y += ROW + (hasSub ? SUB : 0);
     });
-    var root = svg(view.querySelector('.dg-figure'), '0 10 1200 ' + (y - 40), inner);
+    var root = svg(view.querySelector('.dg-figure'), '0 10 1200 ' + (y - 60), inner);
     var out = panel(view);
     var choose = selectable(root, function (id) {
       var it = byId[id], parent = it.parent && byId[it.parent];

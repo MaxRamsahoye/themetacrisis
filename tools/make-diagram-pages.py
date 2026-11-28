@@ -104,7 +104,7 @@ FOOT = '''  </main>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
   <script src="{b}assets/diagrams-data.js?v=dg3"></script>
   <script src="{b}assets/categories-data.js?v=cat3"></script>
-  <script src="{b}assets/diagrams.js?v=dg17"></script>
+  <script src="{b}assets/diagrams.js?v=dg18"></script>
   <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
   <script src="{b}assets/tools.js?v=nav3" data-hide-until=".diagram-top"></script>
 </body>
