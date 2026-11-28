@@ -53,6 +53,10 @@ HEAD = '''<!DOCTYPE html>
       if (band === 'crimson' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
     }} catch (e) {{}}
   </script>
+  <!-- ?embed: one diagram alone, for the article, which shows this very
+       page in a frame (so the two are always the same); the diagram is chosen
+       by the address's #, as usual (after complexemergencemodel.systems) -->
+  <script>if (/[?&]embed\\b/.test(location.search)) document.documentElement.classList.add('embed');</script>
   <title>{title}</title>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="The Metacrisis">
@@ -65,7 +69,7 @@ HEAD = '''<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="{b}assets/site.css?v=dg3" rel="stylesheet">
-  <link href="{b}assets/diagrams.css?v=dg6" rel="stylesheet">
+  <link href="{b}assets/diagrams.css?v=dg7" rel="stylesheet">
   <style>
     .site-footer {{ display: none !important; }}
     html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {{
@@ -99,7 +103,7 @@ FOOT = '''  </main>
   </script>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
   <script src="{b}assets/diagrams-data.js?v=dg3"></script>
-  <script src="{b}assets/diagrams.js?v=dg6"></script>
+  <script src="{b}assets/diagrams.js?v=dg7"></script>
   <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
   <script src="{b}assets/tools.js?v=nav3" data-hide-until=".diagram-top"></script>
 </body>

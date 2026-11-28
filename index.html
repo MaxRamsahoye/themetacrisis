@@ -2333,6 +2333,44 @@
       font-weight: inherit;
       text-decoration: none;
     }
+
+    /* ---------- embedded diagrams (after complexemergencemodel.systems) ----------
+       each diagram's own page in a frame (diagrams/?embed#...), across the
+       whole width of the window and as tall as its diagram (the script sets
+       its width, how far it reaches to the left and its height), its name
+       beneath */
+    .article-embed-figure {
+      margin: 0 0 48px;
+    }
+
+    .article-embed {
+      position: relative;
+      width: 100%;
+      height: 700px;
+    }
+
+    .article-embed iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
+      width: 100vw;
+      height: 100%;
+      border: 0;
+      transform-origin: 0 0;
+    }
+
+    .article-embed-figure figcaption {
+      margin-top: 18px;
+      max-width: 760px;
+      text-align: center;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -2711,6 +2749,8 @@
             </section>
 
             <section id="problem-complex" class="divided">
+              <figure class="article-embed-figure"><div class="article-embed"><iframe src="diagrams/?embed#problem-complex" title="Problem Complex" loading="lazy"></iframe></div><figcaption>Problem Complex</figcaption></figure>
+
               <p class="see-also see-also-top"><em>See also</em> the diagram: <a href="diagrams/#problem-complex"><em>Problem Complex</em></a>.</p>
 
               <h2><a class="heading-link" href="#problem-complex">The Problem Complex</a></h2>
@@ -2745,6 +2785,8 @@
             </section>
 
             <section id="generative-dynamics" class="divided">
+              <figure class="article-embed-figure"><div class="article-embed"><iframe src="diagrams/?embed#generative-dynamics" title="Generative Dynamics: Chains" loading="lazy"></iframe></div><figcaption>Generative Dynamics: Chains</figcaption></figure>
+
               <p class="see-also see-also-top"><em>See also</em> the diagram: <a href="diagrams/#generative-dynamics"><em>Generative Dynamics</em></a>.</p>
 
               <h2><a class="heading-link" href="#generative-dynamics">Generative Dynamics</a></h2>
@@ -2833,6 +2875,8 @@
             </section>
 
             <section id="attractor-states" class="divided">
+              <figure class="article-embed-figure"><div class="article-embed"><iframe src="diagrams/?embed#attractor-states" title="Attractor States: Trajectories" loading="lazy"></iframe></div><figcaption>Attractor States: Trajectories</figcaption></figure>
+
               <p class="see-also see-also-top"><em>See also</em> the diagram: <a href="diagrams/#attractor-states"><em>Attractor States</em></a>.</p>
 
               <h2><a class="heading-link" href="#attractor-states">Attractor States</a></h2>
@@ -3959,6 +4003,90 @@
         }
         spawnRipple(x, y, getComputedStyle(e.target).color);
       });
+    })();
+  </script>
+  <script>
+    // the embedded diagrams: each frame across the window, as tall as its
+    // diagram, in the article's theme as it changes (after
+    // complexemergencemodel.systems)
+    (function () {
+      var els = Array.prototype.slice.call(document.querySelectorAll('.article-embed'));
+      if (!els.length) return;
+      // (on wider screens, at 0.85 of their size: each page laid out in a
+      // larger frame, then scaled down)
+      var S = 1;
+      function place() {
+        var w = document.documentElement.clientWidth;
+        S = window.innerWidth > 900 ? 0.85 : 1;
+        els.forEach(function (el) {
+          var frame = el.querySelector('iframe');
+          frame.style.width = w / S + 'px';
+          frame.style.height = el.offsetHeight / S + 'px';
+          frame.style.transform = S === 1 ? '' : 'scale(' + S + ')';
+          frame.style.left = -el.getBoundingClientRect().left + 'px';
+          if (el._fit) el._fit();
+        });
+      }
+      place();
+      window.addEventListener('resize', place);
+      if (document.fonts) document.fonts.ready.then(place);
+      // each frame as tall as its page's content
+      els.forEach(function (el) {
+        var frame = el.querySelector('iframe'), done = false;
+        function ready() {
+          var doc;
+          try { doc = frame.contentDocument; } catch (e) { return; }
+          if (done || !doc || !doc.querySelector('main')) return;
+          done = true;
+          var main = doc.querySelector('main');
+          function fit() {
+            var h = Math.ceil(main.getBoundingClientRect().bottom + (frame.contentWindow.scrollY || 0));
+            if (h > 100) { el.style.height = h * S + 'px'; frame.style.height = h + 'px'; }
+          }
+          el._fit = fit;
+          fit();
+          if ('ResizeObserver' in window) new ResizeObserver(fit).observe(main);
+          setTimeout(fit, 600); setTimeout(fit, 2000);
+        }
+        frame.addEventListener('load', ready);
+        try { if (frame.contentDocument && frame.contentDocument.readyState === 'complete') ready(); } catch (e) {}
+      });
+      // (the pointer over a frame passed on to the article, so that the side
+      // menu still opens with the pointer in the left column)
+      els.forEach(function (el) {
+        var frame = el.querySelector('iframe');
+        function relay() {
+          var doc;
+          try { doc = frame.contentDocument; } catch (e) { return; }
+          if (!doc || doc._relayed) return;
+          doc._relayed = true;
+          doc.addEventListener('mousemove', function (e) {
+            var r = frame.getBoundingClientRect(), k = r.width / frame.contentWindow.innerWidth;
+            document.dispatchEvent(new MouseEvent('mousemove', { clientX: r.left + e.clientX * k, clientY: r.top + e.clientY * k, bubbles: true }));
+          }, { passive: true });
+        }
+        frame.addEventListener('load', relay);
+        relay();
+      });
+      // each frame in the article's theme and settings, as they change here
+      var SYNC = /^(band-|colour$|serif-headings$|overview-lines$)/;
+      function sync(frame) {
+        var d;
+        try { d = frame.contentDocument; } catch (e) { return; }
+        if (!d || !d.documentElement) return;
+        var src = document.documentElement, dst = d.documentElement, t = src.getAttribute('data-theme');
+        if (t) dst.setAttribute('data-theme', t); else dst.removeAttribute('data-theme');
+        Array.prototype.slice.call(dst.classList).forEach(function (c) { if (SYNC.test(c)) dst.classList.remove(c); });
+        Array.prototype.forEach.call(src.classList, function (c) { if (SYNC.test(c)) dst.classList.add(c); });
+      }
+      els.forEach(function (el) {
+        var frame = el.querySelector('iframe');
+        frame.addEventListener('load', function () { sync(frame); });
+        sync(frame);
+      });
+      new MutationObserver(function () {
+        els.forEach(function (el) { sync(el.querySelector('iframe')); });
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
     })();
   </script>
   <script src="assets/tools.js?v=nav3" data-search-scope=".article-body, .endnotes" data-search-exclude="#overview" data-hide-until="#overview"></script>

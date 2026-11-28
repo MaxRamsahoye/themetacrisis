@@ -131,7 +131,7 @@ const CSS = `
   const parts = await page.evaluate(() => {
     const q = (s) => document.querySelector(s);
     const body = q('.article-body').cloneNode(true);
-    body.querySelectorAll('button, .sidenote, .sidenote-label').forEach((n) => n.remove());
+    body.querySelectorAll('button, .sidenote, .sidenote-label, .article-embed-figure').forEach((n) => n.remove());
     // headings lose their self-links, keeping their text
     body.querySelectorAll('.heading-link').forEach((a) => a.replaceWith(...a.childNodes));
     const sections = Array.from(body.children);

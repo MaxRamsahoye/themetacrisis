@@ -487,3 +487,21 @@ body.footer-in-view .site-title {
 @media (max-width: 600px) {
   .dg-figure, .dg-matrix { margin: 40px 0 48px; }
 }
+
+/* ---------- ?embed: one diagram alone, framed in the article ---------- */
+html.embed :is(.diagram-top, .back-arrow, .site-title, .top-nav, .site-footer, .scroll-top-btn, .dg-source) {
+  display: none !important;
+}
+
+html.embed .page-main {
+  padding-top: 24px !important;
+  padding-bottom: 24px !important;
+  margin-top: 0 !important;
+}
+
+html.embed .dg-view { margin-bottom: 0; animation: none; }
+
+html.embed,
+html.embed body {
+  overflow: hidden;
+}
