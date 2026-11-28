@@ -516,3 +516,30 @@ html.embed,
 html.embed body {
   overflow: hidden;
 }
+
+/* ---------- the generative dynamics' diagrams: a lighter hand ---------- */
+.dg-figure text.dg-serif {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.dg-figure .dg-box {
+  stroke: color-mix(in srgb, var(--canvas-ink) 16%, var(--canvas-bg));
+  stroke-width: 1;
+  filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--canvas-ink) 9%, transparent));
+}
+
+.dg-node:hover .dg-box { stroke: color-mix(in srgb, var(--canvas-ink) 45%, var(--canvas-bg)); }
+.dg-node.is-on .dg-box { stroke-width: 1.75; }
+
+.dg-figure .dg-accent { fill: var(--dg-accent); }
+.dg-figure .dg-wash { fill: color-mix(in srgb, var(--canvas-ink) 3.5%, var(--canvas-bg)); }
+.dg-figure .dg-rule { stroke: color-mix(in srgb, var(--canvas-ink) 14%, var(--canvas-bg)); stroke-width: 1; }
+.dg-figure .dg-num { fill: var(--dg-accent); font-weight: 600; }
+
+.dg-edge .dg-curve { stroke-width: 1.5; }
+.dg-edge .dg-arrowhead { fill: var(--dg-line); transition: fill 0.25s ease; }
+.dg-edge:hover .dg-arrowhead { fill: var(--canvas-ink); }
+.dg-edge.is-on .dg-curve { stroke-width: 2.5; }
+.dg-edge.is-on .dg-arrowhead { fill: var(--dg-accent); }

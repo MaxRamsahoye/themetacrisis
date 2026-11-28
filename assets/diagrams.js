@@ -59,11 +59,25 @@
       '<line class="dg-hit" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/></g>';
   }
 
-  function boxSvg(id, cx, cy, w, h, title, size, chars) {
-    var lines = wrap(title, chars);
+  // a box, its name in the article's serif; opts.accent: a bar of the
+  // accent down its left side
+  function boxSvg(id, cx, cy, w, h, title, size, chars, opts) {
+    var lines = wrap(title, chars), x = cx - w / 2, y = cy - h / 2;
     return '<g class="dg-node" data-id="' + id + '" tabindex="0" role="button" aria-label="' + esc(plain(title)) + '">' +
-      '<rect class="dg-box" x="' + (cx - w / 2) + '" y="' + (cy - h / 2) + '" width="' + w + '" height="' + h + '" rx="10"/>' +
-      textBlock(cx, cy, lines, size, 'dg-label') + '</g>';
+      '<rect class="dg-box" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14"/>' +
+      (opts && opts.accent ? '<rect class="dg-accent" x="' + (x + 1) + '" y="' + (y + 14) + '" width="4" height="' + (h - 28) + '" rx="2"/>' : '') +
+      textBlock(cx, cy, lines, size, 'dg-label dg-serif', size * 1.18) + '</g>';
+  }
+
+  // a connection that curves from one box down into another, ending in a
+  // small solid arrowhead
+  function curveSvg(id, x1, y1, x2, y2, label) {
+    var dy = y2 - y1, end = y2 - 9;
+    var d = 'M' + x1 + ',' + y1 + ' C' + x1 + ',' + (y1 + dy * 0.55) + ' ' + x2 + ',' + (end - dy * 0.45) + ' ' + x2 + ',' + end;
+    return '<g class="dg-edge" data-id="' + id + '" tabindex="0" role="button" aria-label="' + esc(label) + '">' +
+      '<path class="dg-stroke dg-curve" d="' + d + '"/>' +
+      '<polygon class="dg-arrowhead" points="' + (x2 - 5.5) + ',' + (end - 1) + ' ' + (x2 + 5.5) + ',' + (end - 1) + ' ' + x2 + ',' + (y2 - 1) + '"/>' +
+      '<path class="dg-hit" d="' + d + '"/></g>';
   }
 
   function svg(el, viewBox, inner) {
@@ -306,14 +320,15 @@
     var origins = genConcepts.filter(function (c) { return c.group === 'origin'; });
     origins.forEach(function (c, i) { pos[c.id] = { x: xs[i], y: ys[0] }; });
     genChainLanes.forEach(function (lane, i) { lane.ids.forEach(function (id, j) { pos[id] = { x: xs[i], y: ys[j + 1] }; }); });
-    var bg = '<rect class="dg-lane" x="' + (xs[0] - W / 2 - 22) + '" y="' + (ys[0] - H / 2 - 22) + '" width="' + (xs[2] - xs[0] + W + 44) + '" height="' + (H + 44) + '" rx="18"/>';
-    xs.forEach(function (x) { bg += '<rect class="dg-lane" x="' + (x - W / 2 - 22) + '" y="' + (ys[1] - H / 2 - 22) + '" width="' + (W + 44) + '" height="' + (ys[3] - ys[1] + H + 44) + '" rx="18"/>'; });
-    var labels = LEVELS.map(function (l, i) { return textBlock(85, ys[i], wrap(l, 17), 13, 'dg-small', 17); }).join('');
+    // (a faint wash down each column)
+    var bg = '';
+    xs.forEach(function (x) { bg += '<rect class="dg-wash" x="' + (x - W / 2 - 18) + '" y="' + (ys[1] - H / 2 - 18) + '" width="' + (W + 36) + '" height="' + (ys[3] - ys[1] + H + 36) + '" rx="22"/>'; });
+    var labels = LEVELS.map(function (l, i) { return textBlock(88, ys[i], wrap(l, 17), 12.5, 'dg-small', 17); }).join('');
     var edges = genChainEdges.map(function (e) {
       var A = pos[e[0]], B = pos[e[1]];
-      return edgeSvg(e[0] + '-' + e[1], A.x, A.y + H / 2, B.x, B.y - H / 2, [[1, 1]], plain(concept(e[0]).title) + ' to ' + plain(concept(e[1]).title));
+      return curveSvg(e[0] + '-' + e[1], A.x, A.y + H / 2, B.x, B.y - H / 2, plain(concept(e[0]).title) + ' to ' + plain(concept(e[1]).title));
     }).join('');
-    var nodes = Object.keys(pos).map(function (id) { return boxSvg(id, pos[id].x, pos[id].y, W, H, concept(id).title, 18, 26); }).join('');
+    var nodes = Object.keys(pos).map(function (id) { return boxSvg(id, pos[id].x, pos[id].y, W, H, concept(id).title, 22, 24, { accent: concept(id).group === 'origin' }); }).join('');
     var root = svg(view.querySelector('.dg-figure'), '0 0 1200 690', bg + labels + '<g>' + edges + '</g><g>' + nodes + '</g>');
     var out = panel(view);
     var choose = selectable(root, function (id, el) {
@@ -332,15 +347,16 @@
     var view = document.getElementById('view-categories');
     var groups = {};
     genCategoryGroups.forEach(function (g) { groups[g.label] = g; });
-    var W = 208, H = 92, PITCH = 224, GAP = 56, ROW = 172, inner = '', y = 64;
+    var W = 208, H = 92, PITCH = 224, GAP = 56, ROW = 176, inner = '', y = 64, n = 0;
     CATEGORY_ROWS.forEach(function (row) {
       var total = row.reduce(function (n, l) { return n + groups[l].ids.length * PITCH - (PITCH - W); }, 0) + GAP * (row.length - 1);
       var x = (1200 - total) / 2;
       row.forEach(function (label) {
         var g = groups[label], width = g.ids.length * PITCH - (PITCH - W);
-        inner += '<rect class="dg-lane" x="' + (x - 14) + '" y="' + (y - 34) + '" width="' + (width + 28) + '" height="' + (H + 50) + '" rx="16"/>';
-        inner += '<text class="dg-small" x="' + x + '" y="' + (y - 14) + '" font-size="13">' + label + '</text>';
-        g.ids.forEach(function (id, i) { inner += boxSvg(id, x + i * PITCH + W / 2, y + 12 + H / 2, W, H, concept(id).shortTitle || concept(id).title, 16, 22); });
+        n++;
+        inner += '<text class="dg-small" x="' + x + '" y="' + (y - 18) + '" font-size="13"><tspan class="dg-num">' + (n < 10 ? '0' + n : n) + '</tspan><tspan dx="10">' + label + '</tspan></text>';
+        inner += '<line class="dg-rule" x1="' + x + '" y1="' + (y - 4) + '" x2="' + (x + width) + '" y2="' + (y - 4) + '"/>';
+        g.ids.forEach(function (id, i) { inner += boxSvg(id, x + i * PITCH + W / 2, y + 16 + H / 2, W, H, concept(id).shortTitle || concept(id).title, 19, 20); });
         x += width + GAP;
       });
       y += ROW;
@@ -379,7 +395,7 @@
     var lines = '', labels = '', nodes = '';
     rows.forEach(function (r, i) {
       labels += textBlock(105, r.y, wrap(r.tier.label, 18), 13, 'dg-small', 17);
-      var size = r.w < 170 ? 14 : 17, chars = Math.max(12, Math.floor(r.w / (size * 0.56)));
+      var size = r.w < 170 ? 16 : 20, chars = Math.max(12, Math.floor(r.w / (size * 0.5)));
       r.tier.boxes.forEach(function (b, j) { nodes += boxSvg(v.key + '-' + i + '-' + j, r.xs[j], r.y, r.w, BH, b.title, size, chars); });
       var below = rows[i + 1];
       if (!below) return;
