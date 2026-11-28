@@ -1132,6 +1132,19 @@
       white-space: nowrap;
     }
 
+    /* (each line of the menu light while a band passes beneath it: the
+       Appendix's, as the article ends) */
+    .toc :is(.toc-label, li).toc-on-band,
+    .toc li.toc-on-band::before,
+    .toc li.toc-on-band a {
+      color: var(--inverse-ink, #fbf6ec);
+      transition: color 0.2s ease;
+    }
+
+    .toc li.toc-on-band a:hover {
+      border-bottom-color: var(--inverse-ink, #fbf6ec);
+    }
+
     .toc a:hover {
       border-bottom-color: var(--canvas-ink);
     }
@@ -3032,9 +3045,9 @@
 
               <ul class="dash-list live-list">
                 <li><strong><a href="https://maxramsahoye.github.io/civilisationtheory/#anacyclosis" target="_blank" rel="noopener">Anacyclosis</a> (Polybius):</strong> the ancient cycle in which each good form of government decays into its corrupt counterpart &ndash; ending in ochlocracy, until order is restored by a single strong ruler &ndash; and which Rome was held to have escaped through a mixed constitution.</li>
-                <li><strong>The State of Nature and the Leviathan (Hobbes):</strong> the &lsquo;war of all against all&rsquo; absent a common power, and the sovereign with a monopoly of force that ends it &ndash; the first and second attractors in their seventeenth-century form, with the <a href="https://maxramsahoye.github.io/civilisationtheory/#hobbesian-trap" target="_blank" rel="noopener">Hobbesian trap</a> persisting between states as the security dilemma.</li>
-                <li><strong>The Narrow Corridor (Acemoglu and Robinson):</strong> in <em>The Narrow Corridor</em> (2019), liberty survives only between an absent Leviathan and a despotic one, in a corridor where state and society keep pace with each other &ndash; the &lsquo;shackled Leviathan&rsquo;.</li>
-                <li><strong>The Vulnerable World Hypothesis (Bostrom):</strong> the argument that surviving dangerous technologies may require levels of preventive policing or global governance that carry grave risks of their own &ndash; the dilemma between the first two attractors posed for the twenty-first century.</li>
+                <li><strong><a href="https://maxramsahoye.github.io/civilisationtheory/#hobbesian-trap" target="_blank" rel="noopener">The State of Nature</a> and <a href="https://maxramsahoye.github.io/civilisationtheory/#leviathan" target="_blank" rel="noopener">the Leviathan</a> (Hobbes):</strong> the &lsquo;war of all against all&rsquo; absent a common power, and the sovereign with a monopoly of force that ends it &ndash; the first and second attractors in their seventeenth-century form, with the <a href="https://maxramsahoye.github.io/civilisationtheory/#hobbesian-trap" target="_blank" rel="noopener">Hobbesian trap</a> persisting between states as the security dilemma.</li>
+                <li><strong><a href="https://maxramsahoye.github.io/civilisationtheory/#the-narrow-corridor" target="_blank" rel="noopener">The Narrow Corridor</a> (Acemoglu and Robinson):</strong> in <em>The Narrow Corridor</em> (2019), liberty survives only between an absent Leviathan and a despotic one, in a corridor where state and society keep pace with each other &ndash; the &lsquo;shackled Leviathan&rsquo;.</li>
+                <li><strong><a href="https://maxramsahoye.github.io/civilisationtheory/#vulnerable-world-hypothesis" target="_blank" rel="noopener">The Vulnerable World Hypothesis</a> (Bostrom):</strong> the argument that surviving dangerous technologies may require levels of preventive policing or global governance that carry grave risks of their own &ndash; the dilemma between the first two attractors posed for the twenty-first century.</li>
               </ul>
             </section>
           </div>
@@ -4189,6 +4202,29 @@
       new MutationObserver(function () {
         els.forEach(function (el) { sync(el.querySelector('iframe')); });
       }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+    })();
+  </script>
+  <script>
+    // the side menu over a band: each of its lines turns light while a band
+    // (the Appendix's, or those at the top) is beneath it (as on
+    // complexemergencemodel.systems)
+    (function () {
+      var toc = document.querySelector('.toc');
+      if (!toc) return;
+      var pending = false;
+      function update() {
+        pending = false;
+        var bands = Array.prototype.map.call(document.querySelectorAll('#overview, .in-band, #appendix'), function (b) { return b.getBoundingClientRect(); });
+        toc.querySelectorAll('.toc-label, li').forEach(function (el) {
+          var r = el.getBoundingClientRect(), y = r.top + Math.min(r.height, 22) / 2;
+          el.classList.toggle('toc-on-band', bands.some(function (b) { return b.top <= y && b.bottom >= y; }));
+        });
+      }
+      function soon() { if (!pending) { pending = true; requestAnimationFrame(update); } }
+      window.addEventListener('scroll', soon, { passive: true });
+      window.addEventListener('resize', soon);
+      update();
+      setTimeout(update, 1500);
     })();
   </script>
   <script src="assets/tools.js?v=nav3" data-search-scope=".article-body, .endnotes" data-search-exclude="#overview" data-hide-until="#overview"></script>
