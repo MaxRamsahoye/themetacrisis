@@ -1633,6 +1633,14 @@
       content: '\2014\00a0\00a0';
     }
 
+    /* a chain of consequences: a simple arrow in place of the dash */
+    .live-list.arrow-list > li::before {
+      content: '>';
+      display: inline-block;
+      width: 1.3em;
+      text-indent: 0;
+    }
+
     .live-list .live-sub {
       margin: 10px 0 0;
     }
@@ -2898,7 +2906,7 @@
 
               <p>What makes these a complex rather than a list is that they compound one another:</p>
 
-              <ul class="dash-list live-list">
+              <ul class="dash-list live-list arrow-list">
                 <li>Ecological stress drives migration and resource conflict.</li>
                 <li>International competition and conflict drives arms races in dangerous technology.</li>
                 <li>A degraded information ecology makes every other problem harder to perceive and to coordinate around.</li>
