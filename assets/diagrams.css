@@ -272,6 +272,12 @@ body.diagram-page {
   margin-bottom: 64px;
 }
 
+/* (the Diagrams page's content a little lower on the page) */
+body.diagram-page:not(.dynamics-page):not(.decomposed-page) .diagram-top { padding-top: 80px; }
+@media (max-width: 600px) {
+  body.diagram-page:not(.dynamics-page):not(.decomposed-page) .diagram-top { padding-top: 40px; }
+}
+
 .diagram-top::before {
   content: '';
   position: absolute;
