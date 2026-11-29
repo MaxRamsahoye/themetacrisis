@@ -145,7 +145,7 @@
     'generative-verticals-alt': { section: 'view-verticals', title: 'Generative Dynamics: Verticals', slug: 'generative-dynamics-verticals',
       desc: 'Single generative dynamics traced from their roots, through each order, to what they give rise to &ndash; and the generative conditions of existential risk, and of existential flourishing.' },
     'generative-pc-alt': { section: 'view-gd-pc', title: 'Generative Dynamics → Problem Complex', slug: 'generative-dynamics-problem-complex', wideDesc: true,
-      desc: 'How the <a href="../#generative-dynamics">generative dynamics</a> (re)produce the <a href="../#problem-complex">problem complex</a>: each line a way in which one of the six categories of generators gives rise to crises in one of the six domains.' },
+      desc: 'How the <a href="../#generative-dynamics">generative dynamics</a> (re)produce the <a href="../#problem-complex">problem complex</a>: each of the six categories of generators gives rise to crises in each of the six domains.' },
     'generative-as-alt': { section: 'view-gd-as', title: 'Generative Dynamics → Attractor States', slug: 'generative-dynamics-attractor-states', wideDesc: true,
       desc: 'How the <a href="../#generative-dynamics">generative dynamics</a> vector towards the <a href="../#attractor-states">attractor states</a>: decentralised destruction by default, centralised control as a counter-reaction &ndash; and, dashed, the third attractor, reached only by inverting them.' },
     'attractors-main': { section: 'view-trajectories', title: 'Attractor States: Trajectories', slug: 'attractor-states',
@@ -597,7 +597,12 @@
   }
 
   function generativeProblems() {
-    bridge('view-gd-pc', bridgeDomains, bridgeProblems.map(function (b) { return { from: b[0], to: b[1], how: b[2], gens: b[3] }; }), {
+    // (every category to every domain, in the order of each)
+    var ci = function (id) { return bridgeCategories.map(function (c) { return c.id; }).indexOf(id); };
+    var di = function (id) { return bridgeDomains.map(function (d) { return d.id; }).indexOf(id); };
+    var links = bridgeProblems.map(function (b) { return { from: b[0], to: b[1], how: b[2], gens: b[3] }; })
+      .sort(function (a, b) { return ci(a.from) - ci(b.from) || di(a.to) - di(b.to); });
+    bridge('view-gd-pc', bridgeDomains, links, {
       heading: 'Problem Complex', eyebrow: 'Domain of the problem complex', outHead: 'The problems it generates', inHead: 'What generates it',
       lineEyebrow: 'How a category of generators produces a domain of crises', start: 'game--geopolitical' });
   }
