@@ -766,18 +766,31 @@ html[data-theme="dark"] .dg-panel .mx-table {
 .dg-panel .mx-matrix thead th span { display: block; margin-top: 4px; font-weight: 400; letter-spacing: 0.06em; color: var(--muted); font-size: 10.5px; }
 .dg-panel .mx-matrix td { font-size: 0.92em; }
 .dg-panel .mx-matrix .mx-through { display: block; margin-top: 10px; font-family: 'IBM Plex Sans', sans-serif; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
-.dg-panel .mx-matrix tr.is-hl > td, .dg-panel .mx-matrix td.is-hl { background: color-mix(in srgb, var(--dg-accent) 6%, var(--canvas-bg)); }
-.dg-panel .mx-matrix tr.is-hl > td.is-hl { background: color-mix(in srgb, var(--dg-accent) 12%, var(--canvas-bg)); }
-.dg-panel .mx-matrix tr.is-hl > th { color: var(--dg-accent); background: color-mix(in srgb, var(--dg-accent) 12%, var(--canvas-bg)); }
-.dg-panel .mx-matrix thead th.is-hl { color: var(--dg-accent); }
+.dg-panel .mx-matrix {
+  /* (the selection in the other theme's colours: dark in the light theme,
+     light in the dark; where a chosen row meets a chosen column, the accent) */
+  --hl-bg: color-mix(in srgb, var(--canvas-ink) 90%, var(--canvas-bg));
+  --hl-ink: var(--canvas-bg);
+  --hl-muted: color-mix(in srgb, var(--canvas-bg) 62%, var(--canvas-ink));
+}
+.dg-panel .mx-matrix tr.is-hl > td,
+.dg-panel .mx-matrix tr.is-hl > th,
+.dg-panel .mx-matrix td.is-hl,
+.dg-panel .mx-matrix thead th.is-hl { background: var(--hl-bg); color: var(--hl-ink); }
+.dg-panel .mx-matrix tr.is-hl > td.is-hl { background: var(--dg-accent); color: var(--canvas-bg); }
+.dg-panel .mx-matrix :is(tr.is-hl > *, .is-hl) :is(span, small, .mx-through) { color: var(--hl-muted); }
+.dg-panel .mx-matrix tr.is-hl > th small { color: var(--hl-muted); }
+.dg-panel .mx-matrix tr.is-hl > td.is-hl :is(span, small, .mx-through) { color: color-mix(in srgb, var(--canvas-bg) 75%, var(--dg-accent)); }
+.dg-panel .mx-matrix tbody tr.is-hl:hover > td { background: var(--hl-bg); }
+.dg-panel .mx-matrix tbody tr.is-hl:hover > td.is-hl { background: var(--dg-accent); }
+.dg-panel .mx-matrix tbody tr:hover > td.is-hl { background: var(--hl-bg); }
+/* (rules between highlighted cells, faint on the dark) */
+.dg-panel .mx-matrix tr.is-hl > *, .dg-panel .mx-matrix td.is-hl { border-top-color: color-mix(in srgb, var(--hl-ink) 18%, transparent); }
+
 /* (a matrix of six domains: smaller type, scrolling sideways where narrow) */
 .dg-panel .mx-matrix.mx-wide { min-width: 1080px; }
 .dg-panel .mx-matrix.mx-wide td { font-size: 0.82em; padding-left: 14px; padding-right: 14px; }
 .dg-panel .mx-matrix.mx-wide tbody th { width: 14%; }
-
-/* (the selected generator's own table: its row on the deeper tint) */
-.dg-panel .mx-selected tr.is-hl > td { background: color-mix(in srgb, var(--dg-accent) 10%, var(--canvas-bg)); }
-.dg-panel .mx-selected tr.is-hl > td.is-hl { background: color-mix(in srgb, var(--dg-accent) 18%, var(--canvas-bg)); }
 
 /* (a quotation in the panel beneath a diagram) */
 .dg-panel .dg-quote { margin: 22px 0; padding-left: 22px; border-left: 2px solid color-mix(in srgb, currentColor 30%, transparent); }
