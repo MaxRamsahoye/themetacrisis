@@ -144,8 +144,6 @@
       desc: 'The <a href="../#generative-dynamics">generative dynamics</a> as chains: three emergent civilisational patterns running down through geopolitics and economics, game, systems and evolutionary theory, to their ontological roots.' },
     'generative-verticals-alt': { section: 'view-verticals', title: 'Generative Dynamics: Verticals', slug: 'generative-dynamics-verticals',
       desc: 'Single generative dynamics traced from their roots, through each order, to what they give rise to &ndash; and the generative conditions of existential risk, and of existential flourishing.' },
-    'generative-decomposed-alt': { section: 'view-decomposed', title: 'Generative Dynamics: Decomposed', slug: 'generative-dynamics-decomposed', wideDesc: true,
-      desc: 'The <a href="../#generative-dynamics">generative dynamics</a> decomposed through <a href="https://maxramsahoye.github.io/complexemergencemodel.systems/" target="_blank" rel="noopener"><em>The Complex Emergence Model</em></a>: every generator a system dynamic of the metastructure, co-produced at every scale of agency and in every civilisational structure &ndash; and so irreducible to any one of them. Choose a category, then a generator.' },
     'generative-pc-alt': { section: 'view-gd-pc', title: 'Generative Dynamics → Problem Complex', slug: 'generative-dynamics-problem-complex', wideDesc: true,
       desc: 'How the <a href="../#generative-dynamics">generative dynamics</a> (re)produce the <a href="../#problem-complex">problem complex</a>: choose any combination of categories, generators, domains and lines to see how the generators give rise to crises across the six domains.' },
     'generative-as-alt': { section: 'view-gd-as', title: 'Generative Dynamics → Attractor States', slug: 'generative-dynamics-attractor-states', wideDesc: true,
@@ -207,6 +205,8 @@
     function fromAddress() {
       show = 'overview-main';
       // (the Categories' earlier addresses open it, now the main view)
+      // (Decomposed, once a view here, now pages of its own)
+      if (location.hash === '#generative-dynamics-decomposed') { location.replace('../decomposed/'); return; }
       var hash = /^#generative-dynamics-(registers|categories)$/.test(location.hash) ? '#generative-dynamics' : location.hash;
       Object.keys(VIEWS).forEach(function (k) { if (VIEWS[k].slug && hash === '#' + VIEWS[k].slug) show = k; });
     }
@@ -542,6 +542,7 @@
     var view = document.getElementById('view-decomposed');
     if (!view || typeof gdDecomposed === 'undefined' || typeof ctCategories === 'undefined') return;
     var bar = view.querySelector('.dg-subtabs'), fig = view.querySelector('.dg-figure'), out = panel(view);
+    if (!bar) { bar = document.createElement('div'); bar.className = 'dg-subtabs'; view.insertBefore(bar, view.firstChild); }
     // every generator of The Civilisational Map: the model's own three in
     // its words, the rest decomposed after it (decomposed-extra-data.js)
     var STRUCTS = gdDecomposed[0].parts;
@@ -657,6 +658,13 @@
       fillGens(d.cat);
       bar2.querySelectorAll('.dg-subtab').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-key') === d.id ? 'true' : 'false'); });
       draw(d);
+    }
+    // (on a generator's own page, that generator alone, without the tabs)
+    var fixed = view.getAttribute('data-gen');
+    if (fixed && byKey[fixed]) {
+      bar.remove(); bar2.remove();
+      draw(byKey[fixed]);
+      return;
     }
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('.dg-subtab');
@@ -933,10 +941,12 @@
 
   // ---- the page ---------------------------------------------------------
 
+  // (the Decomposed pages draw only their own diagram)
+  if (!document.getElementById('view-network')) { generativeDecomposed(); return; }
   problemComplex();
   problemDomains();
   generativeChains(); generativeVerticals(); generativeCategories();
-  generativeProblems(); generativeAttractors(); generativeDecomposed();
+  generativeProblems(); generativeAttractors();
   attractorTrajectories(); attractorMatrix(); attractorInterconnections();
   views();
 })();

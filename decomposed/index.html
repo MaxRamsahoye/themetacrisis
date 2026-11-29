@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Each generator of the generative dynamics decomposed through the Complex Emergence Model.">
+  <link id="favicon-ico" rel="icon" href="../favicon/favicon-light.ico?v=penrose" sizes="any">
+  <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32-light.png?v=penrose">
+  <link id="favicon-192" rel="icon" type="image/png" sizes="192x192" href="../favicon/favicon-192-light.png?v=penrose">
+  <link id="favicon-apple" rel="apple-touch-icon" href="../favicon/apple-touch-icon-light.png?v=penrose">
+  <script>
+    try {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      // arriving from another page of this site, or a refresh, or back/forward: fade in
+      var fromSite = false;
+      try { fromSite = !!document.referrer && (function (r, s) { return r.origin === s.origin && r.pathname.indexOf(s.pathname) === 0; })(new URL(document.referrer), new URL('../', location.href)); } catch (e) {}
+      var vt = 'CSSViewTransitionRule' in window;
+      if (vt) document.documentElement.classList.add('vt');
+      if ((fromSite || (navEntry && navEntry.type !== 'navigate')) && (!vt || (navEntry && navEntry.type === 'reload'))) document.documentElement.classList.add('page-entering');
+    } catch (e) {}
+    try {
+      // no theme chosen yet: follow the system setting
+      var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var t = localStorage.getItem('tmc.theme');
+      if (t && localStorage.getItem('tmc.themeSystem') !== sys) { t = null; localStorage.removeItem('tmc.theme'); }
+      t = t || sys;
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('tmc.blueLinks') !== 'off') document.documentElement.classList.add('colour');
+      if (localStorage.getItem('tmc.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
+      // the band colour (b): crimson by default, or sepia, midnight blue or black
+      var band = localStorage.getItem('tmc.bandColour') || 'crimson';
+      if (band === 'purple' || band === 'green') band = 'crimson';
+      if (band === 'crimson' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+    } catch (e) {}
+  </script>
+  <title>Decomposed — The Metacrisis</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Metacrisis">
+  <meta property="og:title" content="Decomposed — The Metacrisis">
+  <meta property="og:description" content="Each generator of the generative dynamics decomposed through the Complex Emergence Model.">
+  <meta property="og:url" content="https://maxramsahoye.github.io/themetacrisis/decomposed/">
+  <meta property="og:image" content="https://maxramsahoye.github.io/themetacrisis/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="../assets/site.css?v=dg3" rel="stylesheet">
+  <link href="../assets/diagrams.css?v=dg33" rel="stylesheet">
+  <link href="../assets/genealogy.css?v=gen4" rel="stylesheet">
+  <style>
+    .site-footer { display: none !important; }
+    html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {
+      --canvas-ink: #000000; --muted: #8c8c8c; --link-blue: #dc143c;
+    }
+  </style>
+</head>
+<body class="genealogy-page decomposed-page">
+  <a class="back-arrow" href="../" aria-label="Back to the article" data-direct>
+    <svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter">
+      <path d="M10,1.5 L5,6 L18,6 A4,4 0 0 1 18,14 L1,14"/>
+      <path d="M10,10.5 L5,6"/>
+    </svg>
+  </a>
+  <main class="page-main">
+    <div class="genealogy-top wide-top on-band">
+    <h1 class="page-title"><a class="heading-link title-top" href="#">Decomposed</a></h1>
+    <p class="page-intro">Each generator of the <a class="plain-link" href="../#generative-dynamics">generative dynamics</a> decomposed through <a class="plain-link" href="https://maxramsahoye.github.io/complexemergencemodel.systems/" target="_blank" rel="noopener"><em>The Complex Emergence Model</em></a>: a system dynamic of the metastructure, co-produced at every scale of agency and in every civilisational structure.</p>
+    </div>
+
+    <section class="essay-list decomposed-group" aria-labelledby="cat-0">
+      <h2 class="decomposed-cat" id="cat-0"><span>01</span>Game-Theoretic</h2>
+      <ol class="essay-grid essay-grid-3">
+        <li><a class="essay-card" href="zero-sum-game/">
+          <p class="card-kicker">Game-Theoretic</p>
+          <h2 class="card-title">Zero-Sum Games</h2>
+          <p class="card-desc">A zero-sum game, formalised by John von Neumann and Oskar Morgenstern in Theory of Games and Economic Behavior (1944), is one in which any gain for one party is exactly matched by a loss for another, so the total stays fixed.</p>
+        </a></li>
+        <li><a class="essay-card" href="multipolar-trap/">
+          <p class="card-kicker">From the Complex Emergence Model</p>
+          <h2 class="card-title">Multipolar Trap</h2>
+          <p class="card-desc">A multipolar trap is a situation in which each actor, acting rationally in competition with others, is driven towards an outcome that is worse for everyone – including itself – because no single actor can stop without losing ground to the rest.</p>
+        </a></li>
+        <li><a class="essay-card essay-card-sub" href="arms-race/">
+          <p class="card-kicker">Game-Theoretic</p>
+          <h2 class="card-title">Arms Race</h2>
+          <p class="card-desc">An arms race is a competition in which rival parties each build up capability – weapons, above all, but also technology, market share or influence – in response to the others’ build-up, so that every gain is matched and no one ends up more secure.</p>
+        </a></li>
+        <li><a class="essay-card essay-card-sub" href="tragedy-of-the-commons/">
+          <p class="card-kicker">Game-Theoretic</p>
+          <h2 class="card-title">Tragedy of the Commons</h2>
+          <p class="card-desc">The tragedy of the commons is the depletion of a shared resource by individuals who each benefit fully from using more of it while bearing only a fraction of the cost.</p>
+        </a></li>
+        <li><a class="essay-card" href="instrumental-convergence-and-strategy-stealing/">
+          <p class="card-kicker">Game-Theoretic</p>
+          <h2 class="card-title">Instrumental Convergence & Strategy Stealing</h2>
+          <p class="card-desc">Instrumental convergence is the thesis, set out by Steve Omohundro and Nick Bostrom, that agents with almost any final goal will pursue the same intermediate ones – resources, power, self-preservation – because these help achieve almost anything.</p>
+        </a></li>
+      </ol>
+    </section>
+    <section class="essay-list decomposed-group" aria-labelledby="cat-1">
+      <h2 class="decomposed-cat" id="cat-1"><span>02</span>Systems-Theoretic</h2>
+      <ol class="essay-grid essay-grid-3">
+        <li><a class="essay-card" href="narrow-metric-optimisation/">
+          <p class="card-kicker">Systems-Theoretic</p>
+          <h2 class="card-title">Narrow Metric Optimisation & Negative Externalities</h2>
+          <p class="card-desc">Narrow metric optimisation is the pursuit of a single measurable target – profit, GDP, engagement – at the expense of everything the metric leaves out.</p>
+        </a></li>
+        <li><a class="essay-card" href="positive-feedback-loops-and-power-asymmetries/">
+          <p class="card-kicker">Systems-Theoretic</p>
+          <h2 class="card-title">Positive Feedback Loops & Power Asymmetries</h2>
+          <p class="card-desc">Positive feedback loops amplify whatever they act on: advantage brings further advantage, so that wealth, influence and capability concentrate.</p>
+        </a></li>
+        <li><a class="essay-card" href="exponential-technological-acceleration/">
+          <p class="card-kicker">From the Complex Emergence Model</p>
+          <h2 class="card-title">Exponential Technological Acceleration</h2>
+          <p class="card-desc">Exponential technological acceleration is the compounding growth of technological capability, in which each advance makes the next easier.</p>
+        </a></li>
+        <li><a class="essay-card" href="life-blind-search-processes/">
+          <p class="card-kicker">Systems-Theoretic</p>
+          <h2 class="card-title">Life-Blind Search Processes</h2>
+          <p class="card-desc">Life-blind search processes are processes – markets, competitive selection, optimisation by algorithm – that search for whatever succeeds by their own criterion while remaining blind to its effects on life.</p>
+        </a></li>
+      </ol>
+    </section>
+    <section class="essay-list decomposed-group" aria-labelledby="cat-2">
+      <h2 class="decomposed-cat" id="cat-2"><span>03</span>Behavioural-Economic</h2>
+      <ol class="essay-grid essay-grid-3">
+        <li><a class="essay-card" href="capital-as-universal-unit-of-optionality/">
+          <p class="card-kicker">Behavioural-Economic</p>
+          <h2 class="card-title">Capital as Universal Unit of Optionality</h2>
+          <p class="card-desc">Capital as the universal unit of optionality names the property that makes money unlike any other good: because it can be exchanged for almost anything – labour, land, materials, technology, attention, influence – holding it means holding open the widest range of future choices.</p>
+        </a></li>
+        <li><a class="essay-card" href="abstraction-extraction-accumulation-cycle/">
+          <p class="card-kicker">Behavioural-Economic</p>
+          <h2 class="card-title">Abstraction-Extraction-Accumulation Cycle</h2>
+          <p class="card-desc">The abstraction-extraction-accumulation cycle describes how living systems are first abstracted – reduced to quantities such as resources, labour or data – then extracted, and the value accumulated as capital, which funds further abstraction and extraction.</p>
+        </a></li>
+        <li><a class="essay-card" href="embedded-growth-obligations/">
+          <p class="card-kicker">Behavioural-Economic</p>
+          <h2 class="card-title">Embedded Growth Obligations</h2>
+          <p class="card-desc">Embedded growth obligations are the structural features of an economy that require it to keep growing: interest-bearing debt, returns expected on investment, pension and welfare commitments, and employment dependent on expansion.</p>
+        </a></li>
+        <li><a class="essay-card" href="perverse-incentive-structures/">
+          <p class="card-kicker">Behavioural-Economic</p>
+          <h2 class="card-title">Perverse Incentive Structures</h2>
+          <p class="card-desc">Perverse incentive structures reward the opposite of what they are meant to achieve: health systems paid for treatment rather than health, media rewarded for outrage rather than truth, firms for short-term returns rather than lasting value.</p>
+        </a></li>
+        <li><a class="essay-card" href="goodharts-law/">
+          <p class="card-kicker">Behavioural-Economic</p>
+          <h2 class="card-title">Goodhart’s Law</h2>
+          <p class="card-desc">Goodhart’s law holds that any measure used to steer a system loses its value once it becomes a target: “when a measure becomes a target, it ceases to be a good measure”, in Marilyn Strathern’s later phrasing of the economist Charles Goodhart’s 1975 observation about monetary policy.</p>
+        </a></li>
+      </ol>
+    </section>
+    <section class="essay-list decomposed-group" aria-labelledby="cat-3">
+      <h2 class="decomposed-cat" id="cat-3"><span>04</span>Cultural-Psychological</h2>
+      <ol class="essay-grid essay-grid-3">
+        <li><a class="essay-card" href="left-hemispheric-conditioning/">
+          <p class="card-kicker">Cultural-Psychological</p>
+          <h2 class="card-title">Ubiquitous Left-Hemispheric Conditioning</h2>
+          <p class="card-desc">Ubiquitous left-hemispheric conditioning draws on Iain McGilchrist’s account, in The Master and His Emissary (2009), of the two hemispheres’ different modes of attention: the left narrow, analytic and focused on grasping and using; the right broad, contextual and attuned to the living whole.</p>
+        </a></li>
+        <li><a class="essay-card" href="modernist-cultural-paradigm/">
+          <p class="card-kicker">Cultural-Psychological</p>
+          <h2 class="card-title">Modernist Cultural Paradigm</h2>
+          <p class="card-desc">The modernist cultural paradigm is the set of views and values that shape modern societies: individualism, materialism, faith in progress through growth and technology, and the separation of humans from nature and of facts from values.</p>
+        </a></li>
+        <li><a class="essay-card" href="scarcity-rivalry-orientation/">
+          <p class="card-kicker">Cultural-Psychological</p>
+          <h2 class="card-title">Scarcity-Rivalry Orientation</h2>
+          <p class="card-desc">The scarcity-rivalry orientation is derived from Peter Joseph’s root socio-economic orientation: the assumption at the root of market economies that resources are scarce and must be competed for.</p>
+        </a></li>
+        <li><a class="essay-card" href="psychopathic-selection-hypothesis/">
+          <p class="card-kicker">Cultural-Psychological</p>
+          <h2 class="card-title">Psychopathic Selection Hypothesis</h2>
+          <p class="card-desc">The psychopathic selection hypothesis is Greg Elliott’s proposal that, as human life is increasingly mediated by large-scale symbolic systems – markets, bureaucracies, institutions – selection pressures shift into these systems, where scale, anonymity and delayed consequences give advantage to instrumental, callous and exploitative strategies.</p>
+        </a></li>
+        <li><a class="essay-card" href="collective-psychological-alienation/">
+          <p class="card-kicker">Cultural-Psychological</p>
+          <h2 class="card-title">Collective Psychological Alienation</h2>
+          <p class="card-desc">Collective psychological alienation is the estrangement of people from one another, from nature and from any sense of shared value.</p>
+        </a></li>
+      </ol>
+    </section>
+    <section class="essay-list decomposed-group" aria-labelledby="cat-4">
+      <h2 class="decomposed-cat" id="cat-4"><span>05</span>Epistemic-Ontological</h2>
+      <ol class="essay-grid essay-grid-3">
+        <li><a class="essay-card" href="reductionist-world-modelling/">
+          <p class="card-kicker">Epistemic-Ontological</p>
+          <h2 class="card-title">Reductionist World-Modelling</h2>
+          <p class="card-desc">Reductionist world-modelling represents the world by breaking it into parts and studying each in isolation.</p>
+        </a></li>
+        <li><a class="essay-card" href="isolated-problem-solving/">
+          <p class="card-kicker">From the Complex Emergence Model</p>
+          <h2 class="card-title">Isolated Problem-Solving</h2>
+          <p class="card-desc">Isolated problem-solving treats each problem separately, optimising a solution for one without regard to its effects on others.</p>
+        </a></li>
+        <li><a class="essay-card" href="structural-and-superstructural-separation/">
+          <p class="card-kicker">Epistemic-Ontological</p>
+          <h2 class="card-title">Structural & Superstructural Separation</h2>
+          <p class="card-desc">Structural and superstructural separation is the division of humanity’s political organisation and its cultural psychologies into separate units.</p>
+        </a></li>
+      </ol>
+    </section>
+    <section class="essay-list decomposed-group" aria-labelledby="cat-5">
+      <h2 class="decomposed-cat" id="cat-5"><span>06</span>Mytho-Poetic</h2>
+      <ol class="essay-grid essay-grid-3">
+        <li><a class="essay-card" href="the-wisdom-gap/">
+          <p class="card-kicker">Mytho-Poetic</p>
+          <h2 class="card-title">The Wisdom Gap(s)</h2>
+          <p class="card-desc">The wisdom gap is the widening distance between humanity’s power – amplified by exponential technology – and the wisdom needed to use that power well.</p>
+        </a></li>
+        <li><a class="essay-card essay-card-sub" href="moral-wisdom-gap/">
+          <p class="card-kicker">Mytho-Poetic</p>
+          <h2 class="card-title">Moral Wisdom Gap</h2>
+          <p class="card-desc">The moral wisdom gap is the distance between humanity’s power to act and its understanding of how it ought to act – the ethical maturity needed to use great power for good.</p>
+        </a></li>
+        <li><a class="essay-card essay-card-sub" href="structural-wisdom-gap/">
+          <p class="card-kicker">Mytho-Poetic</p>
+          <h2 class="card-title">Structural Wisdom Gap</h2>
+          <p class="card-desc">The structural wisdom gap is the distance between the power of a civilisation’s technologies and the capacity of its institutions to govern them – the gap between what can be built and what can be coordinated.</p>
+        </a></li>
+        <li><a class="essay-card essay-card-sub" href="epistemic-wisdom-gap/">
+          <p class="card-kicker">Mytho-Poetic</p>
+          <h2 class="card-title">Epistemic Wisdom Gap</h2>
+          <p class="card-desc">The epistemic wisdom gap is the distance between the complexity of the problems a civilisation faces and its capacity to understand them – to know what is true and to model the consequences of its actions.</p>
+        </a></li>
+        <li><a class="essay-card" href="moloch/">
+          <p class="card-kicker">Mytho-Poetic</p>
+          <h2 class="card-title">Moloch: God of Evolutionary Game-Theory</h2>
+          <p class="card-desc">Moloch is a personification of the multipolar trap: the impersonal force by which competition sacrifices every value that does not contribute to winning.</p>
+        </a></li>
+      </ol>
+    </section>
+  </main>
+  <button class="scroll-top-btn" type="button" aria-label="Scroll to top">
+    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+      <polygon points="14,9.078 20.328,18.922 14,15.969 7.672,18.922"/>
+    </svg>
+  </button>
+  <script>
+    (function () {
+      var up = document.querySelector('.scroll-top-btn');
+      function show() { up.classList.toggle('visible', window.scrollY > 600); }
+      window.addEventListener('scroll', show, { passive: true });
+      show();
+    })();
+  </script>
+  <a class="site-title" href="../">The<br>Metacrisis</a>
+  <script src="../assets/site.js?v=dg3" data-base="../"></script>
+  <script src="../assets/tools.js?v=nav5" data-hide-until=".genealogy-top"></script>
+</body>
+</html>

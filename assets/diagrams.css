@@ -4,7 +4,8 @@
    site's colours (site.css): lines in the ink, the selected line or box in
    the accent crimson. */
 
-body.diagram-page {
+body.diagram-page,
+body.decomposed-page {
   --dg-ink: var(--canvas-ink);
   --dg-line: color-mix(in srgb, var(--canvas-ink) 28%, var(--canvas-bg));
   --dg-faint: color-mix(in srgb, var(--canvas-ink) 7%, var(--canvas-bg));
