@@ -410,6 +410,8 @@ body.footer-in-view .site-title {
   body.side-menu.menu-near .view-tabs,
   body.side-menu.menu-flash .view-tabs,
   body.side-menu .view-tabs:focus-within { opacity: 1; }
+  /* (on Dynamics, with only two views, always in view) */
+  body.side-menu.dynamics-page .view-tabs { opacity: 1; }
 }
 
 /* each view across the wide column */
