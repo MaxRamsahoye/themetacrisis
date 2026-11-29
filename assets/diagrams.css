@@ -855,6 +855,17 @@ html[data-theme="dark"] .dg-panel .mx-table {
 .decomposed-page .dg-subtabs-2::before { font-size: 12.5px; }
 .decomposed-page .dg-subtabs-2 .dg-subtab { font-size: 15px; }
 
+/* (the line at the head of a table, as in the Matrices: in italic, on the
+   header's tint) */
+.dg-panel .mx-table .mx-lead td {
+  padding-top: 2px;
+  padding-bottom: 18px;
+  border-top: none;
+  font-family: var(--serif);
+  font-style: italic;
+  background: var(--mx-head);
+}
+
 /* (a quotation in the panel beneath a diagram) */
 .dg-panel .dg-quote { margin: 22px 0; padding-left: 22px; border-left: 2px solid color-mix(in srgb, currentColor 30%, transparent); }
 .dg-panel .dg-quote p { margin: 0; font-style: italic; }

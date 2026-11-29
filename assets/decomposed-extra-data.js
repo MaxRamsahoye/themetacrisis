@@ -229,3 +229,35 @@ var gdDecomposedExtra = {
     'Evolution is Moloch’s original domain: selection without regard for welfare.'
   ]
 };
+
+// a line for each generator at the head of its table, as in the Matrices of
+// complexemergencemodel.systems (the model's own three in its words)
+var gdLeads = {
+  'zero-sum-game': 'Any gain for one party is matched by a loss for another, so rivalry displaces cooperation',
+  'multipolar-trap': 'Competing actors each do what, if all do it, leaves all worse off &ndash; and none can refrain alone',
+  'arms-race': 'Rivals build up capability in answer to one another, so every gain is matched and no one is more secure',
+  'tragedy-of-the-commons': 'A shared resource depleted by users who each gain in full while bearing a fraction of the cost',
+  'instrumental-convergence-and-strategy-stealing': 'Agents with almost any goal converge on resources, power and self-preservation as means',
+  'narrow-metric-optimisation': 'A single measurable target pursued at the expense of everything it leaves out',
+  'positive-feedback-loops-and-power-asymmetries': 'Advantage that compounds, concentrating wealth, influence and capability',
+  'exponential-technological-acceleration': 'Technological power grows exponentially, outpacing the wisdom and governance to wield it',
+  'life-blind-search-processes': 'Searches that find whatever succeeds by their own criterion, blind to its effects on life',
+  'capital-as-universal-unit-of-optionality': 'Money as the most optional of goods, so that its accumulation becomes a goal for any agent',
+  'abstraction-extraction-accumulation-cycle': 'Living systems abstracted into quantities, extracted, and accumulated as capital that funds more',
+  'embedded-growth-obligations': 'An economy whose foundations require it to keep growing, making growth an imperative',
+  'perverse-incentive-structures': 'Rewards for the opposite of what institutions are meant to achieve',
+  'goodharts-law': 'A measure that ceases to be a good measure once it becomes a target',
+  'left-hemispheric-conditioning': 'The left hemisphere&rsquo;s narrow, grasping attention dominating a culture&rsquo;s way of seeing',
+  'modernist-cultural-paradigm': 'Individualism, materialism and faith in progress, setting humans apart from nature and facts from values',
+  'scarcity-rivalry-orientation': 'The assumption that resources are scarce and must be competed for',
+  'psychopathic-selection-hypothesis': 'Selection pressures that reward callous and exploitative traits in positions of power',
+  'collective-psychological-alienation': 'The estrangement of people from one another, from nature and from any shared value',
+  'reductionist-world-modelling': 'The world represented by breaking it into parts and studying each in isolation',
+  'isolated-problem-solving': 'Problems solved in narrow, isolated ways, pushing harm elsewhere and creating new problems',
+  'structural-and-superstructural-separation': 'Humanity&rsquo;s political organisation and cultural psychologies divided into separate units',
+  'the-wisdom-gap': 'Power growing faster than the wisdom needed to use it well',
+  'moral-wisdom-gap': 'The power to act outrunning an understanding of how we ought to act',
+  'structural-wisdom-gap': 'Technologies outrunning the institutions able to govern them',
+  'epistemic-wisdom-gap': 'Problems outrunning the capacity to understand them',
+  'moloch': 'Competition sacrificing every value that does not contribute to winning'
+};

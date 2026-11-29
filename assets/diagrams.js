@@ -673,7 +673,9 @@
         // structure; with picks, their rows alone, in the order of the model)
         var rows = d.parts.map(function (pt, i) { return { pt: pt, id: 'part-' + i }; })
           .filter(function (r) { return !picks.length || picks.indexOf(r.id) >= 0; });
-        var table = '<div class="mx-scroll"><table class="mx-table"><thead><tr><th scope="col">Structure</th><th scope="col">' + d.title + '</th></tr></thead><tbody>' +
+        var lead = typeof gdLeads !== 'undefined' && gdLeads[d.id];
+        var table = '<div class="mx-scroll"><table class="mx-table"><thead><tr><th scope="col">Structure</th><th scope="col">' + d.title + '</th></tr>' +
+          (lead ? '<tr class="mx-lead"><td>Scales of agency and civilisational structures</td><td>' + lead + '</td></tr>' : '') + '</thead><tbody>' +
           rows.map(function (r) { return '<tr><th scope="row">' + r.pt.structure + ' <span>' + r.pt.name + '</span></th><td>' + r.pt.text + '</td></tr>'; }).join('') +
           '</tbody></table></div>';
         out.innerHTML = '<p class="dg-eyebrow">' + d.cat + ' &middot; metastructure</p><h2>' + d.title + '</h2><p>' + d.desc + '</p>' +
