@@ -1705,10 +1705,25 @@
       margin-bottom: 8px;
     }
 
-    /* across three columns, each item kept whole with its sub-items */
+    /* The Metacrisis Defined across the top, its subsections side by side
+       in one row; beneath it the other three parts, in three columns */
     #contents .live-list:not(.live-sub) {
-      columns: 3;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       column-gap: 48px;
+      align-items: start;
+    }
+
+    #contents .live-list:not(.live-sub) > li:first-child {
+      grid-column: 1 / -1;
+      margin-bottom: 28px;
+    }
+
+    #contents .live-list:not(.live-sub) > li:first-child > .live-sub {
+      display: grid;
+      grid-template-columns: repeat(4, auto);
+      justify-content: space-between;
+      column-gap: 32px;
     }
 
     /* a little wider than the text column where there is room, so no item
@@ -1726,12 +1741,17 @@
 
     /* a short list keeps to a single column */
     #contents .live-list.one-col {
-      columns: 1;
+      display: block;
     }
 
     @media (max-width: 700px) {
-      #contents .live-list:not(.live-sub) {
-        columns: 1;
+      #contents .live-list:not(.live-sub),
+      #contents .live-list:not(.live-sub) > li:first-child > .live-sub {
+        display: block;
+      }
+
+      #contents .live-list:not(.live-sub) > li:first-child {
+        margin-bottom: 12px;
       }
     }
 
