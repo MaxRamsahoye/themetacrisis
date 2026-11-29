@@ -700,7 +700,7 @@ html.embed body {
 .dg-panel .mx-scroll {
   overflow-x: auto;
   /* (wider than the panel's text: across the diagram's own width, centred) */
-  margin: 30px calc(50% - min(540px, 50vw - 24px)) 40px;
+  margin: 30px calc(50% - min(540px, 50vw - 24px)) 56px;
 }
 .dg-panel .mx-table {
   --mx-head: color-mix(in srgb, var(--dg-accent) 16%, var(--canvas-bg));
@@ -752,7 +752,7 @@ html[data-theme="dark"] .dg-panel .mx-table {
 .dg-panel .mx-table tbody tr:hover > td { background: color-mix(in srgb, var(--dg-accent) 4%, transparent); }
 
 /* (where a card leads, as a table: tighter above, no header) */
-.dg-panel .mx-scroll.mx-leads { margin: 14px calc(50% - min(540px, 50vw - 24px)) 24px; }
+.dg-panel .mx-scroll.mx-leads { margin: 14px calc(50% - min(540px, 50vw - 24px)) 40px; }
 .dynamics-page .dg-panel .mx-scroll.mx-leads { margin-left: 0; margin-right: 0; }
 
 /* (a matrix: the first column narrower, the rest shared; the chosen row and

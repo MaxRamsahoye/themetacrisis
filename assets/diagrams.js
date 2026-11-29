@@ -637,7 +637,7 @@
           '</tbody></table></div>';
         out.innerHTML = '<p class="dg-eyebrow">' + d.cat + ' &middot; metastructure</p><h2>' + d.title + '</h2><p>' + d.desc + '</p>' +
           (d.quote ? '<blockquote class="dg-quote"><p>' + d.quote + '</p><p class="dg-quote-source">' + d.source + '</p></blockquote>' : '') +
-          '<h3 class="dg-eyebrow" style="margin-top:44px">Decomposed' + (picks.length ? ' &middot; ' + picks.length + ' of ' + d.parts.length : '') + '</h3>' +
+          '<h3 class="dg-eyebrow" style="margin-top:88px">Decomposed' + (picks.length ? ' &middot; ' + picks.length + ' of ' + d.parts.length : '') + '</h3>' +
           table + sourceNote(d) +
           (picks.length ? '<p class="dg-hint">Select any combination of scales and structures; select one again to remove it, or the generator for all of them.</p>' : '');
       }
@@ -845,7 +845,7 @@
       // category's generators - across the domains, or in the chosen one)
       if (opts.genTable && !G) {
         var cols = T ? [targetOf[T]] : ordered;
-        html += '<h3 class="dg-eyebrow" style="margin-top:44px">' + (T ? 'The ' + cat.label + ' generators &rarr; ' + targetOf[T].label : 'The ' + cat.label + ' generators and the problem complex') + '</h3>' +
+        html += '<h3 class="dg-eyebrow" style="margin-top:88px">' + (T ? 'The ' + cat.label + ' generators &rarr; ' + targetOf[T].label : 'The ' + cat.label + ' generators and the problem complex') + '</h3>' +
           '<div class="mx-scroll"><table class="mx-table mx-matrix' + (T ? '' : ' mx-wide') + '"><thead><tr><th scope="col">Generator</th>' +
           cols.map(function (t) { return '<th scope="col"' + (t.id === T ? ' class="is-hl"' : '') + '>' + t.label + (t.sub ? '<span>' + t.sub + '</span>' : '') + '</th>'; }).join('') +
           '</tr></thead><tbody>' +
@@ -865,13 +865,13 @@
         var head = '<thead><tr><th scope="col">Generator</th>' +
           ordered.map(function (t) { return '<th scope="col"' + (t.id === T ? ' class="is-hl"' : '') + '>' + t.label + (t.sub ? '<span>' + t.sub + '</span>' : '') + '</th>'; }).join('') + '</tr></thead>';
         // (the chosen generator first, in a table of its own, highlighted)
-        if (G) html += '<h3 class="dg-eyebrow" style="margin-top:44px">The selected generator</h3>' +
+        if (G) html += '<h3 class="dg-eyebrow" style="margin-top:88px">The selected generator</h3>' +
           '<div class="mx-scroll"><table class="mx-table mx-matrix mx-selected">' + head + '<tbody><tr class="is-hl"><th scope="row"><small>' + cat.label + '</small>' + gens[G].title + '</th>' +
           ordered.map(function (t) {
             var l = links.filter(function (x) { return x.gen === G && x.to === t.id; })[0];
             return '<td' + (t.id === T ? ' class="is-hl"' : '') + '>' + (l ? l.how : '') + '</td>';
           }).join('') + '</tr></tbody></table></div>';
-        html += '<h3 class="dg-eyebrow" style="margin-top:44px">' + opts.table + '</h3>' +
+        html += '<h3 class="dg-eyebrow" style="margin-top:88px">' + opts.table + '</h3>' +
           '<div class="mx-scroll"><table class="mx-table mx-matrix"><thead><tr><th scope="col">Generator</th>' +
           ordered.map(function (t) { return '<th scope="col"' + (t.id === T ? ' class="is-hl"' : '') + '>' + t.label + (t.sub ? '<span>' + t.sub + '</span>' : '') + '</th>'; }).join('') +
           '</tr></thead><tbody>' +
