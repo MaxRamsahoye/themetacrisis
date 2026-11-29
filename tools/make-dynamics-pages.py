@@ -38,7 +38,7 @@ FOOT = '''  </main>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
   <script src="{b}assets/categories-data.js?v=cat3"></script>
   <script src="{b}assets/bridges-data.js?v=br3"></script>
-  <script src="{b}assets/diagrams.js?v=dg51"></script>
+  <script src="{b}assets/diagrams.js?v=dg52"></script>
   <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
   <script src="{b}assets/tools.js?v=nav8" data-hide-until=".diagram-top"></script>
 </body>

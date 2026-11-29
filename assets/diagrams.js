@@ -821,6 +821,23 @@
           '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
           list(catLinks.filter(function (l) { return l.from === state.cat; }).map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.how; }));
       }
+      // (where the diagram has one: its matrix beneath, after the Matrices of
+      // complexemergencemodel.systems - a row for each category, a column
+      // for each of what they lead to; the chosen row and column marked)
+      if (opts.table) {
+        html += '<h3 class="dg-eyebrow" style="margin-top:44px">' + opts.table + '</h3>' +
+          '<div class="mx-scroll"><table class="mx-table mx-matrix"><thead><tr><th scope="col">Category</th>' +
+          targets.map(function (t) { return '<th scope="col"' + (t.id === T ? ' class="is-hl"' : '') + '>' + t.label + (t.sub ? '<span>' + t.sub + '</span>' : '') + '</th>'; }).join('') +
+          '</tr></thead><tbody>' +
+          bridgeCategories.map(function (c) {
+            var row = c.id === state.cat;
+            return '<tr' + (row ? ' class="is-hl"' : '') + '><th scope="row">' + c.label + '</th>' +
+              targets.map(function (t) {
+                var l = catLinks.filter(function (x) { return x.from === c.id && x.to === t.id; })[0];
+                return '<td' + (t.id === T ? ' class="is-hl"' : '') + '>' + (l ? l.how + '<span class="mx-through">Through ' + l.gens.map(function (g) { return gens[g].title; }).join(', ') + '</span>' : '') + '</td>';
+              }).join('') + '</tr>';
+          }).join('') + '</tbody></table></div>';
+      }
       out.innerHTML = html +
         '<p class="dg-hint dg-controls">One card in each column at a time; select it again to let it go. ' +
         (G || T ? '<button type="button" class="dg-clear">Clear selection</button>' : '') + '</p>';
@@ -897,7 +914,7 @@
     bridge('view-gd-as', bridgeAttractors, links, {
       heading: 'Attractor States', tall: true, outHead: 'Where it leads', inHead: 'How the generative dynamics lead here',
       targetWord: 'attractor', lineEyebrow: 'how a generator drives towards an attractor',
-      dashedEyebrow: 'the generator inverted: towards the third attractor' });
+      dashedEyebrow: 'the generator inverted: towards the third attractor', table: 'The categories and the attractors' });
   }
 
   // ---- III. the attractor states ----------------------------------------
