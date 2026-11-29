@@ -778,24 +778,42 @@
       }).join('');
       var root = svg(fig, '0 0 1200 ' + (TOP + SPAN + 60), heads + '<g>' + br + '</g><g>' + lines + '</g><g>' + catCards + mids + ends + '</g>');
       var node = function (id) { return root.querySelector('.dg-node[data-id="' + id + '"]'); };
-      var on = function (el) { if (el) el.classList.add('is-on'); };
-      // what is lit: with nothing picked, the chosen categories in full; else
-      // each pick, its lines and the cards at their other ends
+      var add = function (el, cls) { if (el) el.classList.add(cls); };
+      // what is lit. The picks, filled in the accent; what they are joined
+      // to, outlined in it; the rest faded back. Picks in both outer columns
+      // narrow to the lines that join them (where none do, each shows its
+      // own); picks in one column show all their lines; picked lines always
+      // show. Nothing picked: the chosen categories in full
       var picks = state.picks;
-      root.querySelectorAll('.dg-edge').forEach(function (e) {
-        var id = e.getAttribute('data-id'), ab = id.split('--');
-        if (!picks.length || has(picks, id) || has(picks, ab[0]) || has(picks, ab[1])) { on(e); on(node(ab[0])); on(node(ab[1])); }
+      var G = picks.filter(function (k) { return gens[k]; }), T = picks.filter(function (k) { return targetOf[k]; });
+      var L = picks.filter(function (k) { return k.indexOf('--') >= 0; });
+      var both = G.length && T.length && links.some(function (l) { return has(G, l.gen) && has(T, l.to); });
+      var lit = links.filter(function (l) {
+        var id = l.gen + '--' + l.to;
+        if (!picks.length) return true;
+        if (has(L, id)) return true;
+        return both ? has(G, l.gen) && has(T, l.to) : has(G, l.gen) || has(T, l.to);
       });
-      if (!picks.length) cats.forEach(function (c) { on(node('cat:' + c)); catItems[c].forEach(function (it) { on(node(it.id)); }); });
-      picks.forEach(function (k) { if (k.indexOf('--') < 0) on(node(k)); });
-      root.querySelectorAll('.dg-edge.is-on').forEach(function (e) { e.classList.toggle('is-picked', has(picks, e.getAttribute('data-id'))); });
-      picks.forEach(function (k) { var n = node(k); if (n) n.classList.add('is-picked'); });
+      root.classList.toggle('dg-focus', picks.length > 0);
+      lit.forEach(function (l) {
+        var id = l.gen + '--' + l.to;
+        add(root.querySelector('.dg-edge[data-id="' + id + '"]'), 'is-on');
+        add(node(l.gen), 'is-near'); add(node(l.to), 'is-near');
+      });
+      if (!picks.length) cats.forEach(function (c) { add(node('cat:' + c), 'is-on'); catItems[c].forEach(function (it) { add(node(it.id), 'is-near'); }); });
+      picks.forEach(function (k) {
+        var n = k.indexOf('--') < 0 ? node(k) : root.querySelector('.dg-edge[data-id="' + k + '"]');
+        if (n) { n.classList.remove('is-near'); n.classList.add('is-on', 'is-picked'); }
+      });
       root.querySelectorAll('.dg-bracket').forEach(function (b) {
         var g = node(b.getAttribute('data-gen'));
-        b.classList.toggle('is-on', !!(g && g.classList.contains('is-on')));
+        b.classList.toggle('is-on', !!(g && (g.classList.contains('is-on') || g.classList.contains('is-near'))));
       });
-      // the panel: an entry for each pick, or for each chosen category
+      // the panel
       var blocks = [];
+      var lineItem = function (l) {
+        return '<strong>' + gens[l.gen].title + ' → ' + targetOf[l.to].label + ':</strong> ' + l.cat.how;
+      };
       if (!picks.length) {
         cats.forEach(function (c) {
           var cat = catOf[c], mine = catLinks.filter(function (l) { return l.from === c; });
@@ -803,6 +821,14 @@
             '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
             list(mine.map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.how; })));
         });
+      } else if (G.length && T.length) {
+        // (generators and what they lead to: the lines between them)
+        var names = function (ks, f) { return ks.map(f).join(', '); };
+        var joined = links.filter(function (l) { return has(G, l.gen) && has(T, l.to); });
+        blocks.push('<p class="dg-eyebrow">Between the selected generators and ' + opts.targetWord + 's</p>' +
+          '<h2>' + names(G, function (k) { return gens[k].title; }) + ' → ' + names(T, function (k) { return targetOf[k].label; }) + '</h2>' +
+          (joined.length ? list(joined.map(lineItem))
+            : '<p>No line joins them: none of these generators leads directly to ' + (T.length > 1 ? 'these ' + opts.targetWord + 's' : 'this ' + opts.targetWord) + '. Each is shown with its own lines.</p>'));
       }
       picks.forEach(function (k) {
         if (k.indexOf('--') >= 0) {
@@ -811,13 +837,13 @@
           var others = gl.cat.gens.filter(function (g) { return g !== ab[0]; });
           blocks.push('<p class="dg-eyebrow">' + catOf[gl.cat.from].label + ' &middot; ' + (gl.cat.dashed ? opts.dashedEyebrow : opts.lineEyebrow) + '</p><h2>' + gens[ab[0]].title + ' → ' + targetOf[ab[1]].label + '</h2><p>' + gl.cat.how + '</p>' +
             (others.length ? '<p class="dg-hint">Together with ' + others.map(genLink).join(', ') + '.</p>' : ''));
-        } else if (gens[k]) {
+        } else if (gens[k] && !T.length) {
           var g = gens[k], mine = links.filter(function (l) { return l.gen === k; });
           blocks.push('<p class="dg-eyebrow">' + catOf[catOfGen[k]].label + (g.parent ? ' &middot; ' + gens[g.parent].title : '') + ' &middot; generator</p><h2>' + g.title + '</h2><p>' + g.desc + '</p>' +
             '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
             list(mine.map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.cat.how; })) +
             '<p class="dg-hint">Its entry in <a href="https://maxramsahoye.github.io/civilisationtheory/#' + k + '" target="_blank" rel="noopener">The Civilisational Map</a>.</p>');
-        } else if (targetOf[k]) {
+        } else if (targetOf[k] && !G.length) {
           var t = targetOf[k];
           blocks.push('<p class="dg-eyebrow">' + (t.sub || opts.eyebrow) + '</p><h2>' + t.label + '</h2>' + (t.desc ? '<p>' + t.desc + '</p>' : '') +
             '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.inHead + '</h3>' +
@@ -828,8 +854,28 @@
         }
       });
       out.innerHTML = blocks.map(function (b) { return '<div class="dg-block">' + b + '</div>'; }).join('') +
-        '<p class="dg-hint">Select any cards or lines, in any column, to combine them; select one again to remove it.</p>';
+        '<p class="dg-hint dg-controls">Select cards or lines in any column to combine them; select one again to remove it. ' +
+        (picks.length ? '<button type="button" class="dg-clear">Clear selection</button>' : '') + '</p>';
+      var clr = out.querySelector('.dg-clear');
+      if (clr) clr.addEventListener('click', clear);
     }
+    // (back to the chosen categories in full; Escape does the same)
+    function clear() { state.picks = []; draw(); }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !view.hidden && state.picks.length) clear();
+    });
+    // (pointing at a card: its lines, for a moment, in the ink)
+    fig.addEventListener('mouseover', function (e) {
+      var n = e.target.closest('.dg-node');
+      fig.querySelectorAll('.dg-edge.is-hover').forEach(function (x) { x.classList.remove('is-hover'); });
+      if (!n) return;
+      var id = n.getAttribute('data-id'), cat = id.indexOf('cat:') === 0 ? id.slice(4) : null;
+      fig.querySelectorAll('.dg-edge').forEach(function (x) {
+        var ab = x.getAttribute('data-id').split('--');
+        if (ab[0] === id || ab[1] === id || (cat && catOfGen[ab[0]] === cat)) x.classList.add('is-hover');
+      });
+    });
+    fig.addEventListener('mouseleave', function () { fig.querySelectorAll('.dg-edge.is-hover').forEach(function (x) { x.classList.remove('is-hover'); }); });
     function pick(el) {
       var id = el.getAttribute('data-id');
       if (id.indexOf('cat:') === 0) {

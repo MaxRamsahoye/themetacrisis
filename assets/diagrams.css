@@ -632,7 +632,23 @@ html.embed body {
 /* (several selections at once: each its own entry in the panel) */
 .dg-panel .dg-block + .dg-block { margin-top: 44px; padding-top: 36px; border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
 .dg-panel .dg-through { color: var(--muted); }
-.dg-node.is-picked .dg-box { stroke-width: 2.5; }
+/* (the bridges' selection: picks filled in the accent, what they are joined
+   to outlined in it, the rest faded back; a card pointed at shows its
+   lines in the ink) */
+.dg-figure .dg-node.is-near .dg-box { stroke: var(--dg-accent); stroke-width: 1.5; fill: var(--canvas-bg); }
+.dg-figure .dg-node.is-near text.dg-label { fill: var(--canvas-ink); }
+.dg-figure .dg-node.is-picked .dg-box { stroke-width: 2.5; }
+.dg-focus .dg-edge:not(.is-on):not(.is-hover) { opacity: 0.22; }
+.dg-focus .dg-node:not(.is-on):not(.is-near):not(.dg-cat) { opacity: 0.5; }
+.dg-figure .dg-edge, .dg-figure .dg-node { transition: opacity 0.25s ease; }
+.dg-figure .dg-edge.is-hover:not(.is-on) .dg-stroke { stroke: var(--canvas-ink); }
+.dg-figure .dg-edge.is-hover:not(.is-on) .dg-arrowhead { fill: var(--canvas-ink); }
+.dg-figure .dg-edge.is-on:not(.is-picked) .dg-curve { stroke-width: 1.75; }
+.dg-panel .dg-clear {
+  margin-left: 10px; padding: 3px 12px; border: 1px solid var(--dg-line); border-radius: 999px;
+  background: none; color: var(--canvas-ink); font: inherit; font-size: 12px; cursor: pointer;
+}
+.dg-panel .dg-clear:hover { border-color: var(--dg-accent); color: var(--dg-accent); }
 
 /* (a second row of tabs, a submenu of the first: set in beneath it, on a
    rule that drops from the chosen tab, as plain text, the chosen one
