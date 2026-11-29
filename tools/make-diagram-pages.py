@@ -69,7 +69,7 @@ HEAD = '''<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="{b}assets/site.css?v=dg3" rel="stylesheet">
-  <link href="{b}assets/diagrams.css?v=dg28" rel="stylesheet">
+  <link href="{b}assets/diagrams.css?v=dg29" rel="stylesheet">
   <style>
     .site-footer {{ display: none !important; }}
     html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {{
@@ -106,7 +106,8 @@ FOOT = '''  </main>
   <script src="{b}assets/categories-data.js?v=cat3"></script>
   <script src="{b}assets/domains-data.js?v=dom1"></script>
   <script src="{b}assets/bridges-data.js?v=br3"></script>
-  <script src="{b}assets/diagrams.js?v=dg31"></script>
+  <script src="{b}assets/decomposed-data.js?v=dc1"></script>
+  <script src="{b}assets/diagrams.js?v=dg33"></script>
   <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
   <script src="{b}assets/tools.js?v=nav4" data-hide-until=".diagram-top"></script>
 </body>
@@ -118,7 +119,8 @@ GROUPS = [
     ('All Diagrams', [('overview-main', 'All Diagrams')]),
     ('Problem Complex', [('problem-main', 'Problem Complex'), ('problem-domains-alt', 'Domains')]),
     ('Generative Dynamics', [('generative-main', 'Generative Dynamics'), ('generative-chains-alt', 'Chains'),
-                             ('generative-verticals-alt', 'Verticals'), ('generative-pc-alt', '→ Problem Complex'),
+                             ('generative-verticals-alt', 'Verticals'), ('generative-decomposed-alt', 'Decomposed'),
+                             ('generative-pc-alt', '→ Problem Complex'),
                              ('generative-as-alt', '→ Attractor States')]),
     ('Attractor States', [('attractors-main', 'Attractor States'), ('attractors-matrix-alt', 'Matrix'),
                           ('attractors-interconnections-alt', 'Interconnections')]),
@@ -151,8 +153,8 @@ CARDS = [
      'The six domains of the problem complex, the crises and possibilities that pass between each pair of them, and the crises within each.',
      'Network &middot; Domains'),
     ('generative-main', 'Diagram II', 'Generative Dynamics',
-     'The generative dynamics in their six categories; as chains from emergent civilisational patterns to their ontological roots; traced one by one; and as they produce the problem complex and drive towards the attractor states.',
-     'Categories &middot; Chains &middot; Verticals &middot; &rarr; Problem Complex &middot; &rarr; Attractor States'),
+     'The generative dynamics in their six categories; as chains from emergent civilisational patterns to their ontological roots; traced one by one; decomposed through the Complex Emergence Model; and as they produce the problem complex and drive towards the attractor states.',
+     'Categories &middot; Chains &middot; Verticals &middot; Decomposed &middot; &rarr; Problem Complex &middot; &rarr; Attractor States'),
     ('attractors-main', 'Diagram III', 'Attractor States',
      'The three attractors: the trajectories from the world-system, the matrix of their failure modes, and how they drive one another.',
      'Trajectories &middot; Matrix &middot; Interconnections'),
@@ -225,7 +227,11 @@ page = (HEAD.format(b=b, title='Diagrams \u2014 The Metacrisis', site=SITE, url=
                 inner='      <div class="dg-subtabs" role="group" aria-label="Verticals"></div>\n      <p class="dg-hint"></p>\n'
                       '      <figure class="dg-figure dg-wide"></figure>\n').replace('      <p class="dg-hint"></p>\n      <div class="dg-subtabs"', '      <div class="dg-subtabs"', 1) +
         section('view-categories', 'Select a generator.', wide=True, label='Generative Dynamics: Categories') +
-        section('view-gd-pc', 'Select a category to see its generators; then a generator, a domain or a line.', wide=True, label='Generative Dynamics to Problem Complex') +
+        section('view-decomposed', None, wide=True, label='Generative Dynamics: Decomposed',
+                inner='      <div class="dg-subtabs" role="group" aria-label="Generative dynamics"></div>\n'
+                      '      <p class="dg-hint">Select the dynamic, or a scale of agency or structure.</p>\n'
+                      '      <figure class="dg-figure dg-wide"></figure>\n') +
+                section('view-gd-pc', 'Select a category to see its generators; then a generator, a domain or a line.', wide=True, label='Generative Dynamics to Problem Complex') +
         section('view-gd-as', 'Select a category to see its generators; then a generator, an attractor or a line.', wide=True, label='Generative Dynamics to Attractor States') +
                 section('view-trajectories', 'Select a trajectory, or the world-system it starts from.', label='Attractor States: Trajectories') +
         section('view-matrix', 'Rows: whether multipolar competition is resolved. Columns: whether control is concentrated.', inner=MATRIX, label='Attractor States: Matrix') +

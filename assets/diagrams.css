@@ -585,6 +585,11 @@ html.embed body {
 .dg-node.dg-cat.is-chosen .dg-box { fill: var(--dg-accent-tint); stroke: var(--dg-accent); stroke-width: 1.75; }
 .dg-node.dg-cat.is-chosen text.dg-label { fill: var(--dg-accent); }
 .dg-figure .dg-bracket.is-on { stroke: var(--dg-accent); }
+/* (a quotation in the panel beneath a diagram) */
+.dg-panel .dg-quote { margin: 22px 0; padding-left: 22px; border-left: 2px solid color-mix(in srgb, currentColor 30%, transparent); }
+.dg-panel .dg-quote p { margin: 0; font-style: italic; }
+.dg-panel .dg-quote .dg-quote-source { margin-top: 10px; font-family: 'IBM Plex Sans', sans-serif; font-style: normal; font-size: 13px; color: var(--muted); }
+.dg-panel .dg-quote .dg-quote-source a { color: inherit; }
 
 /* (in the article, the attractors' trajectories at 1000px (1.15 times their earlier 870px), reaching past
    the text column while the window has room) */

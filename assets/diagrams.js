@@ -144,6 +144,8 @@
       desc: 'The <a href="../#generative-dynamics">generative dynamics</a> as chains: three emergent civilisational patterns running down through geopolitics and economics, game, systems and evolutionary theory, to their ontological roots.' },
     'generative-verticals-alt': { section: 'view-verticals', title: 'Generative Dynamics: Verticals', slug: 'generative-dynamics-verticals',
       desc: 'Single generative dynamics traced from their roots, through each order, to what they give rise to &ndash; and the generative conditions of existential risk, and of existential flourishing.' },
+    'generative-decomposed-alt': { section: 'view-decomposed', title: 'Generative Dynamics: Decomposed', slug: 'generative-dynamics-decomposed', wideDesc: true,
+      desc: 'The <a href="../#generative-dynamics">generative dynamics</a> decomposed through <a href="https://maxramsahoye.github.io/complexemergencemodel.systems/" target="_blank" rel="noopener"><em>The Complex Emergence Model</em></a>: each a system dynamic of the metastructure, co-produced at every scale of agency and in every civilisational structure &ndash; and so irreducible to any one of them.' },
     'generative-pc-alt': { section: 'view-gd-pc', title: 'Generative Dynamics → Problem Complex', slug: 'generative-dynamics-problem-complex', wideDesc: true,
       desc: 'How the <a href="../#generative-dynamics">generative dynamics</a> (re)produce the <a href="../#problem-complex">problem complex</a>: choose one of the six categories to see its generators, and the crises each gives rise to across the six domains.' },
     'generative-as-alt': { section: 'view-gd-as', title: 'Generative Dynamics → Attractor States', slug: 'generative-dynamics-attractor-states', wideDesc: true,
@@ -531,6 +533,72 @@
     show('mpt');
   }
 
+  // the generative dynamics decomposed (decomposed-data.js, after the
+  // Complex Emergence Model): one dynamic at a time, chosen from a row of
+  // tabs; the dynamic above, as the metastructure's system dynamics, and
+  // beneath it what it is at each scale of agency and in each
+  // civilisational structure. A selection selects all it is joined to
+  function generativeDecomposed() {
+    var view = document.getElementById('view-decomposed');
+    if (!view || typeof gdDecomposed === 'undefined') return;
+    var bar = view.querySelector('.dg-subtabs'), fig = view.querySelector('.dg-figure'), out = panel(view);
+    bar.innerHTML = gdDecomposed.map(function (d) { return '<button class="dg-subtab" type="button" data-key="' + d.id + '">' + d.title + '</button>'; }).join('');
+    var GX = 600, GY = 92, GW = 460, GH = 112, CY = 400, CW = 150, CH = 118;
+    var XS = [105, 267, 429, 625, 787, 949, 1111];
+    var GROUPS = [['Scales of Agency', 0, 3], ['Civilisational Structures', 3, 7]];
+    function sub(svgText, cx, cy, label) {
+      return svgText.replace('</text></g>', '</text><text class="dg-small" x="' + cx + '" y="' + (cy + CH / 2 - 20) + '" font-size="11" text-anchor="middle">' + esc(label) + '</text></g>');
+    }
+    function draw(d) {
+      var lines = '', cards = '', heads = '';
+      GROUPS.forEach(function (g) {
+        var x0 = XS[g[1]] - CW / 2, x1 = XS[g[2] - 1] + CW / 2;
+        // (the group's name beneath its cards, under a rule)
+        var yb = CY - 8 + CH / 2;
+        heads += '<line class="dg-rule" x1="' + x0 + '" y1="' + (yb + 22) + '" x2="' + x1 + '" y2="' + (yb + 22) + '"/>' +
+          '<text class="dg-small" x="' + x0 + '" y="' + (yb + 44) + '" font-size="13">' + g[0] + '</text>';
+      });
+      d.parts.forEach(function (pt, i) {
+        var id = 'part-' + i, x = XS[i], sx = GX + (x - GX) * 0.32;
+        lines += curveSvg('gd--' + id, sx, GY - 8 + GH / 2, x, CY - 8 - CH / 2, plain(d.title) + ' in the ' + pt.structure);
+        var b = boxSvg(id, x, CY - 8, CW, CH, pt.name, 18, 13);
+        cards += sub(b, x, CY, pt.structure);
+      });
+      var g = boxSvg('gd', GX, GY - 8, GW, GH, d.title, 27, 30);
+      g = g.replace('</text></g>', '</text><text class="dg-small" x="' + GX + '" y="' + (GY + GH / 2 - 20) + '" font-size="11.5" text-anchor="middle">Metastructure &#183; System Dynamics</text></g>');
+      var root = svg(fig, '0 20 1200 ' + (CY + CH / 2 + 50), heads + '<g>' + lines + '</g><g>' + g + cards + '</g>');
+      // (every curve and drop, and the cards at each end, with a selection)
+      function on(partId) {
+        var e = root.querySelector('.dg-edge[data-id="gd--' + partId + '"]'), c = root.querySelector('.dg-node[data-id="' + partId + '"]');
+        [e, c].forEach(function (n) { if (n) n.classList.add('is-on'); });
+        root.querySelector('.dg-node[data-id="gd"]').classList.add('is-on');
+      }
+      var choose = selectable(root, function (id) {
+        if (id === 'gd') {
+          d.parts.forEach(function (pt, i) { on('part-' + i); });
+          out.innerHTML = '<p class="dg-eyebrow">Generative dynamic &middot; metastructure</p><h2>' + d.title + '</h2><p>' + d.desc + '</p>' +
+            (d.quote ? '<blockquote class="dg-quote"><p>' + d.quote + '</p><p class="dg-quote-source">' + d.source + '</p></blockquote>' : '') +
+            '<h3 class="dg-eyebrow" style="margin-top:22px">Decomposed</h3>' +
+            list(d.parts.map(function (pt) { return '<strong>' + pt.name + '</strong> (' + pt.structure + '): ' + pt.text; })) +
+            '<p class="dg-hint">From <a href="' + cemSource + '#' + d.anchor + '" target="_blank" rel="noopener"><em>The Complex Emergence Model</em></a>.</p>';
+          return;
+        }
+        var partId = id.replace(/^gd--/, ''), pt = d.parts[+partId.split('-')[1]];
+        on(partId);
+        out.innerHTML = '<p class="dg-eyebrow">' + pt.structure + ' &middot; ' + pt.name + '</p><h2>' + d.title + ': ' + pt.name + '</h2><p>' + pt.text + '</p>' +
+          '<p class="dg-hint">From <a href="' + cemSource + '#' + d.anchor + '" target="_blank" rel="noopener"><em>The Complex Emergence Model</em></a>.</p>';
+      });
+      choose('gd');
+    }
+    function show(key) {
+      var d = gdDecomposed.filter(function (x) { return x.id === key; })[0] || gdDecomposed[0];
+      bar.querySelectorAll('.dg-subtab').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-key') === d.id ? 'true' : 'false'); });
+      draw(d);
+    }
+    bar.addEventListener('click', function (e) { var b = e.target.closest('.dg-subtab'); if (b) show(b.getAttribute('data-key')); });
+    show(gdDecomposed[0].id);
+  }
+
   // ---- the bridges: the generative dynamics to the problem complex, and
   // to the attractor states (bridges-data.js) -----------------------------
   // the six categories down the left, one of them chosen at a time (the
@@ -775,7 +843,7 @@
   problemComplex();
   problemDomains();
   generativeChains(); generativeVerticals(); generativeCategories();
-  generativeProblems(); generativeAttractors();
+  generativeProblems(); generativeAttractors(); generativeDecomposed();
   attractorTrajectories(); attractorMatrix(); attractorInterconnections();
   views();
 })();
