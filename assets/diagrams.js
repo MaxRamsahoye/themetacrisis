@@ -979,7 +979,7 @@
       links.push({ from: c.id, to: 'control', how: a.control, gens: g.control });
     });
     bridge('view-gd-as', bridgeAttractors, links, {
-      heading: 'Attractor States', tall: true, outHead: 'Where it leads', inHead: 'How the generative dynamics lead here',
+      heading: 'Attractor States', tall: true, outHead: 'Attractors', inHead: 'How the generative dynamics lead here',
       targetWord: 'attractor', lineEyebrow: 'how a generator drives towards an attractor',
       dashedEyebrow: 'the generator inverted: towards the third attractor', table: 'All Generators and Attractors',
       order: ['destruction', 'control', 'alignment'],
