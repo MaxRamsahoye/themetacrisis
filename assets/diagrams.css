@@ -827,6 +827,34 @@ html[data-theme="dark"] .dg-panel .mx-table {
   .dg-panel .dg-source-note { white-space: nowrap; }
 }
 
+/* (Decomposed: its categories as a row of tabs on a rule, the chosen one
+   underlined in the accent; both rows 1.15 times the usual size) */
+.decomposed-page .dg-subtabs:not(.dg-subtabs-2) {
+  gap: 0 30px;
+  margin-bottom: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--canvas-ink) 16%, transparent);
+}
+.decomposed-page .dg-subtabs:not(.dg-subtabs-2) .dg-subtab {
+  margin-bottom: -1px;
+  padding: 10px 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+.decomposed-page .dg-subtabs:not(.dg-subtabs-2) .dg-subtab:hover { color: var(--canvas-ink); }
+.decomposed-page .dg-subtabs:not(.dg-subtabs-2) .dg-subtab[aria-pressed="true"] {
+  background: none;
+  color: var(--canvas-ink);
+  border-bottom-color: var(--dg-accent);
+}
+.decomposed-page .dg-subtabs-2 { margin-top: 0; padding-top: 16px; }
+.decomposed-page .dg-subtabs-2::before { font-size: 12.5px; }
+.decomposed-page .dg-subtabs-2 .dg-subtab { font-size: 15px; }
+
 /* (a quotation in the panel beneath a diagram) */
 .dg-panel .dg-quote { margin: 22px 0; padding-left: 22px; border-left: 2px solid color-mix(in srgb, currentColor 30%, transparent); }
 .dg-panel .dg-quote p { margin: 0; font-style: italic; }
