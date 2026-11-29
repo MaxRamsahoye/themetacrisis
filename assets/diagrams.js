@@ -812,7 +812,7 @@
         var g = gens[G];
         html = '<p class="dg-eyebrow">' + cat.label + (g.parent ? ' &middot; ' + gens[g.parent].title : '') + ' &middot; generator</p><h2>' + g.title + '</h2><p>' + g.desc + '</p>' +
           '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
-          list(lit.map(function (l) { return '<strong>' + targetOf[l.to].label + (l.own ? ' (inverted)' : '') + ':</strong> ' + l.how + through(l); })) +
+          list(lit.map(function (l) { return '<strong>' + targetOf[l.to].label + (l.own && l.cat.dashed ? ' (inverted)' : '') + ':</strong> ' + l.how + through(l); })) +
           '<p class="dg-hint">Its entry in <a href="https://maxramsahoye.github.io/civilisationtheory/#' + G + '" target="_blank" rel="noopener">The Civilisational Map</a>.</p>';
       } else if (T) {
         var t = targetOf[T], cl = catLinks.filter(function (x) { return x.from === state.cat && x.to === T; })[0];
@@ -820,7 +820,7 @@
         html = '<p class="dg-eyebrow">' + (t.sub || opts.eyebrow) + '</p><h2>' + t.label + '</h2>' + (t.desc ? '<p>' + t.desc + '</p>' : '') +
           '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.inHead + ' &middot; ' + cat.label + '</h3>' +
           (cl ? '<p>' + cl.how + '</p>' : '') +
-          (owns.length ? '<h3 class="dg-eyebrow" style="margin-top:22px">Each generator inverted</h3>' + list(owns.map(function (l) { return '<strong>' + gens[l.gen].title + ':</strong> ' + l.how; }))
+          (owns.length ? '<h3 class="dg-eyebrow" style="margin-top:22px">' + (t.id === 'alignment' ? 'Each generator inverted' : 'Each generator') + '</h3>' + list(owns.map(function (l) { return '<strong>' + gens[l.gen].title + ':</strong> ' + l.how; }))
             : (cl ? '<p class="dg-hint">Principally through ' + cl.gens.map(genLink).join(', ') + '; and as one of its generators, through every other.</p>' : ''));
       } else {
         html = '<p class="dg-eyebrow">Generative dynamics &middot; category</p><h2>' + cat.label + '</h2><p>' + cat.desc + '</p>' +
@@ -932,7 +932,9 @@
       heading: 'Attractor States', tall: true, outHead: 'Where it leads', inHead: 'How the generative dynamics lead here',
       targetWord: 'attractor', lineEyebrow: 'how a generator drives towards an attractor',
       dashedEyebrow: 'the generator inverted: towards the third attractor', table: 'The generative dynamics and the attractors',
-      perGen: { alignment: typeof bridgeInversions !== 'undefined' ? bridgeInversions : {} } });
+      perGen: { alignment: typeof bridgeInversions !== 'undefined' ? bridgeInversions : {},
+        destruction: typeof bridgeDestruction !== 'undefined' ? bridgeDestruction : {},
+        control: typeof bridgeControl !== 'undefined' ? bridgeControl : {} } });
   }
 
   // ---- III. the attractor states ----------------------------------------

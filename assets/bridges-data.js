@@ -194,3 +194,67 @@ var bridgeInversions = {
   'epistemic-wisdom-gap': 'Collective intelligence: sensemaking equal to complexity, able to know what is true and to model the consequences of action.',
   'moloch': 'The end of Moloch: coordination strong enough that competition no longer sacrifices what matters &ndash; the values Moloch demands, kept.'
 };
+
+// for each generator: how it drives towards the first attractor,
+// Decentralised Destruction, by default
+var bridgeDestruction = {
+  'zero-sum-game': 'Contests over a fixed pie escalate into conflict: where every gain is another&rsquo;s loss, rivalry over resources, territory and status drives towards war and collapse.',
+  'multipolar-trap': 'No actor can stop the race alone, so all accelerate towards catastrophic capabilities and depleted commons &ndash; the default slide into destruction.',
+  'arms-race': 'Ever more destructive weapons, and ever less time to respond, make war &ndash; by intent, accident or miscalculation &ndash; more likely and more catastrophic.',
+  'tragedy-of-the-commons': 'Shared resources drawn down past recovery: collapsing fisheries, climate and soils, and the conflicts that follow their loss.',
+  'instrumental-convergence-and-strategy-stealing': 'Agents &ndash; artificial ones included &ndash; pursuing power and resources whatever their goals, in competition with one another and beyond anyone&rsquo;s control.',
+  'narrow-metric-optimisation': 'Narrow metrics optimised while externalities accumulate, until the living systems they leave out give way.',
+  'positive-feedback-loops-and-power-asymmetries': 'Asymmetries that grow until they destabilise: the inequality, resentment and fragility of systems that concentrate gains and spread losses.',
+  'exponential-technological-acceleration': 'Catastrophic capabilities spreading faster than they can be governed, until a single error or malicious actor can bring civilisation down.',
+  'life-blind-search-processes': 'Searches indifferent to life that find and exploit whatever succeeds &ndash; including what destroys the conditions of life itself.',
+  'capital-as-universal-unit-of-optionality': 'The race to accumulate capital driving extraction and risk-taking past every limit, while its flows destabilise economies and societies.',
+  'abstraction-extraction-accumulation-cycle': 'The living world converted into capital faster than it regenerates, until ecosystems collapse beneath the economy built on them.',
+  'embedded-growth-obligations': 'Growth required past planetary boundaries; when it falters, debt crises, unemployment and political breakdown follow.',
+  'perverse-incentive-structures': 'Rewards for harm compounding across institutions until the harms &ndash; to health, ecosystems and trust &ndash; overwhelm them.',
+  'goodharts-law': 'Measures corrupted into targets, so that governance loses sight of reality, and problems grow unseen until they break through.',
+  'left-hemispheric-conditioning': 'A grasping, instrumental attention that sees the world as resource, and so treats its destruction as use.',
+  'modernist-cultural-paradigm': 'Faith in progress through growth and mastery, driving development past the limits of the living world.',
+  'scarcity-rivalry-orientation': 'Peoples set against one another for finite goods: resource wars, migration crises and the breakdown of cooperation.',
+  'psychopathic-selection-hypothesis': 'Those willing to risk catastrophe for advantage rising to the positions from which they can cause it.',
+  'collective-psychological-alienation': 'Alienated, despairing people turning to destruction &ndash; of others, of institutions or of themselves &ndash; as societies lose the bonds that hold them together.',
+  'reductionist-world-modelling': 'Interventions designed for parts that degrade the whole, until the interdependent systems they ignore fail.',
+  'isolated-problem-solving': 'Each solution exporting its costs as new problems, so that crises multiply faster than they can be solved.',
+  'structural-and-superstructural-separation': 'Sovereign states with no authority above them unable to coordinate, so that global problems escalate into conflicts between rivals.',
+  'the-wisdom-gap': 'Power without the wisdom to use it: capabilities that end in catastrophe through error, malice or folly.',
+  'moral-wisdom-gap': 'Godlike powers wielded with tribal ethics, turned on out-groups and on generations to come.',
+  'structural-wisdom-gap': 'Technologies outrunning their governance, so that catastrophic capabilities spread unregulated.',
+  'epistemic-wisdom-gap': 'A civilisation unable to understand its problems unable to solve them: crises misread until they become catastrophes.',
+  'moloch': 'Moloch unopposed: competition sacrificing everything to winning, until nothing worth winning remains.'
+};
+
+// for each generator: how it drives towards the second attractor,
+// Centralised Control, as a counter-reaction
+var bridgeControl = {
+  'zero-sum-game': 'Whoever wins a zero-sum contest takes all: its logic ends in a single victor imposing its order on the rest.',
+  'multipolar-trap': 'The trap&rsquo;s only apparent exit: one actor escaping it by winning outright, or a central authority enforcing restraint by force.',
+  'arms-race': 'The race ended by decisive superiority &ndash; in artificial intelligence above all &ndash; used to dominate everyone else.',
+  'tragedy-of-the-commons': 'Hardin&rsquo;s answer, privatisation or the state, taken to its limit: commons enclosed by monopolies or governed by coercion.',
+  'instrumental-convergence-and-strategy-stealing': 'Power-seeking concentrated in a single system or actor &ndash; an AI, a firm or a state &ndash; converging on control of everything it needs.',
+  'narrow-metric-optimisation': 'The world run by its metrics: centralised optimisation of measurable targets, with surveillance to enforce them.',
+  'positive-feedback-loops-and-power-asymmetries': 'Advantage compounding into monopoly: winner-takes-all dynamics that leave a few actors holding capability, data and control.',
+  'exponential-technological-acceleration': 'Dangerous capabilities contained by ever more pervasive surveillance and control: the vulnerable world answered with a panopticon.',
+  'life-blind-search-processes': 'Algorithmic systems optimising populations as they optimise everything else, steering behaviour towards their own objectives.',
+  'capital-as-universal-unit-of-optionality': 'Capital accumulating into concentrated power that captures states, media and the means of surveillance.',
+  'abstraction-extraction-accumulation-cycle': 'Extraction concentrated in a few hands, which then command the resources on which everyone else depends.',
+  'embedded-growth-obligations': 'Growth defended at any cost: states and corporations fusing to secure resources, markets and compliance.',
+  'perverse-incentive-structures': 'Incentives turned into management: populations steered by rewards and penalties set from above.',
+  'goodharts-law': 'Governance by metric and score: systems of social credit that make every indicator an instrument of control.',
+  'left-hemispheric-conditioning': 'The left hemisphere&rsquo;s ideal of total control: a world bureaucratised, mechanised and managed, with no room for what it cannot grasp.',
+  'modernist-cultural-paradigm': 'Technocratic modernity: a rational order designed and administered from above, by an expert state managing society.',
+  'scarcity-rivalry-orientation': 'Scarcity answered by rationing and command: authorities that allocate, enforce and decide who receives what.',
+  'psychopathic-selection-hypothesis': 'The ruthless at the head of hierarchies, with ever more powerful tools of surveillance and control.',
+  'collective-psychological-alienation': 'Isolated, frightened individuals accepting authoritarian order as the answer to their insecurity, and finding belonging in the leader or the state.',
+  'reductionist-world-modelling': 'A single model of the world imposed from above: a central planner managing civilisation as a machine.',
+  'isolated-problem-solving': 'Multiplying crises answered by a single authority to coordinate their solutions &ndash; and to decide them for everyone.',
+  'structural-and-superstructural-separation': 'Separation answered by unification by force: a single hegemon, or a world government, imposing coordination.',
+  'the-wisdom-gap': 'The gap answered with control rather than wisdom: power contained by surveillance and command, not made wise.',
+  'moral-wisdom-gap': 'Morality imposed rather than matured: a single authority enforcing its values on all.',
+  'structural-wisdom-gap': 'The gap closed by centralisation: a single, unaccountable global authority governing technology for everyone.',
+  'epistemic-wisdom-gap': 'Sensemaking centralised: a single source of truth, enforced through censorship and controlled media.',
+  'moloch': 'Moloch halted by a greater power: one actor ending the race by ending all its competitors.'
+};
