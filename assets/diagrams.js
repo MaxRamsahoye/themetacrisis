@@ -91,6 +91,18 @@
       '<path class="dg-hit" d="' + d + '"/></g>';
   }
 
+  // a straight connection from one box to another, ending in a small solid
+  // arrowhead along its direction
+  function straightSvg(id, x1, y1, x2, y2, label) {
+    var dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, px = -uy, py = ux;
+    var ex = x2 - ux * 9, ey = y2 - uy * 9;
+    var d = 'M' + x1 + ',' + y1 + ' L' + ex + ',' + ey;
+    var head = (ex + px * 5.5) + ',' + (ey + py * 5.5) + ' ' + (ex - px * 5.5) + ',' + (ey - py * 5.5) + ' ' + (x2 - ux) + ',' + (y2 - uy);
+    return '<g class="dg-edge" data-id="' + id + '" tabindex="0" role="button" aria-label="' + esc(label) + '">' +
+      '<path class="dg-stroke dg-curve" d="' + d + '"/><polygon class="dg-arrowhead" points="' + head + '"/>' +
+      '<path class="dg-hit" d="' + d + '"/></g>';
+  }
+
   function svg(el, viewBox, inner) {
     el.innerHTML = '<svg xmlns="' + NS + '" viewBox="' + viewBox + '" role="img">' + inner + '</svg>';
     return el.firstChild;
@@ -621,7 +633,7 @@
       });
       d.parts.forEach(function (pt, i) {
         var id = 'part-' + i, x = XS[i], sx = GX + (x - GX) * 0.32;
-        lines += curveSvg('gd--' + id, sx, GY - 8 + GH / 2, x, CY - 8 - CH / 2, plain(d.title) + ' in the ' + pt.structure);
+        lines += straightSvg('gd--' + id, sx, GY - 8 + GH / 2, x, CY - 8 - CH / 2, plain(d.title) + ' in the ' + pt.structure);
         var b = boxSvg(id, x, CY - 8, CW, CH, pt.name, 18, 13);
         cards += sub(b, x, CY, pt.structure);
       });
