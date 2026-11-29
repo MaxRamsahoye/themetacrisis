@@ -584,6 +584,7 @@ html.embed body {
 /* (the chosen category: in the accent, while one of its own is selected) */
 .dg-node.dg-cat.is-chosen .dg-box { fill: var(--dg-accent-tint); stroke: var(--dg-accent); stroke-width: 1.75; }
 .dg-node.dg-cat.is-chosen text.dg-label { fill: var(--dg-accent); }
+.dg-figure .dg-bracket.is-on { stroke: var(--dg-accent); }
 
 /* (in the article, the attractors' trajectories at 1000px (1.15 times their earlier 870px), reaching past
    the text column while the window has room) */

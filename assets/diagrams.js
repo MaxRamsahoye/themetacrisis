@@ -581,7 +581,7 @@
       var x1 = AX + AW / 2, x2 = BX - BW / 2, xm = x1 + 30, br = '';
       items.forEach(function (it) {
         var sub = !!it.parent, xe = x2 + (sub ? 44 : 0);
-        br += '<path class="dg-bracket" d="M' + x1 + ',' + cy[catId] + ' H' + xm + ' V' + gy[it.id] + ' H' + (xe - 1) + '"/>';
+        br += '<path class="dg-bracket" data-gen="' + it.id + '" d="M' + x1 + ',' + cy[catId] + ' H' + xm + ' V' + gy[it.id] + ' H' + (xe - 1) + '"/>';
       });
       var lines = links.map(function (l) {
         var sub = !!gens[l.gen].parent;
@@ -625,7 +625,15 @@
           list(mine.map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.how; })) +
           '<p class="dg-hint">Select a generator, ' + opts.targetWord + ' or line; or another category.</p>';
       }
-      var choose = selectable(root, function (id, el) {
+      // (the brackets from the category to each selected generator, selected too)
+      function brackets() {
+        root.querySelectorAll('.dg-bracket').forEach(function (b) {
+          var g = root.querySelector('.dg-node[data-id="' + b.getAttribute('data-gen') + '"]');
+          b.classList.toggle('is-on', !!(g && g.classList.contains('is-on')));
+        });
+      }
+      var choose = selectable(root, function (id, el) { pickIn(id, el); brackets(); });
+      function pickIn(id, el) {
         if (id.indexOf('cat:') === 0) {
           var next = id.slice(4);
           if (next !== catId) { draw(next); return; }
@@ -660,7 +668,7 @@
         var others = gl.cat.gens.filter(function (g) { return g !== ab[0]; });
         out.innerHTML = '<p class="dg-eyebrow">' + cat.label + ' &middot; ' + (gl.cat.dashed ? opts.dashedEyebrow : opts.lineEyebrow) + '</p><h2>' + gens[ab[0]].title + ' → ' + targetOf[ab[1]].label + '</h2><p>' + gl.cat.how + '</p>' +
           (others.length ? '<p class="dg-hint">Together with ' + others.map(function (g) { return genLink(gl.cat, g); }).join(', ') + '.</p>' : '');
-      });
+      }
       if (pickId) choose(pickId); else choose('cat:' + catId);
     }
     draw(bridgeCategories[0].id, opts.start);
