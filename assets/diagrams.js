@@ -582,6 +582,12 @@
     bar.innerHTML = ctCategories.map(function (c) { return '<button class="dg-subtab" type="button" data-cat="' + esc(c.label) + '">' + c.label + '</button>'; }).join('');
     function fillGens(cat) {
       bar.querySelectorAll('.dg-subtab').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-cat') === cat ? 'true' : 'false'); });
+      bar2.setAttribute('data-of', 'Generators: ' + plain(cat));
+      // (the rule down from the chosen category's own tab)
+      var on = bar.querySelector('.dg-subtab[aria-pressed="true"]');
+      var off = on ? Math.max(0, on.offsetLeft - bar.offsetLeft + 18) : 0;
+      // (where that leaves too little room, from the left edge instead)
+      bar2.style.marginLeft = bar.clientWidth - off < 460 ? '0' : off + 'px';
       bar2.innerHTML = all.filter(function (d) { return d.cat === cat; }).map(function (d) { return '<button class="dg-subtab" type="button" data-key="' + d.id + '">' + d.title + '</button>'; }).join('');
     }
     var GX = 600, GY = 92, GW = 460, GH = 112, CY = 400, CW = 150, CH = 118;

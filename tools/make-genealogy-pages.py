@@ -17,9 +17,9 @@ SITE = 'https://maxramsahoye.github.io/themetacrisis/'
 # the diagrams pages' head, without their own stylesheet and script settings
 src = open('tools/make-diagram-pages.py', encoding='utf-8').read()
 HEAD = re.search(r"HEAD = '''(.*?)'''", src, re.S).group(1)
-HEAD = HEAD.replace('{b}assets/diagrams.css?v=dg', '{b}assets/genealogy.css?v=gen6&amp;d=')
+HEAD = HEAD.replace('{b}assets/diagrams.css?v=dg', '{b}assets/genealogy.css?v=gen7&amp;d=')
 HEAD = re.sub(r'<link href="\{b\}assets/genealogy\.css\?v=gen1&amp;d=[^"]*" rel="stylesheet">',
-              '<link href="{b}assets/genealogy.css?v=gen6" rel="stylesheet">', HEAD)
+              '<link href="{b}assets/genealogy.css?v=gen7" rel="stylesheet">', HEAD)
 # (with a band at the top, as on mechanicsofmetautopia.ai's Supplements: the corner
 # controls and the top menu take the band's colours over it)
 HEAD = HEAD.replace('<body class="no-band diagram-page" data-show="overview-main">', '<body class="genealogy-page">')
@@ -41,7 +41,7 @@ FOOT = '''  </main>
   </script>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
   <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
-  <script src="{b}assets/tools.js?v=nav6" data-hide-until=".genealogy-top"></script>
+  <script src="{b}assets/tools.js?v=nav8" data-hide-until=".genealogy-top"></script>
 </body>
 </html>
 '''

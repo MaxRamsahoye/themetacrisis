@@ -4,9 +4,7 @@
    site's colours (site.css): lines in the ink, the selected line or box in
    the accent crimson. */
 
-body.diagram-page,
-body.decomposed-page,
-body.dynamics-page {
+body.diagram-page {
   --dg-ink: var(--canvas-ink);
   --dg-line: color-mix(in srgb, var(--canvas-ink) 28%, var(--canvas-bg));
   --dg-faint: color-mix(in srgb, var(--canvas-ink) 7%, var(--canvas-bg));
@@ -592,8 +590,39 @@ html.embed body {
 .dg-panel .dg-through { color: var(--muted); }
 .dg-node.is-picked .dg-box { stroke-width: 2.5; }
 
-/* (a second row of tabs, beneath the first) */
-.dg-subtabs.dg-subtabs-2 { margin-top: -8px; }
+/* (a second row of tabs, a submenu of the first: set in beneath it, on a
+   rule that drops from the chosen tab, as plain text, the chosen one
+   underlined in the accent) */
+.dg-subtabs.dg-subtabs-2 {
+  position: relative;
+  gap: 6px 22px;
+  margin: 2px 0 22px;
+  padding: 12px 0 0 18px;
+  border-left: 1px solid var(--dg-accent);
+}
+.dg-subtabs-2::before {
+  content: attr(data-of);
+  flex-basis: 100%;
+  margin-bottom: 2px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dg-accent);
+}
+.dg-subtabs-2 .dg-subtab {
+  padding: 2px 0 4px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: left;
+}
+.dg-subtabs-2 .dg-subtab:hover { color: var(--canvas-ink); }
+.dg-subtabs-2 .dg-subtab[aria-pressed="true"] { background: none; color: var(--canvas-ink); border-bottom-color: var(--dg-accent); }
 
 /* (a quotation in the panel beneath a diagram) */
 .dg-panel .dg-quote { margin: 22px 0; padding-left: 22px; border-left: 2px solid color-mix(in srgb, currentColor 30%, transparent); }

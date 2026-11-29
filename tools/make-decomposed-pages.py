@@ -6,7 +6,7 @@ chosen by category and generator, drawn by assets/diagrams.js
 assets/decomposed-extra-data.js.
 
 They share the head of the diagrams pages (tools/make-diagram-pages.py),
-with the Genealogy pages' band at the top (assets/genealogy.css).
+on the canvas, as the Diagrams page.
 
 Usage (from the repository root): python3 tools/make-decomposed-pages.py
 """
@@ -17,9 +17,7 @@ SITE = 'https://maxramsahoye.github.io/themetacrisis/'
 
 src = open('tools/make-diagram-pages.py', encoding='utf-8').read()
 HEAD = re.search(r"HEAD = '''(.*?)'''", src, re.S).group(1)
-HEAD = re.sub(r'(<link href="\{b\}assets/diagrams\.css\?v=[^"]*" rel="stylesheet">)',
-              r'\1\n  <link href="{b}assets/genealogy.css?v=gen6" rel="stylesheet">', HEAD)
-HEAD = HEAD.replace('<body class="no-band diagram-page" data-show="overview-main">', '<body class="genealogy-page decomposed-page">')
+HEAD = HEAD.replace('<body class="no-band diagram-page" data-show="overview-main">', '<body class="no-band diagram-page decomposed-page desc-wide" data-show="decomposed">')
 HEAD = re.sub(r'\s*<!-- \?embed:.*?</script>', '', HEAD, flags=re.S)
 
 FOOT = '''  </main>
@@ -38,7 +36,7 @@ FOOT = '''  </main>
   </script>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
 {scripts}  <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
-  <script src="{b}assets/tools.js?v=nav6" data-hide-until=".genealogy-top"></script>
+  <script src="{b}assets/tools.js?v=nav8" data-hide-until=".diagram-top"></script>
 </body>
 </html>
 '''
@@ -46,7 +44,7 @@ FOOT = '''  </main>
 DIAGRAM_SCRIPTS = ('  <script src="{b}assets/categories-data.js?v=cat3"></script>\n'
                    '  <script src="{b}assets/decomposed-data.js?v=dc1"></script>\n'
                    '  <script src="{b}assets/decomposed-extra-data.js?v=dx1"></script>\n'
-                   '  <script src="{b}assets/diagrams.js?v=dg44"></script>\n')
+                   '  <script src="{b}assets/diagrams.js?v=dg46"></script>\n')
 
 CEM = 'https://maxramsahoye.github.io/complexemergencemodel.systems/'
 
@@ -66,9 +64,11 @@ write('decomposed/index.html',
       HEAD.format(b=b, title='Decomposed \u2014 The Metacrisis', site=SITE, url=SITE + 'decomposed/',
                   desc='Each generator of the generative dynamics decomposed through the Complex Emergence Model.',
                   back='../', back_label='Back to the article') +
-      '    <div class="genealogy-top wide-top on-band">\n'
+      '    <div class="diagram-top wide-top">\n'
+      '    <div class="diagram-head">\n'
       '    <h1 class="page-title"><a class="heading-link title-top" href="#">Decomposed</a></h1>\n'
-      '    <p class="page-intro">' + INTRO + '</p>\n'
+      '    <p class="diagram-desc">' + INTRO + '</p>\n'
+      '    </div>\n'
       '    </div>\n\n'
       '    <section class="dg-view" id="view-decomposed" aria-label="Generative Dynamics: Decomposed">\n'
       '      <div class="dg-subtabs" role="group" aria-label="Categories"></div>\n'

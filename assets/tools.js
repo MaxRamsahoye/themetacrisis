@@ -60,12 +60,16 @@
     '.top-nav a[aria-current="page"] { color: var(--canvas-ink); border-bottom-color: currentColor; }',
     'html .top-nav a.top-nav-ext { color: var(--muted, #8c8c8c); }',
     'html .top-nav a.top-nav-ext:hover { color: var(--canvas-ink); }',
-    // (two pages, so unlike MoMU's seven it stays on narrow screens: beneath
-    // the title on the article, where the corners are taken by the title and
-    // the controls, and beside the back arrow elsewhere)
+    // (it stays on narrow screens, on a row of its own beneath the corners,
+    // which the title, the back arrow and the controls take; scrolling
+    // sideways where it is wider than the screen)
     '@media (max-width: 760px) { body:has(.frame-header) .top-nav { top: 78px; left: 24px; transform: none; } }',
-    '@media (max-width: 600px) { .top-nav { gap: 24px; } body:not(:has(.frame-header)) .top-nav { top: 22px; left: 60px; transform: none; } }',
-    '@media (max-width: 360px) { .top-nav { gap: 18px; font-size: 14px; } body:not(:has(.frame-header)) .top-nav { left: 52px; } }'
+    '@media (max-width: 600px) { .top-nav { gap: 20px; font-size: 14px; max-width: calc(100vw - 48px); overflow-x: auto; scrollbar-width: none; }',
+    '  .top-nav::-webkit-scrollbar { display: none; }',
+    '  body:not(:has(.frame-header)) .top-nav { top: 78px; left: 24px; transform: none; }',
+    '  .top-nav.more-right { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }',
+    '  .top-nav.more-left { -webkit-mask-image: linear-gradient(to left, #000 82%, transparent); mask-image: linear-gradient(to left, #000 82%, transparent); }',
+    '  .top-nav.more-left.more-right { -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent); } }'
   ].join('\n');
   var style = document.createElement('style');
   style.textContent = css;
@@ -102,6 +106,18 @@
       nav.appendChild(a);
     });
     document.body.insertBefore(nav, document.body.firstChild);
+    // (where the row is wider than the screen: the current page scrolled
+    // into view, and an edge that fades where there is more to scroll to)
+    function edges() {
+      var max = nav.scrollWidth - nav.clientWidth;
+      nav.classList.toggle('more-right', max > 1 && nav.scrollLeft < max - 1);
+      nav.classList.toggle('more-left', max > 1 && nav.scrollLeft > 1);
+    }
+    var cur = nav.querySelector('[aria-current]');
+    if (cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, cur.offsetLeft + cur.offsetWidth / 2 - nav.clientWidth / 2);
+    nav.addEventListener('scroll', edges, { passive: true });
+    window.addEventListener('resize', edges);
+    edges();
   })();
 
   function typing() {
