@@ -800,7 +800,7 @@
       // the panel: the line, the generator, the domain or attractor, or the
       // category, whichever is the narrowest choice
       var through = function (l) {
-        return l.direct ? '' : ' <span class="dg-through">As one of the ' + plain(catOf[l.cat.from].label) + ' generators; principally through ' + l.cat.gens.map(genLink).join(', ') + '.</span>';
+        return '';
       };
       var cat = catOf[state.cat], html = '';
       // (what a card leads to as a table, where the diagram orders its
@@ -816,8 +816,7 @@
       if (G && T) {
         var gl = lit[0], others = gl.cat.gens.filter(function (g) { return g !== G; });
         html = '<p class="dg-eyebrow">' + cat.label + ' &middot; ' + (gl.cat.dashed ? opts.dashedEyebrow : opts.lineEyebrow) + '</p><h2>' + gens[G].title + ' → ' + targetOf[T].label + '</h2><p>' + gl.how + '</p>' +
-          (gl.own ? '' : gl.direct ? (others.length ? '<p class="dg-hint">Together with ' + others.map(genLink).join(', ') + '.</p>' : '')
-            : '<p class="dg-hint">As one of the ' + cat.label + ' generators; principally through ' + gl.cat.gens.map(genLink).join(', ') + '.</p>');
+          '';
       } else if (G) {
         var g = gens[G];
         html = '<p class="dg-eyebrow">' + cat.label + (g.parent ? ' &middot; ' + gens[g.parent].title : '') + ' &middot; generator</p><h2>' + g.title + '</h2><p>' + g.desc + '</p>' +
@@ -832,7 +831,7 @@
           '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.inHead + ' &middot; ' + cat.label + '</h3>' +
           (cl ? '<p>' + cl.how + '</p>' : '') +
           (owns.length ? '<h3 class="dg-eyebrow" style="margin-top:22px">' + (t.id === 'alignment' ? 'Each generator inverted' : 'Each generator') + '</h3>' + list(owns.map(function (l) { return '<strong>' + gens[l.gen].title + ':</strong> ' + l.how; }))
-            : (cl ? '<p class="dg-hint">Principally through ' + cl.gens.map(genLink).join(', ') + '; and as one of its generators, through every other.</p>' : ''));
+            : '');
       } else {
         html = '<p class="dg-eyebrow">Generative dynamics &middot; category</p><h2>' + cat.label + '</h2><p>' + cat.desc + '</p>' +
           '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
@@ -868,7 +867,7 @@
           }).join('') + '</tbody></table></div>';
       }
       out.innerHTML = html +
-        (G || T ? '<p class="dg-hint dg-controls"><button type="button" class="dg-clear">Clear selection</button></p>' : '');
+        '';
       var clr = out.querySelector('.dg-clear');
       if (clr) clr.addEventListener('click', clear);
     }
