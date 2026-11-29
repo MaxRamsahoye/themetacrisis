@@ -812,6 +812,15 @@ html[data-theme="dark"] .dg-panel .mx-table {
   line-height: 1.15;
 }
 
+/* (Categories: a category's name selectable, its count beside it; selected,
+   in the accent) */
+.dg-figure .dg-cathead { cursor: pointer; }
+.dg-figure .dg-cathead .dg-count { fill: var(--muted); letter-spacing: 0.04em; }
+.dg-figure .dg-cathead:hover text, .dg-figure .dg-cathead:hover .dg-count { fill: var(--canvas-ink); }
+.dg-figure .dg-cathead.is-on text, .dg-figure .dg-cathead.is-on .dg-count { fill: var(--dg-accent); }
+.dg-panel h3.dg-gen-title { margin: 0 0 8px; font-family: var(--serif); font-size: 24px; font-weight: 400; line-height: 1.2; }
+.dg-panel .dg-block:first-of-type { margin-top: 28px; }
+
 /* (a quotation in the panel beneath a diagram) */
 .dg-panel .dg-quote { margin: 22px 0; padding-left: 22px; border-left: 2px solid color-mix(in srgb, currentColor 30%, transparent); }
 .dg-panel .dg-quote p { margin: 0; font-style: italic; }

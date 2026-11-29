@@ -444,7 +444,12 @@
       var at = {};
       tops.forEach(function (it, j) { at[it.id] = { col: j % PER, cy: y + 16 + H / 2 + Math.floor(j / PER) * (H + GAPY) }; });
       var width = Math.min(tops.length, PER) * PITCH - (PITCH - W);
-      out += '<text class="dg-small" x="' + x0 + '" y="' + (y - 18) + '" font-size="13"><tspan class="dg-num">' + (n < 9 ? '0' : '') + (n + 1) + '</tspan><tspan dx="10">' + c.label + '</tspan></text>';
+      // (the category's name, with its count of generators, selectable: all
+      // its generators in the panel)
+      out += '<g class="dg-node dg-cathead" data-id="cat:' + n + '" tabindex="0" role="button" aria-label="' + esc(c.label) + ': all ' + c.items.length + ' generators">' +
+        '<rect x="' + (x0 - 6) + '" y="' + (y - 38) + '" width="' + (PER * PITCH - (PITCH - W) + 12) + '" height="30" fill="transparent"/>' +
+        '<text class="dg-small" x="' + x0 + '" y="' + (y - 18) + '" font-size="13"><tspan class="dg-num">' + (n < 9 ? '0' : '') + (n + 1) + '</tspan><tspan dx="10">' + c.label + '</tspan>' +
+        '<tspan class="dg-count" dx="8">(' + c.items.length + ')</tspan></text></g>';
       out += '<line class="dg-rule" x1="' + x0 + '" y1="' + (y - 4) + '" x2="' + (x0 + Math.max(width, PER * PITCH - (PITCH - W))) + '" y2="' + (y - 4) + '"/>';
       var bottom = y + 16 + Math.ceil(tops.length / PER) * (H + GAPY) - GAPY;
       tops.forEach(function (it) {
@@ -473,6 +478,18 @@
     var root = svg(view.querySelector('.dg-figure'), '0 10 1200 ' + (y - 20), inner);
     var out = panel(view);
     var choose = selectable(root, function (id) {
+      if (id.indexOf('cat:') === 0) {
+        // (a category: all its generators selected, and each in the panel)
+        var cat = ctCategories[+id.slice(4)];
+        cat.items.forEach(function (it) { var nd = root.querySelector('.dg-node[data-id="' + it.id + '"]'); if (nd) nd.classList.add('is-on'); });
+        out.innerHTML = '<p class="dg-eyebrow">Category &middot; ' + cat.items.length + ' generators</p><h2>' + cat.label + '</h2>' +
+          cat.items.map(function (it) {
+            var parent = it.parent && byId[it.parent];
+            return '<div class="dg-block"><p class="dg-eyebrow">' + (parent ? parent.title : cat.label) + '</p><h3 class="dg-gen-title">' + it.title + '</h3><p>' + it.desc + '</p>' +
+              '<p class="dg-hint">Its entry in <a href="https://maxramsahoye.github.io/civilisationtheory/#' + it.id + '" target="_blank" rel="noopener">The Civilisational Map</a>.</p></div>';
+          }).join('');
+        return;
+      }
       var it = byId[id], parent = it.parent && byId[it.parent];
       var link = '<a href="https://maxramsahoye.github.io/civilisationtheory/#' + it.id + '" target="_blank" rel="noopener">The Civilisational Map</a>';
       out.innerHTML = '<p class="dg-eyebrow">' + it.cat + (parent ? ' &middot; ' + parent.title : '') + '</p><h2>' + it.title + '</h2><p>' + it.desc + '</p>' +

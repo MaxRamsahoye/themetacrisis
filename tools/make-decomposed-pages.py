@@ -44,7 +44,7 @@ FOOT = '''  </main>
 DIAGRAM_SCRIPTS = ('  <script src="{b}assets/categories-data.js?v=cat3"></script>\n'
                    '  <script src="{b}assets/decomposed-data.js?v=dc1"></script>\n'
                    '  <script src="{b}assets/decomposed-extra-data.js?v=dx1"></script>\n'
-                   '  <script src="{b}assets/diagrams.js?v=dg69"></script>\n')
+                   '  <script src="{b}assets/diagrams.js?v=dg70"></script>\n')
 
 CEM = 'https://maxramsahoye.github.io/complexemergencemodel.systems/'
 
