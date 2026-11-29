@@ -69,7 +69,7 @@ HEAD = '''<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="{b}assets/site.css?v=dg3" rel="stylesheet">
-  <link href="{b}assets/diagrams.css?v=dg29" rel="stylesheet">
+  <link href="{b}assets/diagrams.css?v=dg30" rel="stylesheet">
   <style>
     .site-footer {{ display: none !important; }}
     html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {{
@@ -107,7 +107,8 @@ FOOT = '''  </main>
   <script src="{b}assets/domains-data.js?v=dom1"></script>
   <script src="{b}assets/bridges-data.js?v=br3"></script>
   <script src="{b}assets/decomposed-data.js?v=dc1"></script>
-  <script src="{b}assets/diagrams.js?v=dg34"></script>
+  <script src="{b}assets/decomposed-extra-data.js?v=dx1"></script>
+  <script src="{b}assets/diagrams.js?v=dg35"></script>
   <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
   <script src="{b}assets/tools.js?v=nav4" data-hide-until=".diagram-top"></script>
 </body>
@@ -228,8 +229,8 @@ page = (HEAD.format(b=b, title='Diagrams \u2014 The Metacrisis', site=SITE, url=
                       '      <figure class="dg-figure dg-wide"></figure>\n').replace('      <p class="dg-hint"></p>\n      <div class="dg-subtabs"', '      <div class="dg-subtabs"', 1) +
         section('view-categories', 'Select a generator.', wide=True, label='Generative Dynamics: Categories') +
         section('view-decomposed', None, wide=True, label='Generative Dynamics: Decomposed',
-                inner='      <div class="dg-subtabs" role="group" aria-label="Generative dynamics"></div>\n'
-                      '      <p class="dg-hint">Select the dynamic, or a scale of agency or structure.</p>\n'
+                inner='      <div class="dg-subtabs" role="group" aria-label="Categories"></div>\n'
+                      '      <p class="dg-hint">Select the generator, or a scale of agency or structure.</p>\n'
                       '      <figure class="dg-figure dg-wide"></figure>\n') +
                 section('view-gd-pc', 'Select a category to see its generators; then a generator, a domain or a line.', wide=True, label='Generative Dynamics to Problem Complex') +
         section('view-gd-as', 'Select a category to see its generators; then a generator, an attractor or a line.', wide=True, label='Generative Dynamics to Attractor States') +

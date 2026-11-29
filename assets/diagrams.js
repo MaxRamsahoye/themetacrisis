@@ -145,7 +145,7 @@
     'generative-verticals-alt': { section: 'view-verticals', title: 'Generative Dynamics: Verticals', slug: 'generative-dynamics-verticals',
       desc: 'Single generative dynamics traced from their roots, through each order, to what they give rise to &ndash; and the generative conditions of existential risk, and of existential flourishing.' },
     'generative-decomposed-alt': { section: 'view-decomposed', title: 'Generative Dynamics: Decomposed', slug: 'generative-dynamics-decomposed', wideDesc: true,
-      desc: 'The <a href="../#generative-dynamics">generative dynamics</a> decomposed through <a href="https://maxramsahoye.github.io/complexemergencemodel.systems/" target="_blank" rel="noopener"><em>The Complex Emergence Model</em></a>: each a system dynamic of the metastructure, co-produced at every scale of agency and in every civilisational structure &ndash; and so irreducible to any one of them.' },
+      desc: 'The <a href="../#generative-dynamics">generative dynamics</a> decomposed through <a href="https://maxramsahoye.github.io/complexemergencemodel.systems/" target="_blank" rel="noopener"><em>The Complex Emergence Model</em></a>: every generator a system dynamic of the metastructure, co-produced at every scale of agency and in every civilisational structure &ndash; and so irreducible to any one of them. Choose a category, then a generator.' },
     'generative-pc-alt': { section: 'view-gd-pc', title: 'Generative Dynamics → Problem Complex', slug: 'generative-dynamics-problem-complex', wideDesc: true,
       desc: 'How the <a href="../#generative-dynamics">generative dynamics</a> (re)produce the <a href="../#problem-complex">problem complex</a>: choose one of the six categories to see its generators, and the crises each gives rise to across the six domains.' },
     'generative-as-alt': { section: 'view-gd-as', title: 'Generative Dynamics → Attractor States', slug: 'generative-dynamics-attractor-states', wideDesc: true,
@@ -540,9 +540,38 @@
   // civilisational structure. A selection selects all it is joined to
   function generativeDecomposed() {
     var view = document.getElementById('view-decomposed');
-    if (!view || typeof gdDecomposed === 'undefined') return;
+    if (!view || typeof gdDecomposed === 'undefined' || typeof ctCategories === 'undefined') return;
     var bar = view.querySelector('.dg-subtabs'), fig = view.querySelector('.dg-figure'), out = panel(view);
-    bar.innerHTML = gdDecomposed.map(function (d) { return '<button class="dg-subtab" type="button" data-key="' + d.id + '">' + d.title + '</button>'; }).join('');
+    // every generator of The Civilisational Map: the model's own three in
+    // its words, the rest decomposed after it (decomposed-extra-data.js)
+    var STRUCTS = gdDecomposed[0].parts;
+    var cemById = {};
+    gdDecomposed.forEach(function (d) { cemById[d.id] = d; });
+    var all = [], byKey = {};
+    ctCategories.forEach(function (c) {
+      c.items.forEach(function (it) {
+        var cem = cemById[(typeof gdDecomposedFromCem !== 'undefined' && gdDecomposedFromCem[it.id]) || ''];
+        var extra = typeof gdDecomposedExtra !== 'undefined' && gdDecomposedExtra[it.id];
+        if (!cem && !extra) return;
+        var d = cem ? { id: it.id, title: it.title, desc: cem.desc, quote: cem.quote, source: cem.source, parts: cem.parts, anchor: cem.anchor, cem: cem.title }
+          : { id: it.id, title: it.title, desc: it.desc, quote: '', source: '', anchor: '',
+              parts: STRUCTS.map(function (st, i) { return { structure: st.structure, name: st.name, text: extra[i] }; }) };
+        d.cat = c.label;
+        all.push(d); byKey[d.id] = d;
+      });
+    });
+    gdDecomposed = all;
+    // (two rows of tabs: the categories, then the chosen category's generators)
+    var bar2 = document.createElement('div');
+    bar2.className = 'dg-subtabs dg-subtabs-2';
+    bar2.setAttribute('role', 'group');
+    bar2.setAttribute('aria-label', 'Generators');
+    bar.parentNode.insertBefore(bar2, bar.nextSibling);
+    bar.innerHTML = ctCategories.map(function (c) { return '<button class="dg-subtab" type="button" data-cat="' + esc(c.label) + '">' + c.label + '</button>'; }).join('');
+    function fillGens(cat) {
+      bar.querySelectorAll('.dg-subtab').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-cat') === cat ? 'true' : 'false'); });
+      bar2.innerHTML = all.filter(function (d) { return d.cat === cat; }).map(function (d) { return '<button class="dg-subtab" type="button" data-key="' + d.id + '">' + d.title + '</button>'; }).join('');
+    }
     var GX = 600, GY = 92, GW = 460, GH = 112, CY = 400, CW = 150, CH = 118;
     var XS = [105, 267, 429, 625, 787, 949, 1111];
     var GROUPS = [['Scales of Agency', 0, 3], ['Civilisational Structures', 3, 7]];
@@ -576,27 +605,39 @@
       var choose = selectable(root, function (id) {
         if (id === 'gd') {
           d.parts.forEach(function (pt, i) { on('part-' + i); });
-          out.innerHTML = '<p class="dg-eyebrow">Generative dynamic &middot; metastructure</p><h2>' + d.title + '</h2><p>' + d.desc + '</p>' +
+          out.innerHTML = '<p class="dg-eyebrow">' + d.cat + ' &middot; metastructure</p><h2>' + d.title + '</h2><p>' + d.desc + '</p>' +
             (d.quote ? '<blockquote class="dg-quote"><p>' + d.quote + '</p><p class="dg-quote-source">' + d.source + '</p></blockquote>' : '') +
             '<h3 class="dg-eyebrow" style="margin-top:22px">Decomposed</h3>' +
             list(d.parts.map(function (pt) { return '<strong>' + pt.name + '</strong> (' + pt.structure + '): ' + pt.text; })) +
-            '<p class="dg-hint">From <a href="' + cemSource + '#' + d.anchor + '" target="_blank" rel="noopener"><em>The Complex Emergence Model</em></a>.</p>';
+            sourceNote(d);
           return;
         }
         var partId = id.replace(/^gd--/, ''), pt = d.parts[+partId.split('-')[1]];
         on(partId);
-        out.innerHTML = '<p class="dg-eyebrow">' + pt.structure + ' &middot; ' + pt.name + '</p><h2>' + d.title + ': ' + pt.name + '</h2><p>' + pt.text + '</p>' +
-          '<p class="dg-hint">From <a href="' + cemSource + '#' + d.anchor + '" target="_blank" rel="noopener"><em>The Complex Emergence Model</em></a>.</p>';
+        out.innerHTML = '<p class="dg-eyebrow">' + pt.structure + ' &middot; ' + pt.name + '</p><h2>' + d.title + ': ' + pt.name + '</h2><p>' + pt.text + '</p>' + sourceNote(d);
       });
       choose('gd');
     }
+    // (the model's own three in its words; the rest after it, their
+    // definitions from The Civilisational Map)
+    function sourceNote(d) {
+      var map = '<a href="https://maxramsahoye.github.io/civilisationtheory/#' + d.id + '" target="_blank" rel="noopener">The Civilisational Map</a>';
+      return d.cem ? '<p class="dg-hint">From <a href="' + cemSource + '#' + d.anchor + '" target="_blank" rel="noopener"><em>The Complex Emergence Model</em></a>' +
+          (plain(d.cem) !== plain(d.title) ? ', as ' + d.cem : '') + '; its entry in ' + map + '.</p>'
+        : '<p class="dg-hint">Decomposed after <a href="' + cemSource + '" target="_blank" rel="noopener"><em>The Complex Emergence Model</em></a>; its definition from ' + map + '.</p>';
+    }
     function show(key) {
-      var d = gdDecomposed.filter(function (x) { return x.id === key; })[0] || gdDecomposed[0];
-      bar.querySelectorAll('.dg-subtab').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-key') === d.id ? 'true' : 'false'); });
+      var d = byKey[key] || all[0];
+      fillGens(d.cat);
+      bar2.querySelectorAll('.dg-subtab').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-key') === d.id ? 'true' : 'false'); });
       draw(d);
     }
-    bar.addEventListener('click', function (e) { var b = e.target.closest('.dg-subtab'); if (b) show(b.getAttribute('data-key')); });
-    show(gdDecomposed[0].id);
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('.dg-subtab');
+      if (b) show(all.filter(function (d) { return d.cat === b.getAttribute('data-cat'); })[0].id);
+    });
+    bar2.addEventListener('click', function (e) { var b = e.target.closest('.dg-subtab'); if (b) show(b.getAttribute('data-key')); });
+    show('multipolar-trap');
   }
 
   // ---- the bridges: the generative dynamics to the problem complex, and
