@@ -402,34 +402,45 @@
     var view = document.getElementById('view-categories');
     var byId = {};
     ctCategories.forEach(function (c, n) { c.items.forEach(function (it) { it.cat = c.label; it.n = n; byId[it.id] = it; }); });
-    var W = 182, H = 96, PITCH = 196, ROW = 178, SUB = H + 46, inner = '', y = 64;
-    ctCategories.forEach(function (c, n) {
-      var x = 30, cx = function (col) { return x + col * PITCH + W / 2; };
-      // the main generators along the row; any sub-entries on a row of their
-      // own beneath their generator, set in a little, a bracket down to them
+    // two columns of categories, side by side in the article's order; in
+    // each, the main generators three to a row, any sub-entries on a row of
+    // their own beneath their generator, set in a little, a bracket down to
+    // them; each pair of categories as tall as the taller
+    var W = 172, H = 96, PITCH = 186, PER = 3, GAPY = 16, SUB = H + 46, COLS = [30, 616];
+    function block(c, n, x0, y0) {
+      var out = '', y = y0 + 32;
+      var cx = function (col) { return x0 + col * PITCH + W / 2; };
       var tops = c.items.filter(function (it) { return !it.parent; });
-      var col = {};
-      tops.forEach(function (it, j) { col[it.id] = j; });
-      var width = tops.length * PITCH - (PITCH - W), rowY = y + 16 + H / 2, subY = rowY + SUB, hasSub = false;
-      inner += '<text class="dg-small" x="' + x + '" y="' + (y - 18) + '" font-size="13"><tspan class="dg-num">' + (n < 9 ? '0' : '') + (n + 1) + '</tspan><tspan dx="10">' + c.label + '</tspan></text>';
-      inner += '<line class="dg-rule" x1="' + x + '" y1="' + (y - 4) + '" x2="' + (x + width) + '" y2="' + (y - 4) + '"/>';
+      var at = {};
+      tops.forEach(function (it, j) { at[it.id] = { col: j % PER, cy: y + 16 + H / 2 + Math.floor(j / PER) * (H + GAPY) }; });
+      var width = Math.min(tops.length, PER) * PITCH - (PITCH - W);
+      out += '<text class="dg-small" x="' + x0 + '" y="' + (y - 18) + '" font-size="13"><tspan class="dg-num">' + (n < 9 ? '0' : '') + (n + 1) + '</tspan><tspan dx="10">' + c.label + '</tspan></text>';
+      out += '<line class="dg-rule" x1="' + x0 + '" y1="' + (y - 4) + '" x2="' + (x0 + Math.max(width, PER * PITCH - (PITCH - W))) + '" y2="' + (y - 4) + '"/>';
+      var bottom = y + 16 + Math.ceil(tops.length / PER) * (H + GAPY) - GAPY;
       tops.forEach(function (it) {
         var kids = c.items.filter(function (k) { return k.parent === it.id; });
         if (!kids.length) return;
-        hasSub = true;
-        var px = cx(col[it.id]), rail = rowY + H / 2 + 22, indent = 24;
-        var kx = kids.map(function (k, i) { return cx(col[it.id] + i) + indent; });
-        var d = 'M' + px + ',' + (rowY + H / 2) + ' V' + rail + ' H' + kx[kx.length - 1];
+        var p = at[it.id], subY = bottom - H / 2 + SUB, rail = p.cy + H / 2 + 22, indent = 8, SW = W - 16;
+        var kx = kids.map(function (k, i) { return cx(Math.min(p.col + i, PER - 1) + (p.col + i >= PER ? 0 : 0)) + indent; });
+        // (more sub-entries than the row holds: start them from the left)
+        if (p.col + kids.length > PER) kx = kids.map(function (k, i) { return cx(i) + indent; });
+        var d = 'M' + cx(p.col) + ',' + (p.cy + H / 2) + ' V' + rail + ' H' + Math.max.apply(null, kx.concat([cx(p.col)]));
+        if (Math.min.apply(null, kx) < cx(p.col)) d += ' M' + cx(p.col) + ',' + rail + ' H' + Math.min.apply(null, kx);
         kx.forEach(function (x2) { d += ' M' + x2 + ',' + rail + ' V' + (subY - H / 2); });
-        inner += '<path class="dg-bracket" d="' + d + '"/>';
-        kids.forEach(function (k, i) {
-          inner += boxSvg(k.id, kx[i], subY, W, H, k.title, 18, 19).replace('class="dg-node"', 'class="dg-node dg-sub"');
-        });
+        out += '<path class="dg-bracket" d="' + d + '"/>';
+        kids.forEach(function (k, i) { out += boxSvg(k.id, kx[i], subY, SW, H, k.title, 17, 17).replace('class="dg-node"', 'class="dg-node dg-sub"'); });
+        bottom = subY + H / 2;
       });
-      tops.forEach(function (it) { inner += boxSvg(it.id, cx(col[it.id]), rowY, W, H, it.title, 18, 19); });
-      y += ROW + (hasSub ? SUB : 0);
-    });
-    var root = svg(view.querySelector('.dg-figure'), '0 10 1200 ' + (y - 60), inner);
+      tops.forEach(function (it) { out += boxSvg(it.id, cx(at[it.id].col), at[it.id].cy, W, H, it.title, 17, 18); });
+      return { svg: out, height: bottom - y0 };
+    }
+    var inner = '', y = 34;
+    for (var r = 0; r < ctCategories.length; r += 2) {
+      var pair = [ctCategories[r], ctCategories[r + 1]].filter(Boolean);
+      var hs = pair.map(function (c, k) { var bl = block(c, r + k, COLS[k], y); inner += bl.svg; return bl.height; });
+      y += Math.max.apply(null, hs) + 56;
+    }
+    var root = svg(view.querySelector('.dg-figure'), '0 10 1200 ' + (y - 20), inner);
     var out = panel(view);
     var choose = selectable(root, function (id) {
       var it = byId[id], parent = it.parent && byId[it.parent];
