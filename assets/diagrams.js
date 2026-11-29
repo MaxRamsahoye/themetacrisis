@@ -704,7 +704,8 @@
     // the selection: any combination of categories (at least one, whose
     // generators are shown), generators, what they lead to, and lines;
     // each click adds or removes one
-    var state = { cats: [bridgeCategories[0].id], picks: [] };
+    // (to begin with: the top card of each column)
+    var state = { cats: [bridgeCategories[0].id], picks: [catItems[bridgeCategories[0].id][0].id, targets[0].id] };
     var has = function (arr, x) { return arr.indexOf(x) >= 0; };
     function toggle(arr, x) { var i = arr.indexOf(x); if (i >= 0) arr.splice(i, 1); else arr.push(x); }
     function draw() {

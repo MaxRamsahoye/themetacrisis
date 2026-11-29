@@ -108,7 +108,7 @@ FOOT = '''  </main>
   <script src="{b}assets/bridges-data.js?v=br3"></script>
   <script src="{b}assets/decomposed-data.js?v=dc1"></script>
   <script src="{b}assets/decomposed-extra-data.js?v=dx1"></script>
-  <script src="{b}assets/diagrams.js?v=dg37"></script>
+  <script src="{b}assets/diagrams.js?v=dg38"></script>
   <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
   <script src="{b}assets/tools.js?v=nav4" data-hide-until=".diagram-top"></script>
 </body>
