@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Turn the loading animation's GIF (Penrose Triangle.gif) into the sprite the
 loading screen plays: every frame side by side in one strip, the lines in
-white on black, so that the page can draw them in its own colours (the ink
-while loading, the accent once the page is ready, light lines in the dark
-theme) by using the strip as a luminance mask. It is kept opaque so that it
+white on black, so that the page can draw them in its own colours (the ink,
+light lines in the dark theme) by using the strip as a luminance mask. It is kept opaque so that it
 can be compressed lossily: about a fifth of the GIF's size.
 
 Usage (from the repository root): python3 tools/make-loader-sprite.py

@@ -656,8 +656,7 @@
 
     /* the default loading screen: the twisting Penrose triangle (its
        frames side by side in one strip, played in steps, the strip a mask
-       so the lines take the page's colours); in the ink while the page
-       loads, then the accent crimson once it is ready */
+       so the lines take the page's colours); in the ink throughout */
     .loader-tribar {
       --tb: 150px;
       --frames: 30;
@@ -672,16 +671,12 @@
       -webkit-mask-repeat: no-repeat;
       mask-repeat: no-repeat;
       opacity: 0;
-      transition: opacity 0.4s ease, background-color 0.6s ease;
+      transition: opacity 0.4s ease;
       animation: loader-tribar-turn var(--turn, 900ms) steps(30) infinite;
     }
 
     .loader-tribar.is-shown {
       opacity: 1;
-    }
-
-    .loader.loader-complete .loader-tribar {
-      background-color: var(--link-blue);
     }
 
     @keyframes loader-tribar-turn {
