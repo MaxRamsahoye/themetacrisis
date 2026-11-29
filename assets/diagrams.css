@@ -821,6 +821,12 @@ html[data-theme="dark"] .dg-panel .mx-table {
 .dg-panel h3.dg-gen-title { margin: 0 0 8px; font-family: var(--serif); font-size: 24px; font-weight: 400; line-height: 1.2; }
 .dg-panel .dg-block:first-of-type { margin-top: 28px; }
 
+/* (a source note on one line where the window has room, running past the
+   panel's text width if it must) */
+@media (min-width: 1100px) {
+  .dg-panel .dg-source-note { white-space: nowrap; }
+}
+
 /* (a quotation in the panel beneath a diagram) */
 .dg-panel .dg-quote { margin: 22px 0; padding-left: 22px; border-left: 2px solid color-mix(in srgb, currentColor 30%, transparent); }
 .dg-panel .dg-quote p { margin: 0; font-style: italic; }

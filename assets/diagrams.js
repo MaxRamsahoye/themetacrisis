@@ -681,9 +681,9 @@
     // definitions from The Civilisational Map)
     function sourceNote(d) {
       var map = '<a href="https://maxramsahoye.github.io/civilisationtheory/#' + d.id + '" target="_blank" rel="noopener">The Civilisational Map</a>';
-      return d.cem ? '<p class="dg-hint">From <a href="' + cemSource + '#' + d.anchor + '" target="_blank" rel="noopener"><em>The Complex Emergence Model</em></a>' +
+      return d.cem ? '<p class="dg-hint dg-source-note">From <a href="' + cemSource + '#' + d.anchor + '" target="_blank" rel="noopener"><em>The Complex Emergence Model</em></a>' +
           (plain(d.cem) !== plain(d.title) ? ', as ' + d.cem : '') + '; its entry in ' + map + '.</p>'
-        : '<p class="dg-hint">Decomposed after <a href="' + cemSource + '" target="_blank" rel="noopener"><em>The Complex Emergence Model</em></a>; its definition from ' + map + '.</p>';
+        : '<p class="dg-hint dg-source-note">Decomposed after <a href="' + cemSource + '" target="_blank" rel="noopener"><em>The Complex Emergence Model</em></a>; its definition from ' + map + '.</p>';
     }
     function show(key) {
       var d = byKey[key] || all[0];
