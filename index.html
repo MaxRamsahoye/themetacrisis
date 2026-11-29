@@ -255,12 +255,7 @@
       line-height: 1.5;
     }
 
-    /* a See also above a part's heading stands apart from it; one that
-       closes a section stands apart from the text before it */
-    .article-body p.see-also-top {
-      margin-bottom: 40px;
-    }
-
+    /* a See also that closes a section stands apart from the text before it */
     .article-body p.see-also-end {
       margin-top: 40px;
     }
@@ -2426,7 +2421,7 @@
        its width, how far it reaches to the left and its height), its name
        beneath */
     .article-embed-figure {
-      margin: 0 0 48px;
+      margin: 0 0 72px;
     }
 
     .article-embed {
@@ -2456,6 +2451,21 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
+    }
+
+    /* the caption leads to the diagram's full page */
+    html .article-embed-figure figcaption a {
+      color: inherit;
+      font-weight: inherit;
+      text-decoration: none;
+    }
+
+    html .article-embed-figure figcaption a:hover,
+    html .article-embed-figure figcaption a:focus-visible {
+      color: var(--canvas-ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
     }
   </style>
 </head>
@@ -2871,9 +2881,8 @@
             </section>
 
             <section id="problem-complex" class="divided">
-              <figure class="article-embed-figure"><div class="article-embed"><iframe src="diagrams/?embed#problem-complex" title="Problem Complex"></iframe></div><figcaption>Problem Complex</figcaption></figure>
+              <figure class="article-embed-figure"><div class="article-embed"><iframe src="diagrams/?embed#problem-complex" title="Problem Complex"></iframe></div><figcaption><a href="diagrams/#problem-complex">Problem Complex</a></figcaption></figure>
 
-              <p class="see-also see-also-top"><em>See also</em> the diagram: <a href="diagrams/#problem-complex"><em>Problem Complex</em></a>.</p>
 
               <h2><a class="heading-link" href="#problem-complex">The Problem Complex</a></h2>
 
@@ -2909,9 +2918,8 @@
             </section>
 
             <section id="generative-dynamics" class="divided">
-              <figure class="article-embed-figure"><div class="article-embed"><iframe src="diagrams/?embed#generative-dynamics" title="Generative Dynamics: Categories"></iframe></div><figcaption>Generative Dynamics: Categories</figcaption></figure>
+              <figure class="article-embed-figure"><div class="article-embed"><iframe src="diagrams/?embed#generative-dynamics" title="Generative Dynamics: Categories"></iframe></div><figcaption><a href="diagrams/#generative-dynamics">Generative Dynamics: Categories</a></figcaption></figure>
 
-              <p class="see-also see-also-top"><em>See also</em> the diagram: <a href="diagrams/#generative-dynamics"><em>Generative Dynamics</em></a>.</p>
 
               <h2><a class="heading-link" href="#generative-dynamics">Generative Dynamics</a></h2>
 
@@ -2975,9 +2983,8 @@
             </section>
 
             <section id="attractor-states" class="divided">
-              <figure class="article-embed-figure"><div class="article-embed"><iframe src="diagrams/?embed#attractor-states" title="Attractor States: Trajectories"></iframe></div><figcaption>Attractor States: Trajectories</figcaption></figure>
+              <figure class="article-embed-figure"><div class="article-embed"><iframe src="diagrams/?embed#attractor-states" title="Attractor States: Trajectories"></iframe></div><figcaption><a href="diagrams/#attractor-states">Attractor States: Trajectories</a></figcaption></figure>
 
-              <p class="see-also see-also-top"><em>See also</em> the diagram: <a href="diagrams/#attractor-states"><em>Attractor States</em></a>.</p>
 
               <h2><a class="heading-link" href="#attractor-states">Attractor States</a></h2>
 

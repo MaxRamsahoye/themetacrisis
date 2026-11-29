@@ -578,6 +578,6 @@ html.embed body {
 
 /* (in the article, the attractors' trajectories drawn smaller) */
 html.embed #view-trajectories .dg-figure svg {
-  max-width: 660px;
+  max-width: 870px;
   margin: 0 auto;
 }
