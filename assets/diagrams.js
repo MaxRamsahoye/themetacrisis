@@ -144,10 +144,6 @@
       desc: 'The <a href="../#generative-dynamics">generative dynamics</a> as chains: three emergent civilisational patterns running down through geopolitics and economics, game, systems and evolutionary theory, to their ontological roots.' },
     'generative-verticals-alt': { section: 'view-verticals', title: 'Generative Dynamics: Verticals', slug: 'generative-dynamics-verticals',
       desc: 'Single generative dynamics traced from their roots, through each order, to what they give rise to &ndash; and the generative conditions of existential risk, and of existential flourishing.' },
-    'generative-pc-alt': { section: 'view-gd-pc', title: 'Generative Dynamics → Problem Complex', slug: 'generative-dynamics-problem-complex', wideDesc: true,
-      desc: 'How the <a href="../#generative-dynamics">generative dynamics</a> (re)produce the <a href="../#problem-complex">problem complex</a>: choose any combination of categories, generators, domains and lines to see how the generators give rise to crises across the six domains.' },
-    'generative-as-alt': { section: 'view-gd-as', title: 'Generative Dynamics → Attractor States', slug: 'generative-dynamics-attractor-states', wideDesc: true,
-      desc: 'How the <a href="../#generative-dynamics">generative dynamics</a> vector towards the <a href="../#attractor-states">attractor states</a>: choose any combination of categories, generators, attractors and lines to see where the generators lead &ndash; decentralised destruction by default, centralised control as a counter-reaction and, dashed, the third attractor, reached only by inverting them.' },
     'attractors-main': { section: 'view-trajectories', title: 'Attractor States: Trajectories', slug: 'attractor-states',
       desc: 'The <a href="../#attractor-states">attractor states</a> towards which the generative dynamics vector: the three trajectories from the world-system as it stands.' },
     'attractors-matrix-alt': { section: 'view-matrix', title: 'Attractor States: Matrix', slug: 'attractor-states-matrix', wideDesc: true,
@@ -207,6 +203,9 @@
       // (the Categories' earlier addresses open it, now the main view)
       // (Decomposed, once a view here, now pages of its own)
       if (location.hash === '#generative-dynamics-decomposed') { location.replace('../decomposed/'); return; }
+      // (and the generative dynamics' bridges, now Dynamics)
+      var moved = { '#generative-dynamics-problem-complex': '../dynamics/problem-complex/', '#generative-dynamics-attractor-states': '../dynamics/attractor-states/' };
+      if (moved[location.hash]) { location.replace(moved[location.hash]); return; }
       var hash = /^#generative-dynamics-(registers|categories)$/.test(location.hash) ? '#generative-dynamics' : location.hash;
       Object.keys(VIEWS).forEach(function (k) { if (VIEWS[k].slug && hash === '#' + VIEWS[k].slug) show = k; });
     }
@@ -844,6 +843,7 @@
   }
 
   function generativeProblems() {
+    if (typeof bridgeProblems === 'undefined') return;
     var ci = function (id) { return bridgeCategories.map(function (c) { return c.id; }).indexOf(id); };
     var di = function (id) { return bridgeDomains.map(function (d) { return d.id; }).indexOf(id); };
     var links = bridgeProblems.map(function (b) { return { from: b[0], to: b[1], how: b[2], gens: b[3].map(function (g) { return g[0]; }) }; })
@@ -854,6 +854,7 @@
   }
 
   function generativeAttractors() {
+    if (typeof bridgeAttractions === 'undefined') return;
     var links = [];
     bridgeCategories.forEach(function (c) {
       var a = bridgeAttractions[c.id], g = bridgeAttractionGens[c.id];
@@ -941,12 +942,11 @@
 
   // ---- the page ---------------------------------------------------------
 
-  // (the Decomposed pages draw only their own diagram)
-  if (!document.getElementById('view-network')) { generativeDecomposed(); return; }
+  // (the Decomposed and Dynamics pages draw only their own diagram)
+  if (!document.getElementById('view-network')) { generativeDecomposed(); generativeProblems(); generativeAttractors(); return; }
   problemComplex();
   problemDomains();
   generativeChains(); generativeVerticals(); generativeCategories();
-  generativeProblems(); generativeAttractors();
   attractorTrajectories(); attractorMatrix(); attractorInterconnections();
   views();
 })();

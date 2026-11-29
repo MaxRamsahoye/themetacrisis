@@ -5,7 +5,8 @@
    the accent crimson. */
 
 body.diagram-page,
-body.decomposed-page {
+body.decomposed-page,
+body.dynamics-page {
   --dg-ink: var(--canvas-ink);
   --dg-line: color-mix(in srgb, var(--canvas-ink) 28%, var(--canvas-bg));
   --dg-faint: color-mix(in srgb, var(--canvas-ink) 7%, var(--canvas-bg));

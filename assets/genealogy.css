@@ -278,3 +278,7 @@ html.colour .genealogy-body a[href*="/civilisationtheory/#"] {
   text-transform: uppercase;
   color: var(--muted);
 }
+
+/* ---------- Dynamics: a page for each bridge ---------- */
+.dynamics-page .genealogy-top .page-intro { margin-top: 22px; max-width: 760px; }
+.dynamics-page .dg-view { margin-bottom: 160px; }

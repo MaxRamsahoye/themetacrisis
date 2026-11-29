@@ -20,7 +20,7 @@ SITE = 'https://maxramsahoye.github.io/themetacrisis/'
 src = open('tools/make-diagram-pages.py', encoding='utf-8').read()
 HEAD = re.search(r"HEAD = '''(.*?)'''", src, re.S).group(1)
 HEAD = re.sub(r'(<link href="\{b\}assets/diagrams\.css\?v=[^"]*" rel="stylesheet">)',
-              r'\1\n  <link href="{b}assets/genealogy.css?v=gen4" rel="stylesheet">', HEAD)
+              r'\1\n  <link href="{b}assets/genealogy.css?v=gen5" rel="stylesheet">', HEAD)
 HEAD = HEAD.replace('<body class="no-band diagram-page" data-show="overview-main">', '<body class="genealogy-page decomposed-page">')
 HEAD = re.sub(r'\s*<!-- \?embed:.*?</script>', '', HEAD, flags=re.S)
 
@@ -40,7 +40,7 @@ FOOT = '''  </main>
   </script>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
 {scripts}  <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
-  <script src="{b}assets/tools.js?v=nav5" data-hide-until=".genealogy-top"></script>
+  <script src="{b}assets/tools.js?v=nav6" data-hide-until=".genealogy-top"></script>
 </body>
 </html>
 '''
@@ -48,7 +48,7 @@ FOOT = '''  </main>
 DIAGRAM_SCRIPTS = ('  <script src="{b}assets/categories-data.js?v=cat3"></script>\n'
                    '  <script src="{b}assets/decomposed-data.js?v=dc1"></script>\n'
                    '  <script src="{b}assets/decomposed-extra-data.js?v=dx1"></script>\n'
-                   '  <script src="{b}assets/diagrams.js?v=dg41"></script>\n')
+                   '  <script src="{b}assets/diagrams.js?v=dg42"></script>\n')
 
 CEM = 'https://maxramsahoye.github.io/complexemergencemodel.systems/'
 
