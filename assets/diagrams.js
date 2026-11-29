@@ -145,9 +145,9 @@
     'generative-verticals-alt': { section: 'view-verticals', title: 'Generative Dynamics: Verticals', slug: 'generative-dynamics-verticals',
       desc: 'Single generative dynamics traced from their roots, through each order, to what they give rise to &ndash; and the generative conditions of existential risk, and of existential flourishing.' },
     'generative-pc-alt': { section: 'view-gd-pc', title: 'Generative Dynamics → Problem Complex', slug: 'generative-dynamics-problem-complex', wideDesc: true,
-      desc: 'How the <a href="../#generative-dynamics">generative dynamics</a> (re)produce the <a href="../#problem-complex">problem complex</a>: each of the six categories of generators gives rise to crises in each of the six domains.' },
+      desc: 'How the <a href="../#generative-dynamics">generative dynamics</a> (re)produce the <a href="../#problem-complex">problem complex</a>: choose one of the six categories to see its generators, and the crises each gives rise to across the six domains.' },
     'generative-as-alt': { section: 'view-gd-as', title: 'Generative Dynamics → Attractor States', slug: 'generative-dynamics-attractor-states', wideDesc: true,
-      desc: 'How the <a href="../#generative-dynamics">generative dynamics</a> vector towards the <a href="../#attractor-states">attractor states</a>: decentralised destruction by default, centralised control as a counter-reaction &ndash; and, dashed, the third attractor, reached only by inverting them.' },
+      desc: 'How the <a href="../#generative-dynamics">generative dynamics</a> vector towards the <a href="../#attractor-states">attractor states</a>: choose a category to see its generators, and where each leads &ndash; decentralised destruction by default, centralised control as a counter-reaction and, dashed, the third attractor, reached only by inverting them.' },
     'attractors-main': { section: 'view-trajectories', title: 'Attractor States: Trajectories', slug: 'attractor-states',
       desc: 'The <a href="../#attractor-states">attractor states</a> towards which the generative dynamics vector: the three trajectories from the world-system as it stands.' },
     'attractors-matrix-alt': { section: 'view-matrix', title: 'Attractor States: Matrix', slug: 'attractor-states-matrix', wideDesc: true,
@@ -533,92 +533,151 @@
 
   // ---- the bridges: the generative dynamics to the problem complex, and
   // to the attractor states (bridges-data.js) -----------------------------
-  // the six categories down the left; what they generate down the right,
-  // a line for each way one gives rise to the other. A category, or what it
-  // leads to, shows its lines; a line, how
-  function bridge(viewId, targets, links, opts) {
+  // the six categories down the left, one of them chosen at a time (the
+  // first to begin with); the chosen category's generators beside it, any
+  // sub-entries set in beneath their own; what they generate down the
+  // right, a line from each generator to each thing it gives rise to.
+  // A generator, or what it leads to, shows its lines; a line, how
+  function bridge(viewId, targets, catLinks, opts) {
     var view = document.getElementById(viewId);
-    if (!view || typeof bridgeCategories === 'undefined') return;
-    var LX = 175, RX = 1025, W = 290, H = 84, TOP = 104, PITCH = 112;
-    var cats = {}, ends = {};
-    bridgeCategories.forEach(function (c, i) { cats[c.id] = { c: c, y: TOP + i * PITCH }; });
-    var span = (bridgeCategories.length - 1) * PITCH;
-    targets.forEach(function (t, i) { ends[t.id] = { t: t, y: TOP + (targets.length === 1 ? span / 2 : i * span / (targets.length - 1)) }; });
-    var lines = links.map(function (l) {
-      return hcurveSvg(l.from + '--' + l.to, LX + W / 2, cats[l.from].y, RX - W / 2, ends[l.to].y,
-        plain(cats[l.from].c.label) + ' to ' + plain(ends[l.to].t.label), { dashed: l.dashed });
-    }).join('');
-    var heads = '<text class="dg-small" x="' + (LX - W / 2) + '" y="' + (TOP - H / 2 - 24) + '" font-size="13">Generative Dynamics</text>' +
-      '<text class="dg-small" x="' + (RX + W / 2) + '" y="' + (TOP - H / 2 - 24) + '" font-size="13" text-anchor="end">' + opts.heading + '</text>';
-    var boxes = bridgeCategories.map(function (c, i) {
-      return boxSvg(c.id, LX, cats[c.id].y, W, H, c.label, 21, 24).replace('aria-label', 'data-n="' + (i + 1) + '" aria-label');
-    }).join('') + targets.map(function (t) {
-      var b = boxSvg(t.id, RX, ends[t.id].y, W, opts.tall ? H + 20 : H, t.label, 21, 26);
-      // (its subtitle beneath its name, small)
-      if (t.sub) b = b.replace('</text></g>', '</text><text class="dg-small" x="' + RX + '" y="' + (ends[t.id].y + 24) + '" font-size="11.5" text-anchor="middle">' + esc(plain(t.sub)) + '</text></g>')
-        .replace(/(<text class="dg-label dg-serif"[^>]*y=")([\d.]+)/, function (m, a, y) { return a + (parseFloat(y) - 9); });
-      return b;
-    }).join('');
-    var root = svg(view.querySelector('.dg-figure'), '0 0 1200 ' + (TOP + span + H / 2 + 30), heads + '<g>' + lines + '</g><g>' + boxes + '</g>');
-    var out = panel(view);
-    function near(id) {
-      root.querySelectorAll('.dg-edge').forEach(function (e) {
-        var ab = e.getAttribute('data-id').split('--');
-        if (ab[0] === id || ab[1] === id) {
-          e.classList.add('is-near');
-          var other = root.querySelector('.dg-node[data-id="' + (ab[0] === id ? ab[1] : ab[0]) + '"]');
-          if (other) other.classList.add('is-near');
-        }
+    if (!view || typeof bridgeCategories === 'undefined' || typeof ctCategories === 'undefined') return;
+    var fig = view.querySelector('.dg-figure'), out = panel(view);
+    var AX = 125, AW = 210, AH = 62, BX = 500, BW = 270, BH = 74, CX = 1035, CW = 290, CH = 80;
+    var TOP = 100, SPAN = 500;
+    var gens = {};
+    ctCategories.forEach(function (c) { c.items.forEach(function (it) { gens[it.id] = it; }); });
+    var catItems = {};
+    bridgeCategories.forEach(function (c, i) { catItems[c.id] = ctCategories[i].items; });
+    var catOf = {};
+    bridgeCategories.forEach(function (c) { catOf[c.id] = c; });
+    var targetOf = {};
+    targets.forEach(function (t) { targetOf[t.id] = t; });
+    // (a generator's lines: one for each category line that names it)
+    function genLinks(catId) {
+      var seen = {}, res = [];
+      catLinks.filter(function (l) { return l.from === catId; }).forEach(function (l) {
+        l.gens.forEach(function (g) {
+          var k = g + '--' + l.to;
+          if (seen[k]) return;
+          seen[k] = true;
+          res.push({ gen: g, to: l.to, cat: l });
+        });
       });
+      return res;
     }
-    var choose = selectable(root, function (id, el) {
-      if (el.classList.contains('dg-node')) {
-        near(id);
-        if (cats[id]) {
-          var c = cats[id].c, mine = links.filter(function (l) { return l.from === id; });
-          out.innerHTML = '<p class="dg-eyebrow">Generative dynamics &middot; category</p><h2>' + c.label + '</h2><p>' + c.desc + '</p>' +
-            '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
-            list(mine.map(function (l) { return '<strong>' + ends[l.to].t.label + ':</strong> ' + l.how; }));
-        } else {
-          var t = ends[id].t, theirs = links.filter(function (l) { return l.to === id; });
-          out.innerHTML = '<p class="dg-eyebrow">' + (t.sub ? t.sub : opts.eyebrow) + '</p><h2>' + t.label + '</h2>' + (t.desc ? '<p>' + t.desc + '</p>' : '') +
-            '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.inHead + '</h3>' +
-            list(theirs.map(function (l) { return '<strong>' + cats[l.from].c.label + ':</strong> ' + l.how; }));
-        }
-        return;
+    var genLink = function (catLink, g) { return '<a href="https://maxramsahoye.github.io/civilisationtheory/#' + g + '" target="_blank" rel="noopener">' + gens[g].title + '</a>'; };
+    function draw(catId, pickId) {
+      var cy = {}, gy = {}, ty = {};
+      bridgeCategories.forEach(function (c, i) { cy[c.id] = TOP + i * SPAN / (bridgeCategories.length - 1); });
+      var items = catItems[catId], n = items.length, PITCH = Math.min(102, SPAN / Math.max(n - 1, 1));
+      items.forEach(function (it, i) { gy[it.id] = TOP + SPAN / 2 + (i - (n - 1) / 2) * PITCH; });
+      targets.forEach(function (t, i) { ty[t.id] = TOP + (targets.length === 1 ? SPAN / 2 : i * SPAN / (targets.length - 1)); });
+      var links = genLinks(catId);
+      var heads = ['Generative Dynamics', 'Generators', opts.heading].map(function (h, i) {
+        var x = [AX - AW / 2, BX - BW / 2, CX + CW / 2][i];
+        return '<text class="dg-small" x="' + x + '" y="' + (TOP - 64) + '" font-size="13"' + (i === 2 ? ' text-anchor="end"' : '') + '>' + h + '</text>';
+      }).join('');
+      // the chosen category joined to its generators
+      var x1 = AX + AW / 2, x2 = BX - BW / 2, xm = x1 + 30, br = '';
+      items.forEach(function (it) {
+        var sub = !!it.parent, xe = x2 + (sub ? 44 : 0);
+        br += '<path class="dg-bracket" d="M' + x1 + ',' + cy[catId] + ' H' + xm + ' V' + gy[it.id] + ' H' + (xe - 1) + '"/>';
+      });
+      var lines = links.map(function (l) {
+        var sub = !!gens[l.gen].parent;
+        return hcurveSvg(l.gen + '--' + l.to, BX + BW / 2 + (sub ? 0 : 0), gy[l.gen], CX - CW / 2, ty[l.to],
+          plain(gens[l.gen].title) + ' to ' + plain(targetOf[l.to].label), { dashed: l.cat.dashed });
+      }).join('');
+      var cats = bridgeCategories.map(function (c) {
+        return boxSvg('cat:' + c.id, AX, cy[c.id], AW, AH, c.label, 17, 22)
+          .replace('class="dg-node"', 'class="dg-node dg-cat' + (c.id === catId ? ' is-chosen' : '') + '"');
+      }).join('');
+      var mids = items.map(function (it) {
+        var sub = !!it.parent, w = sub ? BW - 44 : BW;
+        var b = boxSvg(it.id, BX + (sub ? 22 : 0), gy[it.id], w, Math.min(BH, PITCH - 14), it.title, 16, sub ? 26 : 30);
+        return sub ? b.replace('class="dg-node"', 'class="dg-node dg-sub"') : b;
+      }).join('');
+      var ends = targets.map(function (t) {
+        var b = boxSvg(t.id, CX, ty[t.id], CW, opts.tall ? CH + 14 : CH, t.label, 20, 26);
+        if (t.sub) b = b.replace('</text></g>', '</text><text class="dg-small" x="' + CX + '" y="' + (ty[t.id] + 23) + '" font-size="11.5" text-anchor="middle">' + esc(plain(t.sub)) + '</text></g>')
+          .replace(/(<text class="dg-label dg-serif"[^>]*y=")([\d.]+)/, function (m, a, y) { return a + (parseFloat(y) - 9); });
+        return b;
+      }).join('');
+      var root = svg(fig, '0 0 1200 ' + (TOP + SPAN + 60), heads + '<g>' + br + '</g><g>' + lines + '</g><g>' + cats + mids + ends + '</g>');
+      function near(id) {
+        root.querySelectorAll('.dg-edge').forEach(function (e) {
+          var ab = e.getAttribute('data-id').split('--');
+          if (ab[0] === id || ab[1] === id) {
+            e.classList.add('is-near');
+            var other = root.querySelector('.dg-node[data-id="' + (ab[0] === id ? ab[1] : ab[0]) + '"]');
+            if (other) other.classList.add('is-near');
+          }
+        });
       }
-      var ab = id.split('--'), l = links.filter(function (x) { return x.from === ab[0] && x.to === ab[1]; })[0];
-      out.innerHTML = '<p class="dg-eyebrow">' + (l.dashed ? opts.dashedEyebrow : opts.lineEyebrow) + '</p><h2>' + cats[l.from].c.label + ' → ' + ends[l.to].t.label + '</h2><p>' + l.how + '</p>' +
-        (l.gens && l.gens.length ? '<p class="dg-hint">Generators: ' + l.gens.map(function (g) {
-          return '<a href="https://maxramsahoye.github.io/civilisationtheory/#' + g[0] + '" target="_blank" rel="noopener">' + g[1] + '</a>';
-        }).join(', ') + '.</p>' : '');
-    });
-    choose(opts.start);
+      var cat = catOf[catId];
+      function catPanel() {
+        var mine = catLinks.filter(function (l) { return l.from === catId; });
+        out.innerHTML = '<p class="dg-eyebrow">Generative dynamics &middot; category</p><h2>' + cat.label + '</h2><p>' + cat.desc + '</p>' +
+          '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
+          list(mine.map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.how; })) +
+          '<p class="dg-hint">Select a generator, ' + opts.targetWord + ' or line; or another category.</p>';
+      }
+      var choose = selectable(root, function (id, el) {
+        if (id.indexOf('cat:') === 0) {
+          var next = id.slice(4);
+          if (next !== catId) { draw(next); return; }
+          root.querySelectorAll('.dg-edge').forEach(function (e) { e.classList.add('is-near'); });
+          catPanel();
+          return;
+        }
+        if (el.classList.contains('dg-node')) {
+          near(id);
+          if (gens[id]) {
+            var g = gens[id], mine = links.filter(function (l) { return l.gen === id; });
+            out.innerHTML = '<p class="dg-eyebrow">' + cat.label + (g.parent ? ' &middot; ' + gens[g.parent].title : '') + ' &middot; generator</p><h2>' + g.title + '</h2><p>' + g.desc + '</p>' +
+              '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
+              list(mine.map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.cat.how; })) +
+              '<p class="dg-hint">Its entry in <a href="https://maxramsahoye.github.io/civilisationtheory/#' + id + '" target="_blank" rel="noopener">The Civilisational Map</a>.</p>';
+          } else {
+            var t = targetOf[id], l = catLinks.filter(function (x) { return x.from === catId && x.to === id; })[0];
+            out.innerHTML = '<p class="dg-eyebrow">' + (t.sub || opts.eyebrow) + '</p><h2>' + t.label + '</h2>' + (t.desc ? '<p>' + t.desc + '</p>' : '') +
+              '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.inHead + ' &middot; ' + cat.label + '</h3>' +
+              (l ? '<p>' + l.how + '</p><p class="dg-hint">Through ' + l.gens.map(function (g) { return genLink(l, g); }).join(', ') + '.</p>' : '');
+          }
+          return;
+        }
+        var ab = id.split('--'), gl = links.filter(function (x) { return x.gen === ab[0] && x.to === ab[1]; })[0];
+        var others = gl.cat.gens.filter(function (g) { return g !== ab[0]; });
+        out.innerHTML = '<p class="dg-eyebrow">' + cat.label + ' &middot; ' + (gl.cat.dashed ? opts.dashedEyebrow : opts.lineEyebrow) + '</p><h2>' + gens[ab[0]].title + ' → ' + targetOf[ab[1]].label + '</h2><p>' + gl.cat.how + '</p>' +
+          (others.length ? '<p class="dg-hint">Together with ' + others.map(function (g) { return genLink(gl.cat, g); }).join(', ') + '.</p>' : '');
+      });
+      if (pickId) choose(pickId); else choose('cat:' + catId);
+    }
+    draw(bridgeCategories[0].id, opts.start);
   }
 
   function generativeProblems() {
-    // (every category to every domain, in the order of each)
     var ci = function (id) { return bridgeCategories.map(function (c) { return c.id; }).indexOf(id); };
     var di = function (id) { return bridgeDomains.map(function (d) { return d.id; }).indexOf(id); };
-    var links = bridgeProblems.map(function (b) { return { from: b[0], to: b[1], how: b[2], gens: b[3] }; })
+    var links = bridgeProblems.map(function (b) { return { from: b[0], to: b[1], how: b[2], gens: b[3].map(function (g) { return g[0]; }) }; })
       .sort(function (a, b) { return ci(a.from) - ci(b.from) || di(a.to) - di(b.to); });
     bridge('view-gd-pc', bridgeDomains, links, {
       heading: 'Problem Complex', eyebrow: 'Domain of the problem complex', outHead: 'The problems it generates', inHead: 'What generates it',
-      lineEyebrow: 'How a category of generators produces a domain of crises', start: 'game--geopolitical' });
+      targetWord: 'domain', lineEyebrow: 'how a generator produces a domain of crises', start: 'multipolar-trap--geopolitical' });
   }
 
   function generativeAttractors() {
     var links = [];
     bridgeCategories.forEach(function (c) {
-      var a = bridgeAttractions[c.id];
-      links.push({ from: c.id, to: 'destruction', how: a.destruction });
-      links.push({ from: c.id, to: 'alignment', how: a.alignment, dashed: true });
-      links.push({ from: c.id, to: 'control', how: a.control });
+      var a = bridgeAttractions[c.id], g = bridgeAttractionGens[c.id];
+      links.push({ from: c.id, to: 'destruction', how: a.destruction, gens: g.destruction });
+      links.push({ from: c.id, to: 'alignment', how: a.alignment, gens: g.alignment, dashed: true });
+      links.push({ from: c.id, to: 'control', how: a.control, gens: g.control });
     });
     bridge('view-gd-as', bridgeAttractors, links, {
       heading: 'Attractor States', tall: true, outHead: 'Where it leads', inHead: 'How the generative dynamics lead here',
-      lineEyebrow: 'How a category of generators drives towards an attractor',
-      dashedEyebrow: 'The generators inverted: towards the third attractor', start: 'game--destruction' });
+      targetWord: 'attractor', lineEyebrow: 'how a generator drives towards an attractor',
+      dashedEyebrow: 'the generator inverted: towards the third attractor', start: 'multipolar-trap--destruction' });
   }
 
   // ---- III. the attractor states ----------------------------------------

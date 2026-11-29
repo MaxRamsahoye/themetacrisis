@@ -69,7 +69,7 @@ HEAD = '''<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="{b}assets/site.css?v=dg3" rel="stylesheet">
-  <link href="{b}assets/diagrams.css?v=dg26" rel="stylesheet">
+  <link href="{b}assets/diagrams.css?v=dg27" rel="stylesheet">
   <style>
     .site-footer {{ display: none !important; }}
     html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {{
@@ -105,8 +105,8 @@ FOOT = '''  </main>
   <script src="{b}assets/diagrams-data.js?v=dg3"></script>
   <script src="{b}assets/categories-data.js?v=cat3"></script>
   <script src="{b}assets/domains-data.js?v=dom1"></script>
-  <script src="{b}assets/bridges-data.js?v=br2"></script>
-  <script src="{b}assets/diagrams.js?v=dg26"></script>
+  <script src="{b}assets/bridges-data.js?v=br3"></script>
+  <script src="{b}assets/diagrams.js?v=dg28"></script>
   <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
   <script src="{b}assets/tools.js?v=nav4" data-hide-until=".diagram-top"></script>
 </body>
@@ -225,8 +225,8 @@ page = (HEAD.format(b=b, title='Diagrams \u2014 The Metacrisis', site=SITE, url=
                 inner='      <div class="dg-subtabs" role="group" aria-label="Verticals"></div>\n      <p class="dg-hint"></p>\n'
                       '      <figure class="dg-figure dg-wide"></figure>\n').replace('      <p class="dg-hint"></p>\n      <div class="dg-subtabs"', '      <div class="dg-subtabs"', 1) +
         section('view-categories', 'Select a generator.', wide=True, label='Generative Dynamics: Categories') +
-        section('view-gd-pc', 'Select a category, a domain, or a line to see how one gives rise to the other.', wide=True, label='Generative Dynamics to Problem Complex') +
-        section('view-gd-as', 'Select a category, an attractor, or a line to see how one drives towards the other.', wide=True, label='Generative Dynamics to Attractor States') +
+        section('view-gd-pc', 'Select a category to see its generators; then a generator, a domain or a line.', wide=True, label='Generative Dynamics to Problem Complex') +
+        section('view-gd-as', 'Select a category to see its generators; then a generator, an attractor or a line.', wide=True, label='Generative Dynamics to Attractor States') +
                 section('view-trajectories', 'Select a trajectory, or the world-system it starts from.', label='Attractor States: Trajectories') +
         section('view-matrix', 'Rows: whether multipolar competition is resolved. Columns: whether control is concentrated.', inner=MATRIX, label='Attractor States: Matrix') +
         section('view-interconnections', 'Select a line to see how one attractor drives the other.', label='Attractor States: Interconnections') +

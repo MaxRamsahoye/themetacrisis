@@ -581,6 +581,9 @@ html.embed body {
 .dg-edge.dg-dashed .dg-stroke { stroke-dasharray: 6 6; }
 .dg-edge.is-near .dg-arrowhead { fill: color-mix(in srgb, var(--dg-accent) 55%, var(--canvas-bg)); }
 .dg-node.is-near .dg-box { stroke: color-mix(in srgb, var(--dg-accent) 55%, var(--canvas-bg)); }
+/* (the chosen category: in the accent, while one of its own is selected) */
+.dg-node.dg-cat.is-chosen .dg-box { fill: var(--dg-accent-tint); stroke: var(--dg-accent); stroke-width: 1.75; }
+.dg-node.dg-cat.is-chosen text.dg-label { fill: var(--dg-accent); }
 
 /* (in the article, the attractors' trajectories at 1000px (1.15 times their earlier 870px), reaching past
    the text column while the window has room) */

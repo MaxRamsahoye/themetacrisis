@@ -30,9 +30,9 @@ var bridgeDomains = [
 // [category, domain, how, generators: [Civilisational Map id, name]]
 var bridgeProblems = [
   ['game', 'geopolitical', 'The multipolar trap among states: each arms because the others do, so security competition escalates into arms races and great-power conflict that no state can leave on its own.',
-    [['multipolar-trap', 'Multipolar Trap'], ['arms-race', 'Arms Race']]],
+    [['multipolar-trap', 'Multipolar Trap'], ['arms-race', 'Arms Race'], ['instrumental-convergence-and-strategy-stealing', 'Instrumental Convergence &amp; Strategy Stealing']]],
   ['game', 'technological', 'The race to deploy: firms and states release powerful technologies &ndash; artificial intelligence above all &ndash; before they are understood or governed, because restraint means losing ground to the rest.',
-    [['multipolar-trap', 'Multipolar Trap'], ['arms-race', 'Arms Race']]],
+    [['multipolar-trap', 'Multipolar Trap'], ['arms-race', 'Arms Race'], ['instrumental-convergence-and-strategy-stealing', 'Instrumental Convergence &amp; Strategy Stealing']]],
   ['game', 'ecological', 'The tragedy of the commons at planetary scale: each actor gains fully from drawing down the atmosphere, oceans and soils, while bearing only a fraction of the cost.',
     [['tragedy-of-the-commons', 'Tragedy of the Commons']]],
   ['systems', 'ecological', 'Optimising for narrow metrics &ndash; GDP, profit, yield &ndash; turns everything they leave out into negative externalities, borne above all by the living world.',
@@ -60,11 +60,11 @@ var bridgeProblems = [
   ['epistemic', 'geopolitical', 'Humanity divided into sovereign states under no authority above them, and into separate cultures and ideologies: every global problem becomes a coordination problem between rivals.',
     [['structural-and-superstructural-separation', 'Structural &amp; Superstructural Separation']]],
   ['mythic', 'technological', 'The wisdom gap: power amplified by exponential technology outruns the moral, structural and epistemic capacities needed to use it well.',
-    [['the-wisdom-gap', 'The Wisdom Gap(s)']]],
+    [['the-wisdom-gap', 'The Wisdom Gap(s)'], ['structural-wisdom-gap', 'Structural Wisdom Gap']]],
   ['mythic', 'geopolitical', 'Moloch: the impersonal force by which competition between nations sacrifices every value that does not contribute to winning &ndash; a harm no one needs to intend.',
-    [['moloch', 'Moloch: God of Evolutionary Game-Theory']]],
+    [['moloch', 'Moloch: God of Evolutionary Game-Theory'], ['structural-wisdom-gap', 'Structural Wisdom Gap']]],
   ['mythic', 'cultural-domain', 'Without a story adequate to its situation, a civilisation cannot orient itself: the wisdom gap is also a gap in meaning, and Moloch the figure through which its traps can at least be seen.',
-    [['the-wisdom-gap', 'The Wisdom Gap(s)'], ['moloch', 'Moloch: God of Evolutionary Game-Theory']]],
+    [['the-wisdom-gap', 'The Wisdom Gap(s)'], ['moloch', 'Moloch: God of Evolutionary Game-Theory'], ['epistemic-wisdom-gap', 'Epistemic Wisdom Gap']]],
   ['game', 'cultural-domain', 'The race for attention: media, platforms and political factions compete to capture minds, and whoever refrains from outrage and polarisation loses the audience &ndash; degrading the shared information ecology.',
     [['multipolar-trap', 'Multipolar Trap']]],
   ['game', 'macroeconomic', 'Races to the bottom: states compete for capital with lower taxes, standards and oversight, and firms race for market share, building a fragility that no one can afford to be the first to stop.',
@@ -96,11 +96,11 @@ var bridgeProblems = [
   ['epistemic', 'bio-psycho-social', 'Medicine and policy that treat symptoms one at a time, and minds as separable from bodies, communities and environments, leave the shared causes of ill health untouched.',
     [['isolated-problem-solving', 'Isolated Problem-Solving'], ['reductionist-world-modelling', 'Reductionist World-Modelling']]],
   ['mythic', 'ecological', 'The wisdom gap towards the living world: the power to transform the biosphere, without the wisdom to know what should not be done.',
-    [['the-wisdom-gap', 'The Wisdom Gap(s)']]],
+    [['the-wisdom-gap', 'The Wisdom Gap(s)'], ['moral-wisdom-gap', 'Moral Wisdom Gap']]],
   ['mythic', 'macroeconomic', 'Moloch in the market: competition sacrificing every value that does not contribute to profit, so that no firm can afford to do right on its own.',
     [['moloch', 'Moloch: God of Evolutionary Game-Theory']]],
   ['mythic', 'bio-psycho-social', 'Without a story of meaning and belonging, people turn to consumption, distraction and despair: the wisdom gap lived as a crisis of the inner life.',
-    [['the-wisdom-gap', 'The Wisdom Gap(s)']]]
+    [['the-wisdom-gap', 'The Wisdom Gap(s)'], ['moral-wisdom-gap', 'Moral Wisdom Gap']]]
 ];
 
 var bridgeAttractors = [
@@ -139,4 +139,26 @@ var bridgeAttractions = {
     destruction: 'Power without the wisdom to use it ends in catastrophe; Moloch, unopposed, sacrifices everything to winning.',
     control: 'The second attractor answers the wisdom gap with control rather than wisdom: power contained rather than made wise.',
     alignment: 'Closing the wisdom gap: a wisdom, and a story, adequate to the power &ndash; the third attractor as the end of Moloch.' }
+};
+
+// which generators drive each category towards each attractor
+var bridgeAttractionGens = {
+  game: { destruction: ['multipolar-trap', 'arms-race', 'tragedy-of-the-commons', 'zero-sum-game'],
+          control: ['multipolar-trap', 'zero-sum-game', 'instrumental-convergence-and-strategy-stealing'],
+          alignment: ['multipolar-trap', 'tragedy-of-the-commons'] },
+  systems: { destruction: ['narrow-metric-optimisation', 'exponential-technological-acceleration', 'life-blind-search-processes'],
+             control: ['positive-feedback-loops-and-power-asymmetries', 'exponential-technological-acceleration'],
+             alignment: ['narrow-metric-optimisation', 'positive-feedback-loops-and-power-asymmetries', 'life-blind-search-processes'] },
+  economic: { destruction: ['embedded-growth-obligations', 'abstraction-extraction-accumulation-cycle', 'perverse-incentive-structures'],
+              control: ['capital-as-universal-unit-of-optionality', 'abstraction-extraction-accumulation-cycle'],
+              alignment: ['perverse-incentive-structures', 'goodharts-law', 'capital-as-universal-unit-of-optionality'] },
+  cultural: { destruction: ['scarcity-rivalry-orientation', 'psychopathic-selection-hypothesis'],
+              control: ['collective-psychological-alienation', 'psychopathic-selection-hypothesis'],
+              alignment: ['left-hemispheric-conditioning', 'modernist-cultural-paradigm', 'scarcity-rivalry-orientation'] },
+  epistemic: { destruction: ['isolated-problem-solving', 'structural-and-superstructural-separation'],
+               control: ['reductionist-world-modelling', 'structural-and-superstructural-separation'],
+               alignment: ['reductionist-world-modelling', 'isolated-problem-solving', 'structural-and-superstructural-separation'] },
+  mythic: { destruction: ['the-wisdom-gap', 'moloch'],
+            control: ['the-wisdom-gap', 'structural-wisdom-gap'],
+            alignment: ['moral-wisdom-gap', 'structural-wisdom-gap', 'epistemic-wisdom-gap', 'moloch'] }
 };
