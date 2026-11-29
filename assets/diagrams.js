@@ -627,18 +627,19 @@
         root.querySelectorAll('.is-on').forEach(function (n) { n.classList.remove('is-on'); });
         var ids = picks.length ? picks : d.parts.map(function (pt, i) { return 'part-' + i; });
         ids.forEach(on);
-        if (!picks.length) {
-          out.innerHTML = '<p class="dg-eyebrow">' + d.cat + ' &middot; metastructure</p><h2>' + d.title + '</h2><p>' + d.desc + '</p>' +
-            (d.quote ? '<blockquote class="dg-quote"><p>' + d.quote + '</p><p class="dg-quote-source">' + d.source + '</p></blockquote>' : '') +
-            '<h3 class="dg-eyebrow" style="margin-top:22px">Decomposed</h3>' +
-            list(d.parts.map(function (pt) { return '<strong>' + pt.name + '</strong> (' + pt.structure + '): ' + pt.text; })) +
-            sourceNote(d);
-          return;
-        }
-        out.innerHTML = picks.map(function (partId) {
-          var pt = d.parts[+partId.split('-')[1]];
-          return '<div class="dg-block"><p class="dg-eyebrow">' + pt.structure + ' &middot; ' + pt.name + '</p><h2>' + d.title + ': ' + pt.name + '</h2><p>' + pt.text + '</p></div>';
-        }).join('') + sourceNote(d) + '<p class="dg-hint">Select any combination of scales and structures; select one again to remove it, or the dynamic for all of them.</p>';
+        // (the decomposition as a table, after the Matrices of
+        // complexemergencemodel.systems: a row for each scale of agency and
+        // structure; with picks, their rows alone, in the order of the model)
+        var rows = d.parts.map(function (pt, i) { return { pt: pt, id: 'part-' + i }; })
+          .filter(function (r) { return !picks.length || picks.indexOf(r.id) >= 0; });
+        var table = '<div class="mx-scroll"><table class="mx-table"><thead><tr><th scope="col">Structure</th><th scope="col">' + d.title + '</th></tr></thead><tbody>' +
+          rows.map(function (r) { return '<tr><th scope="row">' + r.pt.structure + ' <span>' + r.pt.name + '</span></th><td>' + r.pt.text + '</td></tr>'; }).join('') +
+          '</tbody></table></div>';
+        out.innerHTML = '<p class="dg-eyebrow">' + d.cat + ' &middot; metastructure</p><h2>' + d.title + '</h2><p>' + d.desc + '</p>' +
+          (d.quote ? '<blockquote class="dg-quote"><p>' + d.quote + '</p><p class="dg-quote-source">' + d.source + '</p></blockquote>' : '') +
+          '<h3 class="dg-eyebrow" style="margin-top:28px">Decomposed' + (picks.length ? ' &middot; ' + picks.length + ' of ' + d.parts.length : '') + '</h3>' +
+          table + sourceNote(d) +
+          (picks.length ? '<p class="dg-hint">Select any combination of scales and structures; select one again to remove it, or the generator for all of them.</p>' : '');
       }
       function pickEl(el) {
         var id = el.getAttribute('data-id');
