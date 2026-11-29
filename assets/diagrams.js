@@ -152,26 +152,37 @@
       desc: 'How the attractors drive one another: the fear of catastrophe legitimating control, control provoking fragmentation, and each standing in the way of alignment.' }
   };
 
+  // (the Dynamics page: the generative dynamics' two bridges, as views of
+  // their own, with the same menu, title and description)
+  var DYN_VIEWS = {
+    'dynamics-pc': { section: 'view-gd-pc', title: 'Generative Dynamics → Problem Complex', slug: 'problem-complex', wideDesc: true,
+      desc: 'How the <a href="../#generative-dynamics">generative dynamics</a> (re)produce the <a href="../#problem-complex">problem complex</a>: each category of generators, and each generator, linked to the crises it gives rise to across the six domains.' },
+    'dynamics-as': { section: 'view-gd-as', title: 'Generative Dynamics → Attractor States', slug: 'attractor-states', wideDesc: true,
+      desc: 'How the <a href="../#generative-dynamics">generative dynamics</a> vector towards the <a href="../#attractor-states">attractor states</a>: decentralised destruction by default, centralised control as a counter-reaction and, dashed, the third attractor, reached only by inverting them.' }
+  };
+
   function views() {
     var body = document.body;
+    var dyn = body.classList.contains('dynamics-page');
+    var VW = dyn ? DYN_VIEWS : VIEWS, HOME = dyn ? 'dynamics-pc' : 'overview-main', NAME = dyn ? 'Dynamics' : 'Diagrams';
     var titleLink = document.querySelector('.diagram-top .page-title a');
     var desc = document.querySelector('.diagram-desc');
     var buttons = Array.prototype.slice.call(document.querySelectorAll('.view-tabs [data-show]'));
     var overview = document.querySelector('.overview-view');
-    var show = 'overview-main';
+    var show = HOME;
 
     function render(push) {
-      var v = VIEWS[show];
+      var v = VW[show];
       body.setAttribute('data-show', show);
       // a short title: its description keeps the full text width
       body.classList.toggle('desc-wide', !!v.wideDesc);
       buttons.forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-show') === show ? 'true' : 'false'); });
-      overview.hidden = show !== 'overview-main';
-      Object.keys(VIEWS).forEach(function (k) {
-        if (VIEWS[k].section) document.getElementById(VIEWS[k].section).hidden = k !== show;
+      if (overview) overview.hidden = show !== 'overview-main';
+      Object.keys(VW).forEach(function (k) {
+        if (VW[k].section) document.getElementById(VW[k].section).hidden = k !== show;
       });
       titleLink.textContent = v.title;
-      document.title = (show === 'overview-main' ? 'Diagrams' : v.title + ' — Diagrams') + ' — The Metacrisis';
+      document.title = (show === 'overview-main' ? NAME : v.title + ' — ' + NAME) + ' — The Metacrisis';
       desc.innerHTML = v.desc;
       if (push) try { history.replaceState(null, '', v.slug ? '#' + v.slug : location.pathname); } catch (e) {}
       fitDesc();
@@ -190,7 +201,7 @@
     // longest line, however the title wraps
     function fitDesc() {
       desc.style.minWidth = '';
-      if (show === 'overview-main' || VIEWS[show].wideDesc) return;
+      if (show === 'overview-main' || VW[show].wideDesc) return;
       var left = titleLink.getBoundingClientRect().left, right = left;
       Array.prototype.forEach.call(titleLink.getClientRects(), function (r) { right = Math.max(right, r.right); });
       desc.style.minWidth = Math.round(right - left) + 'px';
@@ -199,15 +210,16 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDesc);
 
     function fromAddress() {
-      show = 'overview-main';
+      show = HOME;
+      if (dyn) { Object.keys(VW).forEach(function (k) { if (location.hash === '#' + VW[k].slug) show = k; }); return; }
       // (the Categories' earlier addresses open it, now the main view)
       // (Decomposed, once a view here, now pages of its own)
       if (location.hash === '#generative-dynamics-decomposed') { location.replace('../decomposed/'); return; }
       // (and the generative dynamics' bridges, now Dynamics)
-      var moved = { '#generative-dynamics-problem-complex': '../dynamics/problem-complex/', '#generative-dynamics-attractor-states': '../dynamics/attractor-states/' };
+      var moved = { '#generative-dynamics-problem-complex': '../dynamics/#problem-complex', '#generative-dynamics-attractor-states': '../dynamics/#attractor-states' };
       if (moved[location.hash]) { location.replace(moved[location.hash]); return; }
       var hash = /^#generative-dynamics-(registers|categories)$/.test(location.hash) ? '#generative-dynamics' : location.hash;
-      Object.keys(VIEWS).forEach(function (k) { if (VIEWS[k].slug && hash === '#' + VIEWS[k].slug) show = k; });
+      Object.keys(VW).forEach(function (k) { if (VW[k].slug && hash === '#' + VW[k].slug) show = k; });
     }
 
     buttons.forEach(function (b) {
@@ -218,9 +230,9 @@
     });
     // the title goes back to All Diagrams
     titleLink.addEventListener('click', function (e) {
-      if (show === 'overview-main') return;
+      if (show === HOME) return;
       e.preventDefault();
-      show = 'overview-main';
+      show = HOME;
       render(true);
     });
     window.addEventListener('hashchange', function () { fromAddress(); render(false); });
@@ -938,7 +950,11 @@
   // ---- the page ---------------------------------------------------------
 
   // (the Decomposed and Dynamics pages draw only their own diagram)
-  if (!document.getElementById('view-network')) { generativeDecomposed(); generativeProblems(); generativeAttractors(); return; }
+  if (!document.getElementById('view-network')) {
+    generativeDecomposed(); generativeProblems(); generativeAttractors();
+    if (document.body.classList.contains('dynamics-page')) views();
+    return;
+  }
   problemComplex();
   problemDomains();
   generativeChains(); generativeVerticals(); generativeCategories();
