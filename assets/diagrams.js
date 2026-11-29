@@ -740,7 +740,7 @@
       targets.forEach(function (t, i) { ty[t.id] = TOP + (targets.length === 1 ? SPAN / 2 : i * SPAN / (targets.length - 1)); });
       var links = [];
       cats.forEach(function (c) { links = links.concat(genLinks(c)); });
-      var heads = ['Generative Dynamics', 'Generators', opts.heading].map(function (h, i) {
+      var heads = ['Categories', 'Generators', opts.heading].map(function (h, i) {
         var x = [AX - AW / 2, BX - BW / 2, CX + CW / 2][i];
         return '<text class="dg-small" x="' + x + '" y="' + (TOP - 64) + '" font-size="13"' + (i === 2 ? ' text-anchor="end"' : '') + '>' + h + '</text>';
       }).join('');
@@ -831,17 +831,28 @@
       // complexemergencemodel.systems - a row for each category, a column
       // for each of what they lead to; the chosen row and column marked)
       if (opts.table) {
+        // (a row for each generator, grouped by category: where the text is
+        // the category's, one cell across its generators; where a generator
+        // has its own - its inverse - a cell of its own)
+        var own = function (t) { return opts.perGen && opts.perGen[t.id]; };
         html += '<h3 class="dg-eyebrow" style="margin-top:44px">' + opts.table + '</h3>' +
-          '<div class="mx-scroll"><table class="mx-table mx-matrix"><thead><tr><th scope="col">Category</th>' +
+          '<div class="mx-scroll"><table class="mx-table mx-matrix"><thead><tr><th scope="col">Generator</th>' +
           targets.map(function (t) { return '<th scope="col"' + (t.id === T ? ' class="is-hl"' : '') + '>' + t.label + (t.sub ? '<span>' + t.sub + '</span>' : '') + '</th>'; }).join('') +
           '</tr></thead><tbody>' +
           bridgeCategories.map(function (c) {
-            var row = c.id === state.cat;
-            return '<tr' + (row ? ' class="is-hl"' : '') + '><th scope="row">' + c.label + '</th>' +
-              targets.map(function (t) {
-                var l = catLinks.filter(function (x) { return x.from === c.id && x.to === t.id; })[0];
-                return '<td' + (t.id === T ? ' class="is-hl"' : '') + '>' + (l ? l.how + '<span class="mx-through">Through ' + l.gens.map(function (g) { return gens[g].title; }).join(', ') + '</span>' : '') + '</td>';
-              }).join('') + '</tr>';
+            var its = catItems[c.id], inCat = c.id === state.cat;
+            return its.map(function (it, j) {
+              var hl = inCat && (!G || G === it.id);
+              return '<tr class="' + (j === 0 ? 'mx-group' : '') + (hl ? ' is-hl' : '') + '"><th scope="row">' +
+                (j === 0 ? '<small>' + c.label + '</small>' : '') + it.title + '</th>' +
+                targets.map(function (t) {
+                  var cls = t.id === T ? ' class="is-hl"' : '';
+                  if (own(t) && own(t)[it.id]) return '<td' + cls + '>' + own(t)[it.id] + '</td>';
+                  if (j > 0) return '';
+                  var l = catLinks.filter(function (x) { return x.from === c.id && x.to === t.id; })[0];
+                  return '<td rowspan="' + its.length + '"' + cls + '>' + (l ? l.how + '<span class="mx-through">Through ' + l.gens.map(function (g) { return gens[g].title; }).join(', ') + '</span>' : '') + '</td>';
+                }).join('') + '</tr>';
+            }).join('');
           }).join('') + '</tbody></table></div>';
       }
       out.innerHTML = html +
@@ -920,7 +931,7 @@
     bridge('view-gd-as', bridgeAttractors, links, {
       heading: 'Attractor States', tall: true, outHead: 'Where it leads', inHead: 'How the generative dynamics lead here',
       targetWord: 'attractor', lineEyebrow: 'how a generator drives towards an attractor',
-      dashedEyebrow: 'the generator inverted: towards the third attractor', table: 'The categories and the attractors',
+      dashedEyebrow: 'the generator inverted: towards the third attractor', table: 'The generative dynamics and the attractors',
       perGen: { alignment: typeof bridgeInversions !== 'undefined' ? bridgeInversions : {} } });
   }
 

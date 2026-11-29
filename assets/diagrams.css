@@ -747,13 +747,18 @@ html[data-theme="dark"] .dg-panel .mx-table {
 
 /* (a matrix: the first column narrower, the rest shared; the chosen row and
    column on a tint of the accent; the generators beneath each cell, small) */
-.dg-panel .mx-matrix tbody th { width: 16%; }
+.dg-panel .mx-matrix tbody th { width: 20%; }
+.dg-panel .mx-matrix tbody th small { display: block; margin-bottom: 6px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dg-accent); }
+/* (each category's generators a group, a heavier rule above it) */
+.dg-panel .mx-matrix tr.mx-group > * { border-top: 2px solid color-mix(in srgb, currentColor 28%, transparent); }
+.dg-panel .mx-matrix tbody tr:first-child > * { border-top: none; }
+.dg-panel .mx-matrix td[rowspan] { vertical-align: top; }
 .dg-panel .mx-matrix thead th span { display: block; margin-top: 4px; font-weight: 400; letter-spacing: 0.06em; color: var(--muted); font-size: 10.5px; }
 .dg-panel .mx-matrix td { font-size: 0.92em; }
 .dg-panel .mx-matrix .mx-through { display: block; margin-top: 10px; font-family: 'IBM Plex Sans', sans-serif; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
 .dg-panel .mx-matrix tr.is-hl > td, .dg-panel .mx-matrix td.is-hl { background: color-mix(in srgb, var(--dg-accent) 6%, var(--canvas-bg)); }
 .dg-panel .mx-matrix tr.is-hl > td.is-hl { background: color-mix(in srgb, var(--dg-accent) 12%, var(--canvas-bg)); }
-.dg-panel .mx-matrix tr.is-hl > th { color: var(--dg-accent); }
+.dg-panel .mx-matrix tr.is-hl > th { color: var(--dg-accent); background: color-mix(in srgb, var(--dg-accent) 12%, var(--canvas-bg)); }
 .dg-panel .mx-matrix thead th.is-hl { color: var(--dg-accent); }
 
 /* (a quotation in the panel beneath a diagram) */
