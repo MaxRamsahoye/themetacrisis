@@ -125,6 +125,9 @@ body.diagram-page {
   min-height: 160px;
 }
 
+/* (on Dynamics, wider: its entries list the lines of several cards) */
+.dynamics-page .dg-panel { max-width: 960px; }
+
 /* (a panel in two columns - an interaction's two directions - wider, so
    that each column has room) */
 .dg-panel:has(.dg-pair) {
