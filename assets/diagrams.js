@@ -721,22 +721,15 @@
       return res;
     }
     var genLink = function (g) { return '<a href="https://maxramsahoye.github.io/civilisationtheory/#' + g + '" target="_blank" rel="noopener">' + gens[g].title + '</a>'; };
-    // the selection: any combination of categories (at least one, whose
-    // generators are shown), generators, what they lead to, and lines;
-    // each click adds or removes one
-    // (to begin with: the top card of each column)
-    var state = { cats: [bridgeCategories[0].id], picks: [catItems[bridgeCategories[0].id][0].id, targets[0].id] };
+    // the selection: one card in each column at most. A category shows its
+    // generators, all of them selected; a generator narrows to itself; a
+    // domain or attractor selects every generator leading to it; a
+    // generator and what it leads to, the line between them. To begin with:
+    // the top card of each column
+    var state = { cat: bridgeCategories[0].id, gen: catItems[bridgeCategories[0].id][0].id, to: targets[0].id };
     var has = function (arr, x) { return arr.indexOf(x) >= 0; };
-    function toggle(arr, x) { var i = arr.indexOf(x); if (i >= 0) arr.splice(i, 1); else arr.push(x); }
     function draw() {
-      var cats = bridgeCategories.map(function (c) { return c.id; }).filter(function (id) { return has(state.cats, id); });
-      var items = [];
-      cats.forEach(function (c) { items = items.concat(catItems[c]); });
-      // (anything no longer shown leaves the selection)
-      state.picks = state.picks.filter(function (k) {
-        var g = k.split('--')[0];
-        return gens[g] ? has(cats, catOfGen[g]) : true;
-      });
+      var cats = [state.cat], items = catItems[state.cat];
       var n = items.length, SPAN = Math.max(MIN_SPAN, (n - 1) * GP), PITCH = n > 1 ? Math.min(102, SPAN / (n - 1)) : 0;
       var cy = {}, gy = {}, ty = {};
       bridgeCategories.forEach(function (c, i) { cy[c.id] = TOP + i * SPAN / (bridgeCategories.length - 1); });
@@ -780,94 +773,64 @@
       var root = svg(fig, '0 0 1200 ' + (TOP + SPAN + 60), heads + '<g>' + br + '</g><g>' + lines + '</g><g>' + catCards + mids + ends + '</g>');
       var node = function (id) { return root.querySelector('.dg-node[data-id="' + id + '"]'); };
       var add = function (el, cls) { if (el) el.classList.add(cls); };
-      // what is lit. The picks, filled in the accent; what they are joined
-      // to, outlined in it; the rest faded back. Picks in both outer columns
-      // narrow to the lines that join them (where none do, each shows its
-      // own); picks in one column show all their lines; picked lines always
-      // show. Nothing picked: the chosen categories in full
-      var picks = state.picks;
-      var G = picks.filter(function (k) { return gens[k]; }), T = picks.filter(function (k) { return targetOf[k]; });
-      var L = picks.filter(function (k) { return k.indexOf('--') >= 0; });
-      var both = G.length && T.length && links.some(function (l) { return has(G, l.gen) && has(T, l.to); });
-      var lit = links.filter(function (l) {
-        var id = l.gen + '--' + l.to;
-        if (!picks.length) return true;
-        if (has(L, id)) return true;
-        return both ? has(G, l.gen) && has(T, l.to) : has(G, l.gen) || has(T, l.to);
-      });
-      root.classList.toggle('dg-focus', picks.length > 0);
+      // what is lit: the chosen generator (or, with none, every generator
+      // of the category) filled in the accent, and the chosen domain or
+      // attractor; the lines between them; what they lead to, outlined;
+      // the rest faded back
+      var G = state.gen, T = state.to;
+      var lit = links.filter(function (l) { return (!G || l.gen === G) && (!T || l.to === T); });
+      root.classList.toggle('dg-focus', !!(G || T));
+      add(node('cat:' + state.cat), 'is-on');
+      items.forEach(function (it) { if (!G || it.id === G) add(node(it.id), 'is-on'); });
       lit.forEach(function (l) {
-        var id = l.gen + '--' + l.to;
-        add(root.querySelector('.dg-edge[data-id="' + id + '"]'), 'is-on');
-        add(node(l.gen), 'is-near'); add(node(l.to), 'is-near');
+        add(root.querySelector('.dg-edge[data-id="' + l.gen + '--' + l.to + '"]'), 'is-on');
+        if (l.to !== T) add(node(l.to), 'is-near');
       });
-      if (!picks.length) cats.forEach(function (c) { add(node('cat:' + c), 'is-on'); catItems[c].forEach(function (it) { add(node(it.id), 'is-near'); }); });
-      picks.forEach(function (k) {
-        var n = k.indexOf('--') < 0 ? node(k) : root.querySelector('.dg-edge[data-id="' + k + '"]');
-        if (n) { n.classList.remove('is-near'); n.classList.add('is-on', 'is-picked'); }
-      });
+      if (T) add(node(T), 'is-on');
+      if (G) add(node(G), 'is-picked');
+      if (T) add(node(T), 'is-picked');
+      if (G && T) add(root.querySelector('.dg-edge[data-id="' + G + '--' + T + '"]'), 'is-picked');
       root.querySelectorAll('.dg-bracket').forEach(function (b) {
         var g = node(b.getAttribute('data-gen'));
-        b.classList.toggle('is-on', !!(g && (g.classList.contains('is-on') || g.classList.contains('is-near'))));
+        b.classList.toggle('is-on', !!(g && g.classList.contains('is-on')));
       });
-      // the panel
-      var blocks = [];
+      // the panel: the line, the generator, the domain or attractor, or the
+      // category, whichever is the narrowest choice
       var through = function (l) {
         return l.direct ? '' : ' <span class="dg-through">As one of the ' + plain(catOf[l.cat.from].label) + ' generators; principally through ' + l.cat.gens.map(genLink).join(', ') + '.</span>';
       };
-      var lineItem = function (l) {
-        return '<strong>' + gens[l.gen].title + ' → ' + targetOf[l.to].label + ':</strong> ' + l.cat.how + through(l);
-      };
-      if (!picks.length) {
-        cats.forEach(function (c) {
-          var cat = catOf[c], mine = catLinks.filter(function (l) { return l.from === c; });
-          blocks.push('<p class="dg-eyebrow">Generative dynamics &middot; category</p><h2>' + cat.label + '</h2><p>' + cat.desc + '</p>' +
-            '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
-            list(mine.map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.how; })));
-        });
-      } else if (G.length && T.length) {
-        // (generators and what they lead to: the lines between them)
-        var names = function (ks, f) { return ks.map(f).join(', '); };
-        var joined = links.filter(function (l) { return has(G, l.gen) && has(T, l.to); });
-        blocks.push('<p class="dg-eyebrow">Between the selected generators and ' + opts.targetWord + 's</p>' +
-          '<h2>' + names(G, function (k) { return gens[k].title; }) + ' → ' + names(T, function (k) { return targetOf[k].label; }) + '</h2>' +
-          (joined.length ? list(joined.map(lineItem))
-            : '<p>No line joins them: none of these generators leads directly to ' + (T.length > 1 ? 'these ' + opts.targetWord + 's' : 'this ' + opts.targetWord) + '. Each is shown with its own lines.</p>'));
+      var cat = catOf[state.cat], html = '';
+      if (G && T) {
+        var gl = lit[0], others = gl.cat.gens.filter(function (g) { return g !== G; });
+        html = '<p class="dg-eyebrow">' + cat.label + ' &middot; ' + (gl.cat.dashed ? opts.dashedEyebrow : opts.lineEyebrow) + '</p><h2>' + gens[G].title + ' → ' + targetOf[T].label + '</h2><p>' + gl.cat.how + '</p>' +
+          (gl.direct ? (others.length ? '<p class="dg-hint">Together with ' + others.map(genLink).join(', ') + '.</p>' : '')
+            : '<p class="dg-hint">As one of the ' + cat.label + ' generators; principally through ' + gl.cat.gens.map(genLink).join(', ') + '.</p>');
+      } else if (G) {
+        var g = gens[G];
+        html = '<p class="dg-eyebrow">' + cat.label + (g.parent ? ' &middot; ' + gens[g.parent].title : '') + ' &middot; generator</p><h2>' + g.title + '</h2><p>' + g.desc + '</p>' +
+          '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
+          list(lit.map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.cat.how + through(l); })) +
+          '<p class="dg-hint">Its entry in <a href="https://maxramsahoye.github.io/civilisationtheory/#' + G + '" target="_blank" rel="noopener">The Civilisational Map</a>.</p>';
+      } else if (T) {
+        var t = targetOf[T], cl = catLinks.filter(function (x) { return x.from === state.cat && x.to === T; })[0];
+        html = '<p class="dg-eyebrow">' + (t.sub || opts.eyebrow) + '</p><h2>' + t.label + '</h2>' + (t.desc ? '<p>' + t.desc + '</p>' : '') +
+          '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.inHead + ' &middot; ' + cat.label + '</h3>' +
+          (cl ? '<p>' + cl.how + '</p><p class="dg-hint">Principally through ' + cl.gens.map(genLink).join(', ') + '; and as one of its generators, through every other.</p>' : '');
+      } else {
+        html = '<p class="dg-eyebrow">Generative dynamics &middot; category</p><h2>' + cat.label + '</h2><p>' + cat.desc + '</p>' +
+          '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
+          list(catLinks.filter(function (l) { return l.from === state.cat; }).map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.how; }));
       }
-      picks.forEach(function (k) {
-        if (k.indexOf('--') >= 0) {
-          var ab = k.split('--'), gl = links.filter(function (x) { return x.gen === ab[0] && x.to === ab[1]; })[0];
-          if (!gl) return;
-          var others = gl.cat.gens.filter(function (g) { return g !== ab[0]; });
-          blocks.push('<p class="dg-eyebrow">' + catOf[gl.cat.from].label + ' &middot; ' + (gl.cat.dashed ? opts.dashedEyebrow : opts.lineEyebrow) + '</p><h2>' + gens[ab[0]].title + ' → ' + targetOf[ab[1]].label + '</h2><p>' + gl.cat.how + '</p>' +
-            (gl.direct ? (others.length ? '<p class="dg-hint">Together with ' + others.map(genLink).join(', ') + '.</p>' : '')
-              : '<p class="dg-hint">As one of the ' + catOf[gl.cat.from].label + ' generators; principally through ' + gl.cat.gens.map(genLink).join(', ') + '.</p>'));
-        } else if (gens[k] && !T.length) {
-          var g = gens[k], mine = links.filter(function (l) { return l.gen === k; });
-          blocks.push('<p class="dg-eyebrow">' + catOf[catOfGen[k]].label + (g.parent ? ' &middot; ' + gens[g.parent].title : '') + ' &middot; generator</p><h2>' + g.title + '</h2><p>' + g.desc + '</p>' +
-            '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
-            list(mine.map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.cat.how + through(l); })) +
-            '<p class="dg-hint">Its entry in <a href="https://maxramsahoye.github.io/civilisationtheory/#' + k + '" target="_blank" rel="noopener">The Civilisational Map</a>.</p>');
-        } else if (targetOf[k] && !G.length) {
-          var t = targetOf[k];
-          blocks.push('<p class="dg-eyebrow">' + (t.sub || opts.eyebrow) + '</p><h2>' + t.label + '</h2>' + (t.desc ? '<p>' + t.desc + '</p>' : '') +
-            '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.inHead + '</h3>' +
-            list(cats.map(function (c) {
-              var l = catLinks.filter(function (x) { return x.from === c && x.to === k; })[0];
-              return l ? '<strong>' + catOf[c].label + ':</strong> ' + l.how + ' <span class="dg-through">Through ' + l.gens.map(genLink).join(', ') + '.</span>' : '';
-            }).filter(Boolean)));
-        }
-      });
-      out.innerHTML = blocks.map(function (b) { return '<div class="dg-block">' + b + '</div>'; }).join('') +
-        '<p class="dg-hint dg-controls">Select cards or lines in any column to combine them; select one again to remove it. ' +
-        (picks.length ? '<button type="button" class="dg-clear">Clear selection</button>' : '') + '</p>';
+      out.innerHTML = html +
+        '<p class="dg-hint dg-controls">One card in each column at a time; select it again to let it go. ' +
+        (G || T ? '<button type="button" class="dg-clear">Clear selection</button>' : '') + '</p>';
       var clr = out.querySelector('.dg-clear');
       if (clr) clr.addEventListener('click', clear);
     }
-    // (back to the chosen categories in full; Escape does the same)
-    function clear() { state.picks = []; draw(); }
+    // (back to the category in full; Escape does the same)
+    function clear() { state.gen = null; state.to = null; draw(); }
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !view.hidden && state.picks.length) clear();
+      if (e.key === 'Escape' && !view.hidden && (state.gen || state.to)) clear();
     });
     // (pointing at a card: its lines, for a moment, in the ink)
     fig.addEventListener('mouseover', function (e) {
@@ -885,9 +848,14 @@
       var id = el.getAttribute('data-id');
       if (id.indexOf('cat:') === 0) {
         var c = id.slice(4);
-        if (has(state.cats, c) && state.cats.length === 1) state.picks = [];
-        else toggle(state.cats, c);
-      } else toggle(state.picks, id);
+        if (c !== state.cat) state = { cat: c, gen: null, to: null };
+        else { state.gen = null; state.to = null; }
+      } else if (id.indexOf('--') >= 0) {
+        var ab = id.split('--');
+        if (state.gen === ab[0] && state.to === ab[1]) { state.gen = null; state.to = null; }
+        else { state.gen = ab[0]; state.to = ab[1]; }
+      } else if (gens[id]) state.gen = state.gen === id ? null : id;
+      else if (targetOf[id]) state.to = state.to === id ? null : id;
       draw();
       var again = fig.querySelector('[data-id="' + id + '"]');
       if (again && el === document.activeElement) again.focus();

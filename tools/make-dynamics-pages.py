@@ -38,7 +38,7 @@ FOOT = '''  </main>
   <a class="site-title" href="{b}">The<br>Metacrisis</a>
   <script src="{b}assets/categories-data.js?v=cat3"></script>
   <script src="{b}assets/bridges-data.js?v=br3"></script>
-  <script src="{b}assets/diagrams.js?v=dg50"></script>
+  <script src="{b}assets/diagrams.js?v=dg51"></script>
   <script src="{b}assets/site.js?v=dg3" data-base="{b}"></script>
   <script src="{b}assets/tools.js?v=nav8" data-hide-until=".diagram-top"></script>
 </body>
@@ -48,9 +48,9 @@ FOOT = '''  </main>
 # key, label in the menu, section, hint
 VIEWS = [
     ('dynamics-pc', '&rarr; Problem Complex', 'view-gd-pc',
-     'Select any combination of categories, generators, domains and lines; select one again to remove it.'),
+     'One card in each column: a category for all its generators; a generator; a domain for every generator leading to it; or a line.'),
     ('dynamics-as', '&rarr; Attractor States', 'view-gd-as',
-     'Select any combination of categories, generators, attractors and lines; select one again to remove it.'),
+     'One card in each column: a category for all its generators; a generator; an attractor for every generator leading to it; or a line.'),
 ]
 
 b = '../'
