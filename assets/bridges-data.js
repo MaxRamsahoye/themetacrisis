@@ -162,3 +162,35 @@ var bridgeAttractionGens = {
             control: ['the-wisdom-gap', 'structural-wisdom-gap'],
             alignment: ['moral-wisdom-gap', 'structural-wisdom-gap', 'epistemic-wisdom-gap', 'moloch'] }
 };
+
+// for each generator: its inverse, and how that would drive towards the
+// third attractor, Autopoietic Alignment
+var bridgeInversions = {
+  'zero-sum-game': 'Positive-sum games: trade, cooperation and shared innovation that enlarge the total, so that one party&rsquo;s gain is no longer another&rsquo;s loss &ndash; the ground of a civilisation whose members gain together.',
+  'multipolar-trap': 'Multipolar coordination: agreements, verification and shared enforcement that let every actor refrain together, so that no one loses ground by doing what is good for all.',
+  'arms-race': 'Arms control and mutual de-escalation: verified limits and confidence-building that let rivals stop building in answer to one another, and turn capability towards defence and common security.',
+  'tragedy-of-the-commons': 'Governance of the commons: the institutions Elinor Ostrom found in communities that manage shared resources well &ndash; clear boundaries, rules made together, monitoring and graduated sanctions &ndash; scaled to the planetary commons.',
+  'instrumental-convergence-and-strategy-stealing': 'Convergence on shared ends: agents, human and artificial, whose pursuit of resources and power is bounded by care for others, and capabilities kept from being turned to domination.',
+  'narrow-metric-optimisation': 'Whole-system optimisation: metrics that internalise what they once left out and measure what matters, so that optimising them improves rather than degrades the living world.',
+  'positive-feedback-loops-and-power-asymmetries': 'Balancing feedback: mechanisms that redistribute advantage and check its accumulation, so that power cannot compound into domination.',
+  'exponential-technological-acceleration': 'Wisdom-paced development: technological power that grows only as fast as the capacity to govern it, favouring defensive and life-supporting technologies over destructive ones.',
+  'life-blind-search-processes': 'Life-aware search: markets and algorithms whose objectives carry information about their effects on life, so that what succeeds is what sustains it.',
+  'capital-as-universal-unit-of-optionality': 'Optionality held in common: wealth that no longer converts into power over others, and well-being that no longer depends on accumulating it.',
+  'abstraction-extraction-accumulation-cycle': 'A regenerative cycle: value recognised in living systems themselves, taken no faster than they regenerate, and returned to them rather than accumulated.',
+  'embedded-growth-obligations': 'A post-growth economy: money, welfare and employment designed not to require growth, so that the economy can thrive within planetary boundaries.',
+  'perverse-incentive-structures': 'Aligned incentives: rewards for what is good for all &ndash; health, care, restoration &ndash; so that each actor&rsquo;s interest coincides with the well-being of the whole.',
+  'goodharts-law': 'Measures kept honest: indicators held as servants of judgement rather than as targets &ndash; plural, revised, and checked against the things they track.',
+  'left-hemispheric-conditioning': 'Hemispheric balance: a culture that restores the right hemisphere&rsquo;s broad, contextual attention to the living whole, with analysis in its service.',
+  'modernist-cultural-paradigm': 'A paradigm beyond modernity: a worldview that reunites humans with nature and facts with values, and measures progress by growth in wisdom and relationship.',
+  'scarcity-rivalry-orientation': 'An abundance-cooperation orientation: the recognition that the needs of all can be met, so that others become partners rather than rivals.',
+  'psychopathic-selection-hypothesis': 'Selection for care: institutions that reward trustworthiness and conscience, and check those who would exploit, so that power falls to the considerate.',
+  'collective-psychological-alienation': 'Collective belonging: communities, work and relations to the living world through which people recover their connection to one another and to themselves.',
+  'reductionist-world-modelling': 'Systems modelling: the world understood as interdependent wholes, so that interventions are designed with their effects on the whole in view.',
+  'isolated-problem-solving': 'Whole-systems problem-solving: problems taken together across domains, each solution tested for the problems it would export.',
+  'structural-and-superstructural-separation': 'Coordination across separation: institutions above and between states, and frames shared across cultures, that let a divided humanity act as one where it must.',
+  'the-wisdom-gap': 'Closing the gap: wisdom grown &ndash; morally, structurally and epistemically &ndash; to match power, the condition of a civilisation able to wield what it has built.',
+  'moral-wisdom-gap': 'Moral maturity: an ethics equal to our reach, extending consideration to all who are affected, across distance and across generations.',
+  'structural-wisdom-gap': 'Governance equal to technology: institutions able to steer powerful technologies as fast as they are developed.',
+  'epistemic-wisdom-gap': 'Collective intelligence: sensemaking equal to complexity, able to know what is true and to model the consequences of action.',
+  'moloch': 'The end of Moloch: coordination strong enough that competition no longer sacrifices what matters &ndash; the values Moloch demands, kept.'
+};

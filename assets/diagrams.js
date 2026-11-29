@@ -715,7 +715,10 @@
       var res = [];
       catLinks.filter(function (l) { return l.from === catId; }).forEach(function (l) {
         catItems[catId].forEach(function (it) {
-          res.push({ gen: it.id, to: l.to, cat: l, direct: l.gens.indexOf(it.id) >= 0 });
+          // (a generator's own text for this line, where there is one: its
+          // inverse, towards the third attractor)
+          var own = opts.perGen && opts.perGen[l.to] && opts.perGen[l.to][it.id];
+          res.push({ gen: it.id, to: l.to, cat: l, how: own || l.how, own: !!own, direct: !!own || l.gens.indexOf(it.id) >= 0 });
         });
       });
       return res;
@@ -802,20 +805,23 @@
       var cat = catOf[state.cat], html = '';
       if (G && T) {
         var gl = lit[0], others = gl.cat.gens.filter(function (g) { return g !== G; });
-        html = '<p class="dg-eyebrow">' + cat.label + ' &middot; ' + (gl.cat.dashed ? opts.dashedEyebrow : opts.lineEyebrow) + '</p><h2>' + gens[G].title + ' → ' + targetOf[T].label + '</h2><p>' + gl.cat.how + '</p>' +
-          (gl.direct ? (others.length ? '<p class="dg-hint">Together with ' + others.map(genLink).join(', ') + '.</p>' : '')
+        html = '<p class="dg-eyebrow">' + cat.label + ' &middot; ' + (gl.cat.dashed ? opts.dashedEyebrow : opts.lineEyebrow) + '</p><h2>' + gens[G].title + ' → ' + targetOf[T].label + '</h2><p>' + gl.how + '</p>' +
+          (gl.own ? '' : gl.direct ? (others.length ? '<p class="dg-hint">Together with ' + others.map(genLink).join(', ') + '.</p>' : '')
             : '<p class="dg-hint">As one of the ' + cat.label + ' generators; principally through ' + gl.cat.gens.map(genLink).join(', ') + '.</p>');
       } else if (G) {
         var g = gens[G];
         html = '<p class="dg-eyebrow">' + cat.label + (g.parent ? ' &middot; ' + gens[g.parent].title : '') + ' &middot; generator</p><h2>' + g.title + '</h2><p>' + g.desc + '</p>' +
           '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
-          list(lit.map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.cat.how + through(l); })) +
+          list(lit.map(function (l) { return '<strong>' + targetOf[l.to].label + (l.own ? ' (inverted)' : '') + ':</strong> ' + l.how + through(l); })) +
           '<p class="dg-hint">Its entry in <a href="https://maxramsahoye.github.io/civilisationtheory/#' + G + '" target="_blank" rel="noopener">The Civilisational Map</a>.</p>';
       } else if (T) {
         var t = targetOf[T], cl = catLinks.filter(function (x) { return x.from === state.cat && x.to === T; })[0];
+        var owns = lit.filter(function (l) { return l.own; });
         html = '<p class="dg-eyebrow">' + (t.sub || opts.eyebrow) + '</p><h2>' + t.label + '</h2>' + (t.desc ? '<p>' + t.desc + '</p>' : '') +
           '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.inHead + ' &middot; ' + cat.label + '</h3>' +
-          (cl ? '<p>' + cl.how + '</p><p class="dg-hint">Principally through ' + cl.gens.map(genLink).join(', ') + '; and as one of its generators, through every other.</p>' : '');
+          (cl ? '<p>' + cl.how + '</p>' : '') +
+          (owns.length ? '<h3 class="dg-eyebrow" style="margin-top:22px">Each generator inverted</h3>' + list(owns.map(function (l) { return '<strong>' + gens[l.gen].title + ':</strong> ' + l.how; }))
+            : (cl ? '<p class="dg-hint">Principally through ' + cl.gens.map(genLink).join(', ') + '; and as one of its generators, through every other.</p>' : ''));
       } else {
         html = '<p class="dg-eyebrow">Generative dynamics &middot; category</p><h2>' + cat.label + '</h2><p>' + cat.desc + '</p>' +
           '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
@@ -914,7 +920,8 @@
     bridge('view-gd-as', bridgeAttractors, links, {
       heading: 'Attractor States', tall: true, outHead: 'Where it leads', inHead: 'How the generative dynamics lead here',
       targetWord: 'attractor', lineEyebrow: 'how a generator drives towards an attractor',
-      dashedEyebrow: 'the generator inverted: towards the third attractor', table: 'The categories and the attractors' });
+      dashedEyebrow: 'the generator inverted: towards the third attractor', table: 'The categories and the attractors',
+      perGen: { alignment: typeof bridgeInversions !== 'undefined' ? bridgeInversions : {} } });
   }
 
   // ---- III. the attractor states ----------------------------------------
