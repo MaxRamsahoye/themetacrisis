@@ -749,7 +749,7 @@
       .sort(function (a, b) { return ci(a.from) - ci(b.from) || di(a.to) - di(b.to); });
     bridge('view-gd-pc', bridgeDomains, links, {
       heading: 'Problem Complex', eyebrow: 'Domain of the problem complex', outHead: 'The problems it generates', inHead: 'What generates it',
-      targetWord: 'domain', lineEyebrow: 'how a generator produces a domain of crises', start: 'multipolar-trap--geopolitical' });
+      targetWord: 'domain', lineEyebrow: 'how a generator produces a domain of crises' });
   }
 
   function generativeAttractors() {
@@ -763,7 +763,7 @@
     bridge('view-gd-as', bridgeAttractors, links, {
       heading: 'Attractor States', tall: true, outHead: 'Where it leads', inHead: 'How the generative dynamics lead here',
       targetWord: 'attractor', lineEyebrow: 'how a generator drives towards an attractor',
-      dashedEyebrow: 'the generator inverted: towards the third attractor', start: 'multipolar-trap--destruction' });
+      dashedEyebrow: 'the generator inverted: towards the third attractor' });
   }
 
   // ---- III. the attractor states ----------------------------------------
