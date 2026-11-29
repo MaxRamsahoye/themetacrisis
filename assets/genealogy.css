@@ -87,7 +87,7 @@ body.footer-in-view .site-title {
 
 .essay-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px;
   list-style: none;
   margin: 0;
@@ -140,6 +140,7 @@ body.footer-in-view .site-title {
 
 @media (max-width: 600px) {
   .essay-list { padding-bottom: 96px; }
+  .essay-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* a genealogy: the article's type */
