@@ -830,7 +830,7 @@
         html = '<p class="dg-eyebrow">' + (t.sub || opts.eyebrow) + '</p><h2>' + t.label + '</h2>' + (t.desc ? '<p>' + t.desc + '</p>' : '') +
           '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.inHead + ' &middot; ' + cat.label + '</h3>' +
           (cl ? '<p>' + cl.how + '</p>' : '') +
-          (owns.length ? '<h3 class="dg-eyebrow" style="margin-top:22px">' + (t.id === 'alignment' ? 'Each generator inverted' : 'Each generator') + '</h3>' + list(owns.map(function (l) { return '<strong>' + gens[l.gen].title + ':</strong> ' + l.how; }))
+          (owns.length && !opts.genTable && !opts.table ? '<h3 class="dg-eyebrow" style="margin-top:22px">' + (t.id === 'alignment' ? 'Each generator inverted' : 'Each generator') + '</h3>' + list(owns.map(function (l) { return '<strong>' + gens[l.gen].title + ':</strong> ' + l.how; }))
             : '');
       } else {
         html = '<p class="dg-eyebrow">Generative dynamics &middot; category</p><h2>' + cat.label + '</h2><p>' + cat.desc + '</p>' +
