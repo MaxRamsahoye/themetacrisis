@@ -866,6 +866,9 @@ html[data-theme="dark"] .dg-panel .mx-table {
   background: var(--mx-head);
 }
 
+/* (Decomposed: more room above and below its diagram) */
+.decomposed-page .dg-figure { margin: 104px 0 120px; }
+
 /* (a quotation in the panel beneath a diagram) */
 .dg-panel .dg-quote { margin: 22px 0; padding-left: 22px; border-left: 2px solid color-mix(in srgb, currentColor 30%, transparent); }
 .dg-panel .dg-quote p { margin: 0; font-style: italic; }
