@@ -803,6 +803,16 @@
         return l.direct ? '' : ' <span class="dg-through">As one of the ' + plain(catOf[l.cat.from].label) + ' generators; principally through ' + l.cat.gens.map(genLink).join(', ') + '.</span>';
       };
       var cat = catOf[state.cat], html = '';
+      // (what a card leads to as a table, where the diagram orders its
+      // targets for reading: a row for each, its name and its text)
+      var ordered = opts.order ? opts.order.map(function (k) { return targetOf[k]; }) : targets;
+      var byOrder = function (arr) { return arr.slice().sort(function (a, b) { return ordered.indexOf(targetOf[a.to]) - ordered.indexOf(targetOf[b.to]); }); };
+      var leadsTable = function (rows) {
+        return '<div class="mx-scroll mx-leads"><table class="mx-table"><tbody>' + rows.map(function (r) {
+          var t = targetOf[r.to];
+          return '<tr><th scope="row">' + t.label + (t.sub ? ' <span>' + t.sub + '</span>' : '') + '</th><td>' + r.text + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+      };
       if (G && T) {
         var gl = lit[0], others = gl.cat.gens.filter(function (g) { return g !== G; });
         html = '<p class="dg-eyebrow">' + cat.label + ' &middot; ' + (gl.cat.dashed ? opts.dashedEyebrow : opts.lineEyebrow) + '</p><h2>' + gens[G].title + ' → ' + targetOf[T].label + '</h2><p>' + gl.how + '</p>' +
@@ -812,7 +822,8 @@
         var g = gens[G];
         html = '<p class="dg-eyebrow">' + cat.label + (g.parent ? ' &middot; ' + gens[g.parent].title : '') + ' &middot; generator</p><h2>' + g.title + '</h2><p>' + g.desc + '</p>' +
           '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
-          list(lit.map(function (l) { return '<strong>' + targetOf[l.to].label + (l.own && l.cat.dashed ? ' (inverted)' : '') + ':</strong> ' + l.how + through(l); })) +
+          (opts.order ? leadsTable(byOrder(lit).map(function (l) { return { to: l.to, text: l.how + through(l) }; }))
+            : list(lit.map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.how + through(l); }))) +
           '<p class="dg-hint">Its entry in <a href="https://maxramsahoye.github.io/civilisationtheory/#' + G + '" target="_blank" rel="noopener">The Civilisational Map</a>.</p>';
       } else if (T) {
         var t = targetOf[T], cl = catLinks.filter(function (x) { return x.from === state.cat && x.to === T; })[0];
@@ -825,7 +836,8 @@
       } else {
         html = '<p class="dg-eyebrow">Generative dynamics &middot; category</p><h2>' + cat.label + '</h2><p>' + cat.desc + '</p>' +
           '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
-          list(catLinks.filter(function (l) { return l.from === state.cat; }).map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.how; }));
+          (opts.order ? leadsTable(byOrder(catLinks.filter(function (l) { return l.from === state.cat; })).map(function (l) { return { to: l.to, text: l.how }; }))
+            : list(catLinks.filter(function (l) { return l.from === state.cat; }).map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.how; })));
       }
       // (where the diagram has one: its matrix beneath, after the Matrices of
       // complexemergencemodel.systems - a row for each category, a column
@@ -837,7 +849,7 @@
         var own = function (t) { return opts.perGen && opts.perGen[t.id]; };
         html += '<h3 class="dg-eyebrow" style="margin-top:44px">' + opts.table + '</h3>' +
           '<div class="mx-scroll"><table class="mx-table mx-matrix"><thead><tr><th scope="col">Generator</th>' +
-          targets.map(function (t) { return '<th scope="col"' + (t.id === T ? ' class="is-hl"' : '') + '>' + t.label + (t.sub ? '<span>' + t.sub + '</span>' : '') + '</th>'; }).join('') +
+          ordered.map(function (t) { return '<th scope="col"' + (t.id === T ? ' class="is-hl"' : '') + '>' + t.label + (t.sub ? '<span>' + t.sub + '</span>' : '') + '</th>'; }).join('') +
           '</tr></thead><tbody>' +
           bridgeCategories.map(function (c) {
             var its = catItems[c.id], inCat = c.id === state.cat;
@@ -845,7 +857,7 @@
               var hl = inCat && (!G || G === it.id);
               return '<tr class="' + (j === 0 ? 'mx-group' : '') + (hl ? ' is-hl' : '') + '"><th scope="row">' +
                 (j === 0 ? '<small>' + c.label + '</small>' : '') + it.title + '</th>' +
-                targets.map(function (t) {
+                ordered.map(function (t) {
                   var cls = t.id === T ? ' class="is-hl"' : '';
                   if (own(t) && own(t)[it.id]) return '<td' + cls + '>' + own(t)[it.id] + '</td>';
                   if (j > 0) return '';
@@ -932,6 +944,7 @@
       heading: 'Attractor States', tall: true, outHead: 'Where it leads', inHead: 'How the generative dynamics lead here',
       targetWord: 'attractor', lineEyebrow: 'how a generator drives towards an attractor',
       dashedEyebrow: 'the generator inverted: towards the third attractor', table: 'The generative dynamics and the attractors',
+      order: ['destruction', 'control', 'alignment'],
       perGen: { alignment: typeof bridgeInversions !== 'undefined' ? bridgeInversions : {},
         destruction: typeof bridgeDestruction !== 'undefined' ? bridgeDestruction : {},
         control: typeof bridgeControl !== 'undefined' ? bridgeControl : {} } });

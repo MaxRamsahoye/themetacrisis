@@ -748,6 +748,10 @@ html[data-theme="dark"] .dg-panel .mx-table {
 .dg-panel .mx-table tbody tr:first-child > * { border-top: none; }
 .dg-panel .mx-table tbody tr:hover > td { background: color-mix(in srgb, var(--dg-accent) 4%, transparent); }
 
+/* (where a card leads, as a table: tighter above, no header) */
+.dg-panel .mx-scroll.mx-leads { margin: 14px calc(50% - min(540px, 50vw - 24px)) 24px; }
+.dynamics-page .dg-panel .mx-scroll.mx-leads { margin-left: 0; margin-right: 0; }
+
 /* (a matrix: the first column narrower, the rest shared; the chosen row and
    column on a tint of the accent; the generators beneath each cell, small) */
 .dg-panel .mx-matrix tbody th { width: 20%; }
