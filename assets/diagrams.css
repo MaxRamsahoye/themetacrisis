@@ -512,7 +512,7 @@ body.footer-in-view .site-title {
   overflow: visible;
 }
 
-.ov-thumb * { vector-effect: non-scaling-stroke; }
+.ov-thumb * { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
 .ov-thumb .t-line { stroke: var(--dg-line); stroke-width: 1.5; fill: none; }
 .ov-thumb .t-ink { stroke: var(--canvas-ink); stroke-width: 2; fill: var(--canvas-bg); }
 .ov-thumb .t-accent { stroke: var(--dg-accent); stroke-width: 2.5; fill: none; }

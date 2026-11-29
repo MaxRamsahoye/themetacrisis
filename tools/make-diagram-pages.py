@@ -69,7 +69,7 @@ HEAD = '''<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="{b}assets/site.css?v=dg3" rel="stylesheet">
-  <link href="{b}assets/diagrams.css?v=dg57" rel="stylesheet">
+  <link href="{b}assets/diagrams.css?v=dg58" rel="stylesheet">
   <style>
     .site-footer {{ display: none !important; }}
     html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {{
@@ -140,7 +140,7 @@ THUMBS = {
         '<svg class="ov-thumb" viewBox="0 0 300 180" aria-hidden="true">' +
         '<line class="t-line" x1="150" y1="166" x2="62" y2="62"/><line class="t-line" x1="150" y1="166" x2="238" y2="62"/>' +
         '<line class="t-accent" x1="150" y1="166" x2="150" y2="16"/><polyline class="t-accent" points="140,28 150,16 160,28"/>' +
-        '<polyline class="t-line" points="70,74 62,62 76,64"/><polyline class="t-line" points="224,64 238,62 230,74"/>' +
+        '<polyline class="t-line" points="77.4,64.7 62,62 62.1,77.6"/><polyline class="t-line" points="237.9,77.6 238,62 222.6,64.7"/>' +
         '<circle class="t-ink" cx="150" cy="166" r="6"/></svg>'),
 }
 
