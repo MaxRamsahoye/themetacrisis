@@ -691,7 +691,11 @@ html.embed body {
 /* (a table in the panel, after the Matrices of complexemergencemodel.systems:
    the header row and the first column in two light tints of the accent,
    the header the deeper; the row's name in IBM, its cell in the serif) */
-.dg-panel .mx-scroll { overflow-x: auto; margin: 30px 0 40px; }
+.dg-panel .mx-scroll {
+  overflow-x: auto;
+  /* (wider than the panel's text: across the diagram's own width, centred) */
+  margin: 30px calc(50% - min(540px, 50vw - 24px)) 40px;
+}
 .dg-panel .mx-table {
   --mx-head: color-mix(in srgb, var(--dg-accent) 16%, var(--canvas-bg));
   --mx-side: color-mix(in srgb, var(--dg-accent) 7%, var(--canvas-bg));
@@ -724,7 +728,7 @@ html[data-theme="dark"] .dg-panel .mx-table {
   background: var(--mx-head);
 }
 .dg-panel .mx-table tbody th {
-  width: 30%;
+  width: 22%;
   background: var(--mx-side);
   font-family: 'IBM Plex Sans', sans-serif;
   font-size: 17px;
