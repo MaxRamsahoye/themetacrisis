@@ -604,13 +604,17 @@
         return b;
       }).join('');
       var root = svg(fig, '0 0 1200 ' + (TOP + SPAN + 60), heads + '<g>' + br + '</g><g>' + lines + '</g><g>' + cats + mids + ends + '</g>');
+      // (a generator selected: its lines, and all it leads to, selected
+      // with it; anything else: its lines and the cards at their other
+      // ends marked)
       function near(id) {
+        var cls = gens[id] ? 'is-on' : 'is-near';
         root.querySelectorAll('.dg-edge').forEach(function (e) {
           var ab = e.getAttribute('data-id').split('--');
           if (ab[0] === id || ab[1] === id) {
-            e.classList.add('is-near');
+            e.classList.add(cls);
             var other = root.querySelector('.dg-node[data-id="' + (ab[0] === id ? ab[1] : ab[0]) + '"]');
-            if (other) other.classList.add('is-near');
+            if (other) other.classList.add(cls);
           }
         });
       }
