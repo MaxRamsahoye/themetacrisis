@@ -18,7 +18,7 @@ SITE = 'https://maxramsahoye.github.io/themetacrisis/'
 src = open('tools/make-diagram-pages.py', encoding='utf-8').read()
 HEAD = re.search(r"HEAD = '''(.*?)'''", src, re.S).group(1)
 HEAD = re.sub(r'(<link href="\{b\}assets/diagrams\.css\?v=[^"]*" rel="stylesheet">)',
-              r'\1\n  <link href="{b}assets/genealogy.css?v=gen5" rel="stylesheet">', HEAD)
+              r'\1\n  <link href="{b}assets/genealogy.css?v=gen6" rel="stylesheet">', HEAD)
 HEAD = HEAD.replace('<body class="no-band diagram-page" data-show="overview-main">', '<body class="genealogy-page dynamics-page">')
 HEAD = re.sub(r'\s*<!-- \?embed:.*?</script>', '', HEAD, flags=re.S)
 
@@ -45,7 +45,7 @@ FOOT = '''  </main>
 
 SCRIPTS = ('  <script src="{b}assets/categories-data.js?v=cat3"></script>\n'
            '  <script src="{b}assets/bridges-data.js?v=br3"></script>\n'
-           '  <script src="{b}assets/diagrams.js?v=dg42"></script>\n')
+           '  <script src="{b}assets/diagrams.js?v=dg43"></script>\n')
 
 # key, view, kicker, title, intro (on its page), card description, hint
 PAGES = [

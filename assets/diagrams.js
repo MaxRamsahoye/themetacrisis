@@ -657,20 +657,15 @@
       fillGens(d.cat);
       bar2.querySelectorAll('.dg-subtab').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-key') === d.id ? 'true' : 'false'); });
       draw(d);
-    }
-    // (on a generator's own page, that generator alone, without the tabs)
-    var fixed = view.getAttribute('data-gen');
-    if (fixed && byKey[fixed]) {
-      bar.remove(); bar2.remove();
-      draw(byKey[fixed]);
-      return;
+      // (the chosen generator in the address, so that it can be linked to)
+      if (document.body.classList.contains('decomposed-page')) try { history.replaceState(null, '', '#' + d.id); } catch (e) {}
     }
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('.dg-subtab');
       if (b) show(all.filter(function (d) { return d.cat === b.getAttribute('data-cat'); })[0].id);
     });
     bar2.addEventListener('click', function (e) { var b = e.target.closest('.dg-subtab'); if (b) show(b.getAttribute('data-key')); });
-    show('multipolar-trap');
+    show(byKey[location.hash.slice(1)] ? location.hash.slice(1) : 'multipolar-trap');
   }
 
   // ---- the bridges: the generative dynamics to the problem complex, and
