@@ -868,8 +868,7 @@
           }).join('') + '</tbody></table></div>';
       }
       out.innerHTML = html +
-        '<p class="dg-hint dg-controls">One card in each column at a time; select it again to let it go. ' +
-        (G || T ? '<button type="button" class="dg-clear">Clear selection</button>' : '') + '</p>';
+        (G || T ? '<p class="dg-hint dg-controls"><button type="button" class="dg-clear">Clear selection</button></p>' : '');
       var clr = out.querySelector('.dg-clear');
       if (clr) clr.addEventListener('click', clear);
     }

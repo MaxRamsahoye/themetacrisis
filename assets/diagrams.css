@@ -655,7 +655,7 @@ html.embed body {
 .dg-figure .dg-edge.dg-indirect .dg-arrowhead { opacity: 0.6; }
 .dg-figure .dg-edge.dg-indirect.is-on:not(.is-picked) .dg-curve { stroke-width: 1.1; }
 .dg-panel .dg-clear {
-  margin-left: 10px; padding: 3px 12px; border: 1px solid var(--dg-line); border-radius: 999px;
+  margin-left: 0; padding: 3px 12px; border: 1px solid var(--dg-line); border-radius: 999px;
   background: none; color: var(--canvas-ink); font: inherit; font-size: 12px; cursor: pointer;
 }
 .dg-panel .dg-clear:hover { border-color: var(--dg-accent); color: var(--dg-accent); }
