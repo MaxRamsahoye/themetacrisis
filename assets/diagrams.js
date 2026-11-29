@@ -131,7 +131,7 @@
   // the Typologies page of mechanicsofmetautopia.ai: All Diagrams, or one
   // view of one diagram, at its own address; the title and description
   // above change with it
-  var OVERVIEW_DESC = 'The three parts of <a class="plain-link" href="../"><em>The Metacrisis</em></a> drawn as interactive diagrams, after <a href="https://maxramsahoye.github.io/themetacrisismap/" target="_blank" rel="noopener"><em>The Metacrisis Map</em></a>: what is in crisis, what produces the crisis, and where it leads.';
+  var OVERVIEW_DESC = 'The three parts of <a class="plain-link" href="../"><em>The Metacrisis</em></a> drawn as interactive diagrams.';
   var VIEWS = {
     'overview-main': { title: 'Diagrams', slug: '', desc: OVERVIEW_DESC },
     'problem-main': { section: 'view-network', title: 'Problem Complex', slug: 'problem-complex', wideDesc: true,
