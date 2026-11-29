@@ -846,6 +846,15 @@
         // the category's, one cell across its generators; where a generator
         // has its own - its inverse - a cell of its own)
         var own = function (t) { return opts.perGen && opts.perGen[t.id]; };
+        var head = '<thead><tr><th scope="col">Generator</th>' +
+          ordered.map(function (t) { return '<th scope="col"' + (t.id === T ? ' class="is-hl"' : '') + '>' + t.label + (t.sub ? '<span>' + t.sub + '</span>' : '') + '</th>'; }).join('') + '</tr></thead>';
+        // (the chosen generator first, in a table of its own, highlighted)
+        if (G) html += '<h3 class="dg-eyebrow" style="margin-top:44px">The selected generator</h3>' +
+          '<div class="mx-scroll"><table class="mx-table mx-matrix mx-selected">' + head + '<tbody><tr class="is-hl"><th scope="row"><small>' + cat.label + '</small>' + gens[G].title + '</th>' +
+          ordered.map(function (t) {
+            var l = links.filter(function (x) { return x.gen === G && x.to === t.id; })[0];
+            return '<td' + (t.id === T ? ' class="is-hl"' : '') + '>' + (l ? l.how : '') + '</td>';
+          }).join('') + '</tr></tbody></table></div>';
         html += '<h3 class="dg-eyebrow" style="margin-top:44px">' + opts.table + '</h3>' +
           '<div class="mx-scroll"><table class="mx-table mx-matrix"><thead><tr><th scope="col">Generator</th>' +
           ordered.map(function (t) { return '<th scope="col"' + (t.id === T ? ' class="is-hl"' : '') + '>' + t.label + (t.sub ? '<span>' + t.sub + '</span>' : '') + '</th>'; }).join('') +
