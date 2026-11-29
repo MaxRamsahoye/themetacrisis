@@ -314,6 +314,9 @@ body:not([data-show="overview-main"]):not(.desc-wide) .diagram-desc {
 /* (except under a short title, where it keeps the full text width) */
 body.desc-wide .diagram-head { width: auto; }
 
+/* (on Dynamics, the description as wide as its title) */
+.dynamics-page .diagram-desc { max-width: 1030px; }
+
 .diagram-desc a { color: var(--dg-accent); }
 .diagram-desc .plain-link { color: inherit; }
 
