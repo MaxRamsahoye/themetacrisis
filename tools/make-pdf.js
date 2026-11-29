@@ -121,19 +121,61 @@ const CSS = `
   /* quotations set in, with a rule down the left */
   blockquote { margin: 10pt 0 12pt; padding-left: 14pt; border-left: 1pt solid #000; font-size: 12pt; }
   blockquote p:last-child { margin-bottom: 0; }
+  /* each embedded diagram on a page of its own, centred, its name beneath */
+  .diagram-page { break-before: page; break-after: page; break-inside: avoid; height: 250mm; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .diagram-page img { display: block; max-width: 100%; max-height: 228mm; object-fit: contain; }
+  .diagram-page .diagram-caption { margin: 8mm 0 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8c8c8c; text-align: center; }
+  section.divided:has(> .diagram-page:first-child) { margin-top: 0; padding-top: 0; }
+  .diagram-page + h2 { margin-top: 0; }
   blockquote .quote-source { display: block; margin-top: 5pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; color: #555; }
 `;
 
 (async () => {
   const exe = process.env.CHROMIUM || (process.env.PLAYWRIGHT_BROWSERS_PATH ? path.join(process.env.PLAYWRIGHT_BROWSERS_PATH, 'chromium') : undefined);
   const browser = await chromium.launch(exe ? { executablePath: exe } : {});
+  // each embedded diagram drawn on its own page (diagrams/?embed#...), in
+  // the light theme, as an image at twice its size
+  const shots = {};
+  {
+    const dp = await browser.newPage({ viewport: { width: 1400, height: 1000 }, deviceScaleFactor: 2 });
+    await dp.goto('file://' + path.join(ROOT, 'index.html'), { waitUntil: 'domcontentloaded' });
+    const slugs = await dp.evaluate(() => Array.from(document.querySelectorAll('.article-embed iframe')).map((f) => f.getAttribute('src').split('#')[1]));
+    for (const slug of slugs) {
+      await dp.goto('file://' + path.join(ROOT, 'diagrams', 'index.html') + '?embed#' + slug, { waitUntil: 'load' });
+      await dp.evaluate(() => { document.documentElement.removeAttribute('data-theme'); return document.fonts.ready; });
+      await dp.addStyleTag({ content: 'html, body, main, .dg-view, .dg-figure, .dg-panel { background: #fff !important; }' });
+      await dp.waitForTimeout(800);
+      const svg = await dp.evaluateHandle(() => Array.from(document.querySelectorAll('.dg-view:not([hidden]) .dg-figure svg')).find((v) => v.getBoundingClientRect().width > 0));
+      const box = await svg.boundingBox();
+      const pad = 16;
+      const buf = await dp.screenshot({ clip: { x: Math.max(0, box.x - pad), y: Math.max(0, box.y - pad), width: box.width + 2 * pad, height: box.height + 2 * pad }, fullPage: true });
+      shots[slug] = 'data:image/png;base64,' + buf.toString('base64');
+    }
+    await dp.close();
+  }
   const page = await browser.newPage();
   // read the article out of the page as it is written, before any script runs
   await page.goto('file://' + path.join(ROOT, 'index.html'), { waitUntil: 'domcontentloaded' });
-  const parts = await page.evaluate(() => {
+  const parts = await page.evaluate((shots) => {
     const q = (s) => document.querySelector(s);
     const body = q('.article-body').cloneNode(true);
-    body.querySelectorAll('button, .sidenote, .sidenote-label, .article-embed-figure').forEach((n) => n.remove());
+    body.querySelectorAll('.article-embed-figure').forEach((fig) => {
+      const slug = fig.querySelector('iframe').getAttribute('src').split('#')[1];
+      const div = document.createElement('div');
+      div.className = 'diagram-page';
+      if (shots[slug]) {
+        const img = document.createElement('img');
+        img.src = shots[slug];
+        img.alt = fig.querySelector('figcaption').textContent.trim();
+        div.appendChild(img);
+      }
+      const cap = document.createElement('p');
+      cap.className = 'diagram-caption';
+      cap.textContent = fig.querySelector('figcaption').textContent.trim();
+      div.appendChild(cap);
+      fig.replaceWith(div);
+    });
+    body.querySelectorAll('button, .sidenote, .sidenote-label').forEach((n) => n.remove());
     // headings lose their self-links, keeping their text
     body.querySelectorAll('.heading-link').forEach((a) => a.replaceWith(...a.childNodes));
     const sections = Array.from(body.children);
@@ -152,7 +194,7 @@ const CSS = `
       bandPages: n ? [html(sections.slice(0, n))] : [],
       rest: html(sections.slice(n)),
     };
-  });
+  }, shots);
   const doc = '<!doctype html><html><head><meta charset="utf-8"><base href="file://' + ROOT + '/">' +
     '<title>' + parts.titleText + '</title>' +
     '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@700&display=swap" rel="stylesheet">' +
