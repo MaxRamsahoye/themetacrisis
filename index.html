@@ -1135,6 +1135,33 @@
       border-bottom-color: var(--inverse-ink, #fbf6ec);
     }
 
+    /* the corner controls over a diagram in the other theme take its colours */
+    .over-dark-embed {
+      --canvas-ink: #ffffff;
+      --frame-ink: #ffffff;
+      --frame-accent: #ffffff;
+      --canvas-track-tint: rgba(255, 255, 255, 0.15);
+    }
+
+    .over-light-embed {
+      --canvas-ink: #000000;
+      --frame-ink: #000000;
+      --frame-accent: #000000;
+      --canvas-track-tint: rgba(0, 0, 0, 0.08);
+    }
+
+    /* (and dark over a light-themed diagram in the dark theme) */
+    .toc :is(.toc-label, li).toc-on-light,
+    .toc li.toc-on-light::before,
+    .toc li.toc-on-light a {
+      color: #000000;
+      transition: color 0.2s ease;
+    }
+
+    .toc li.toc-on-light a:hover {
+      border-bottom-color: #000000;
+    }
+
     .toc a:hover {
       border-bottom-color: var(--canvas-ink);
     }
@@ -2429,7 +2456,69 @@
        its width, how far it reaches to the left and its height), its name
        beneath */
     .article-embed-figure {
+      position: relative;
+      z-index: 0;
       margin: 0 0 72px;
+      padding-bottom: 30px;
+      color: var(--canvas-ink);
+    }
+
+    /* each diagram in its own theme (dark unless switched; its toggle beside
+       the caption), on a band of that theme's background across the window
+       (the script sets --bleed, how far the window reaches to the left) */
+    .article-embed-figure[data-theme="dark"] {
+      --canvas-bg: #000000;
+      --canvas-ink: #ffffff;
+      --muted: #8c8c8c;
+    }
+
+    .article-embed-figure[data-theme="light"] {
+      --canvas-bg: #ffffff;
+      --canvas-ink: #000000;
+      --muted: #8c8c8c;
+    }
+
+    .article-embed-figure::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--bleed, 0px);
+      width: 100vw;
+      background: var(--canvas-bg);
+      z-index: -1;
+    }
+
+    .embed-theme {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      margin: -6px 0 -6px 10px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      vertical-align: middle;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .embed-theme:hover,
+    .embed-theme:focus-visible {
+      color: var(--canvas-ink);
+      outline: none;
+    }
+
+    .embed-theme svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .article-embed-figure[data-theme="dark"] .embed-theme .icon-sun,
+    .article-embed-figure[data-theme="light"] .embed-theme .icon-moon {
+      display: none;
     }
 
     .article-embed {
@@ -2451,6 +2540,7 @@
 
     .article-embed-figure figcaption {
       margin-top: 18px;
+      padding-left: 36px;
       max-width: 760px;
       text-align: center;
       font-family: 'IBM Plex Sans', sans-serif;
@@ -4119,6 +4209,7 @@
           frame.style.height = el.offsetHeight / S + 'px';
           frame.style.transform = S === 1 ? '' : 'scale(' + S + ')';
           frame.style.left = -el.getBoundingClientRect().left + 'px';
+          el.parentNode.style.setProperty('--bleed', -el.getBoundingClientRect().left + 'px');
           if (el._fit) el._fit();
         });
       }
@@ -4163,13 +4254,41 @@
         frame.addEventListener('load', relay);
         relay();
       });
-      // each frame in the article's theme and settings, as they change here
+      // each diagram in its own theme, dark unless switched with the toggle
+      // beside its caption (remembered for each diagram)
+      var SUN = '<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.5" y1="4.5" x2="6.5" y2="6.5"/><line x1="17.5" y1="17.5" x2="19.5" y2="19.5"/><line x1="4.5" y1="19.5" x2="6.5" y2="17.5"/><line x1="17.5" y1="6.5" x2="19.5" y2="4.5"/></svg>';
+      var MOON = '<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>';
+      els.forEach(function (el) {
+        var fig = el.parentNode, cap = fig.querySelector('figcaption');
+        var key = 'tmc.embedTheme.' + (el.querySelector('iframe').getAttribute('src').split('#')[1] || '');
+        var t = 'dark';
+        try { if (localStorage.getItem(key) === 'light') t = 'light'; } catch (e) {}
+        fig.setAttribute('data-theme', t);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'embed-theme';
+        btn.innerHTML = SUN + MOON;
+        function label() { btn.setAttribute('aria-label', fig.getAttribute('data-theme') === 'dark' ? 'Show this diagram in the light theme' : 'Show this diagram in the dark theme'); }
+        label();
+        btn.addEventListener('click', function () {
+          var next = fig.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          fig.setAttribute('data-theme', next);
+          try { localStorage.setItem(key, next); } catch (e) {}
+          label();
+          sync(el.querySelector('iframe'));
+          document.dispatchEvent(new Event('embedtheme'));
+        });
+        if (cap) cap.appendChild(btn);
+      });
+      // each frame in its diagram's theme, and the article's other settings
+      // as they change here
       var SYNC = /^(band-|colour$|serif-headings$|overview-lines$)/;
       function sync(frame) {
         var d;
         try { d = frame.contentDocument; } catch (e) { return; }
         if (!d || !d.documentElement) return;
-        var src = document.documentElement, dst = d.documentElement, t = src.getAttribute('data-theme');
+        var src = document.documentElement, dst = d.documentElement, t = frame.closest('figure').getAttribute('data-theme');
+        if (t === 'light') t = null;
         if (t) dst.setAttribute('data-theme', t); else dst.removeAttribute('data-theme');
         Array.prototype.slice.call(dst.classList).forEach(function (c) { if (SYNC.test(c)) dst.classList.remove(c); });
         Array.prototype.forEach.call(src.classList, function (c) { if (SYNC.test(c)) dst.classList.add(c); });
@@ -4194,15 +4313,30 @@
       var pending = false;
       function update() {
         pending = false;
-        var bands = Array.prototype.map.call(document.querySelectorAll('#overview, .in-band, #appendix'), function (b) { return b.getBoundingClientRect(); });
+        var rect = function (b) { return b.getBoundingClientRect(); };
+        var darkPage = /^(dark|midnight)$/.test(document.documentElement.getAttribute('data-theme') || '');
+        var bands = Array.prototype.map.call(document.querySelectorAll('#overview, .in-band, #appendix' + (darkPage ? '' : ', .article-embed-figure[data-theme="dark"]')), rect);
+        var lights = darkPage ? Array.prototype.map.call(document.querySelectorAll('.article-embed-figure[data-theme="light"]'), rect) : [];
         toc.querySelectorAll('.toc-label, li').forEach(function (el) {
           var r = el.getBoundingClientRect(), y = r.top + Math.min(r.height, 22) / 2;
-          el.classList.toggle('toc-on-band', bands.some(function (b) { return b.top <= y && b.bottom >= y; }));
+          var over = function (b) { return b.top <= y && b.bottom >= y; };
+          el.classList.toggle('toc-on-band', bands.some(over));
+          el.classList.toggle('toc-on-light', lights.some(over));
+        });
+        // (and the corner controls over a diagram in the other theme)
+        var darks = darkPage ? [] : Array.prototype.map.call(document.querySelectorAll('.article-embed-figure[data-theme="dark"]'), rect);
+        document.querySelectorAll('.canvas-title, .scroll-top-btn, .progress-ring').forEach(function (el) {
+          var r = el.getBoundingClientRect(), y = (r.top + r.bottom) / 2;
+          var over = function (b) { return b.top <= y && b.bottom >= y; };
+          el.classList.toggle('over-dark-embed', darks.some(over));
+          el.classList.toggle('over-light-embed', lights.some(over));
         });
       }
       function soon() { if (!pending) { pending = true; requestAnimationFrame(update); } }
       window.addEventListener('scroll', soon, { passive: true });
       window.addEventListener('resize', soon);
+      document.addEventListener('embedtheme', soon);
+      new MutationObserver(soon).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
       update();
       setTimeout(update, 1500);
     })();
