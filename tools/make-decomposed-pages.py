@@ -61,12 +61,12 @@ INTRO = ('Each generator of the <a class="plain-link" href="../#generative-dynam
 
 b = '../'
 write('decomposed/index.html',
-      HEAD.format(b=b, title='Decomposed \u2014 The Metacrisis', site=SITE, url=SITE + 'decomposed/',
+      HEAD.format(b=b, title='Generative Dynamics: Decomposed \u2014 The Metacrisis', site=SITE, url=SITE + 'decomposed/',
                   desc='Each generator of the generative dynamics decomposed through the Complex Emergence Model.',
                   back='../', back_label='Back to the article') +
       '    <div class="diagram-top wide-top">\n'
       '    <div class="diagram-head">\n'
-      '    <h1 class="page-title"><a class="heading-link title-top" href="#">Decomposed</a></h1>\n'
+      '    <h1 class="page-title"><a class="heading-link title-top" href="#">Generative Dynamics: Decomposed</a></h1>\n'
       '    <p class="diagram-desc">' + INTRO + '</p>\n'
       '    </div>\n'
       '    </div>\n\n'
