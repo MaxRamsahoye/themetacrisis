@@ -72,8 +72,8 @@ write('decomposed/index.html',
       '    </div>\n\n'
       '    <section class="dg-view" id="view-decomposed" aria-label="Generative Dynamics: Decomposed">\n'
       '      <div class="dg-subtabs" role="group" aria-label="Categories"></div>\n'
-      '      <p class="dg-hint">Choose a category, then a generator; select any combination of scales of agency and structures, or the generator for all of them.</p>\n'
       '      <figure class="dg-figure dg-wide"></figure>\n'
+      '      <p class="dg-hint">Choose a category, then a generator; select any combination of scales of agency and structures, or the generator for all of them.</p>\n'
       '      <div class="dg-panel" aria-live="polite"></div>\n'
       '    </section>\n' + FOOT.format(b=b, scripts=DIAGRAM_SCRIPTS.format(b=b)))
 print('Wrote decomposed/index.html')
