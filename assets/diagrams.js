@@ -331,13 +331,15 @@
     var bar = view.querySelector('.dg-subtabs'), fig = view.querySelector('.dg-figure'), out = panel(view);
     var short = function (d) { return d.title.split(':')[0].replace(/ Crisis$/, ''); };
     bar.innerHTML = ctDomains.map(function (d) { return '<button class="dg-subtab" type="button" data-key="' + d.id + '">' + short(d) + '</button>'; }).join('');
-    var COLX = [130, 470, 860], COLW = [230, 330, 330], ROW = 62, H = 48, TOP = 40;
+    var COLX = [130, 470, 860], COLW = [230, 330, 330], ROW = 62, H = 48, TOP = 40, BRANCH_GAP = 34;
     function draw(d) {
-      var byId = {}, leaves = 0, nodes = [], links = '';
-      // places: each leaf a row of its own; a parent at the middle of its children
+      var byId = {}, cur = TOP, nodes = [], links = '', firstBranch = true;
+      // places: each leaf a row of its own; a parent at the middle of its
+      // children; a gap between one branch of the domain and the next
       function place(n, depth, parent) {
         n.depth = depth; n.parentNode = parent; byId[n.id] = n;
-        if (!n.children.length || depth === 2) { n.y = TOP + (leaves++) * ROW + H / 2; }
+        if (depth === 1) { if (!firstBranch) cur += BRANCH_GAP; firstBranch = false; }
+        if (!n.children.length || depth === 2) { n.y = cur + H / 2; cur += ROW; }
         else {
           n.children.forEach(function (c) { place(c, depth + 1, n); });
           n.y = (n.children[0].y + n.children[n.children.length - 1].y) / 2;
@@ -355,7 +357,7 @@
         var title = n.depth === 0 ? n.title.replace(': ', ': ') : n.title;
         return boxSvg(n.id, COLX[n.depth], n.y, w, h, n.depth === 0 ? short(n) + ' Crisis' : title, size, n.depth === 0 ? 20 : 34);
       }).join('');
-      var hgt = TOP + leaves * ROW + 10;
+      var hgt = cur + 10;
       var root = svg(fig, '0 0 1200 ' + Math.max(hgt, 160), '<g>' + links + '</g><g>' + boxes + '</g>');
       var choose = selectable(root, function (id) {
         var n = byId[id], trail = [], p = n.parentNode;
