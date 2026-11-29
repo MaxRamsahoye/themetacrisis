@@ -876,8 +876,11 @@
           '<div class="mx-scroll"><table class="mx-table mx-matrix"><thead><tr><th scope="col">Generator</th>' +
           ordered.map(function (t) { return '<th scope="col"' + (t.id === T ? ' class="is-hl"' : '') + '>' + t.label + (t.sub ? '<span>' + t.sub + '</span>' : '') + '</th>'; }).join('') +
           '</tr></thead><tbody>' +
-          bridgeCategories.map(function (c) {
-            var its = catItems[c.id], inCat = c.id === state.cat;
+          // (the chosen category's generators first, the chosen generator
+          // first among them)
+          bridgeCategories.slice().sort(function (a, b) { return (b.id === state.cat) - (a.id === state.cat); }).map(function (c) {
+            var inCat = c.id === state.cat;
+            var its = catItems[c.id].slice().sort(function (a, b) { return inCat && G ? (b.id === G) - (a.id === G) : 0; });
             return its.map(function (it, j) {
               var hl = inCat && (!G || G === it.id);
               return '<tr class="' + (j === 0 ? 'mx-group' : '') + (hl ? ' is-hl' : '') + '"><th scope="row">' +
