@@ -103,6 +103,17 @@
       '<path class="dg-hit" d="' + d + '"/></g>';
   }
 
+  // a connection at right angles: down from one box to a shared rail,
+  // across, and down into another, ending in a small solid arrowhead
+  function elbowSvg(id, x1, y1, x2, y2, railY, label) {
+    var end = y2 - 9;
+    var d = 'M' + x1 + ',' + y1 + ' V' + railY + ' H' + x2 + ' V' + end;
+    return '<g class="dg-edge" data-id="' + id + '" tabindex="0" role="button" aria-label="' + esc(label) + '">' +
+      '<path class="dg-stroke dg-curve" d="' + d + '" stroke-linejoin="round"/>' +
+      '<polygon class="dg-arrowhead" points="' + (x2 - 5.5) + ',' + (end - 1) + ' ' + (x2 + 5.5) + ',' + (end - 1) + ' ' + x2 + ',' + (y2 - 1) + '"/>' +
+      '<path class="dg-hit" d="M' + x2 + ',' + railY + ' V' + end + '"/></g>';
+  }
+
   function svg(el, viewBox, inner) {
     el.innerHTML = '<svg xmlns="' + NS + '" viewBox="' + viewBox + '" role="img">' + inner + '</svg>';
     return el.firstChild;
@@ -633,7 +644,9 @@
       });
       d.parts.forEach(function (pt, i) {
         var id = 'part-' + i, x = XS[i], sx = GX + (x - GX) * 0.32;
-        lines += straightSvg('gd--' + id, sx, GY - 8 + GH / 2, x, CY - 8 - CH / 2, plain(d.title) + ' in the ' + pt.structure);
+        // (one line down from the dynamic to a rail, then down to each)
+        var top = GY - 8 + GH / 2, bot = CY - 8 - CH / 2;
+        lines += elbowSvg('gd--' + id, GX, top, x, bot, top + (bot - top) * 0.5, plain(d.title) + ' in the ' + pt.structure);
         var b = boxSvg(id, x, CY - 8, CW, CH, pt.name, 18, 13);
         cards += sub(b, x, CY, pt.structure);
       });
@@ -644,6 +657,8 @@
       function on(partId) {
         var e = root.querySelector('.dg-edge[data-id="gd--' + partId + '"]'), c = root.querySelector('.dg-node[data-id="' + partId + '"]');
         [e, c].forEach(function (n) { if (n) n.classList.add('is-on'); });
+        // (drawn last, so that its share of the trunk and rail shows over the rest)
+        if (e) e.parentNode.appendChild(e);
         root.querySelector('.dg-node[data-id="gd"]').classList.add('is-on');
       }
       // (any combination of scales and structures, each click adding or
