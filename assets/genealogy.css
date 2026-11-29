@@ -1,0 +1,215 @@
+/* The Genealogy pages: an index of the genealogies, as cards, and a page for
+   each (after the Supplements of mechanicsofmetautopia.ai), in the
+   article's type. Shares the site's colours (site.css). */
+
+body.genealogy-page {
+  background: var(--canvas-bg);
+  color: var(--canvas-ink);
+}
+
+.site-footer { display: none; }
+
+/* the top section, on the band */
+.genealogy-top {
+  position: relative;
+  z-index: 0;
+  margin-bottom: 176px;
+}
+
+.genealogy-top::before {
+  content: '';
+  position: absolute;
+  top: -180px;
+  bottom: -96px;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: var(--band-bg);
+  z-index: -1;
+}
+
+.genealogy-top .page-title a { color: inherit; text-decoration: none; }
+
+.genealogy-top .page-intro {
+  margin-bottom: 0;
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.genealogy-kicker {
+  margin: 0 0 14px;
+  font-family: var(--mono-caps);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.genealogy-kicker a { color: inherit; text-decoration: none; }
+.genealogy-kicker a:hover { color: var(--canvas-ink); }
+
+@media (max-width: 600px) {
+  .genealogy-top { margin-bottom: 140px; }
+  .genealogy-top::before { top: -140px; bottom: -80px; }
+}
+
+/* the site name in the top-right corner, as on the other pages */
+.site-title,
+body.footer-in-view .site-title {
+  position: absolute;
+  z-index: 10;
+  top: 32px;
+  right: 40px;
+  left: auto;
+  bottom: auto;
+  margin: 0;
+  text-align: right;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 960px) {
+  .site-title, body.footer-in-view .site-title { top: 26px; right: 24px; }
+}
+
+@media (max-width: 600px) {
+  .site-title, body.footer-in-view .site-title { top: 22px; right: 16px; }
+}
+
+/* the index: a card for each genealogy */
+.essay-list {
+  width: var(--wide-col);
+  margin-left: calc((100% - var(--wide-col)) / 2);
+  padding-bottom: 160px;
+}
+
+.essay-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.essay-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 26px 26px 28px;
+  border: 1.5px solid color-mix(in srgb, currentColor 28%, transparent);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.essay-card:hover,
+.essay-card:focus-visible {
+  border-color: var(--link-blue);
+  background: color-mix(in srgb, var(--link-blue) 8%, transparent);
+  outline: none;
+}
+
+.card-kicker {
+  margin: 0 0 8px;
+  font-family: var(--mono-caps);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.card-title {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.card-desc {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+  .essay-list { padding-bottom: 96px; }
+}
+
+/* a genealogy: the article's type */
+.genealogy-body {
+  padding-bottom: 140px;
+  font-family: var(--serif);
+  font-size: clamp(20px, 0.485vw + 14.3px, 23px);
+  line-height: 1.3;
+}
+
+.genealogy-body p { margin: 0 0 18px; }
+
+.genealogy-body h4 {
+  margin: 48px 0 14px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.62em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.genealogy-body .dash-list {
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.genealogy-body .dash-list li {
+  margin-bottom: 18px;
+  padding-left: 1.3em;
+  text-indent: -1.3em;
+}
+
+.genealogy-body .live-list > li::before { content: '\2014\00a0\00a0'; }
+
+.genealogy-body .live-sub {
+  margin: 14px 0 0;
+}
+
+.genealogy-body .live-sub li::before {
+  content: '\25CB\00a0\00a0';
+  font-size: 0.75em;
+  vertical-align: 0.1em;
+}
+
+.genealogy-body strong { font-weight: 600; }
+
+/* links: to other sites in the accent; into The Civilisational Map's
+   entries as the text around them (as in the article) */
+.genealogy-body a {
+  color: var(--link-blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.genealogy-body a[href*="/civilisationtheory/#"] {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* (over the site's own link colours: entries into The Civilisational Map as
+   the text around them; the headings' self-links as headings) */
+html .genealogy-body a[href*="/civilisationtheory/#"],
+html.colour .genealogy-body a[href*="/civilisationtheory/#"] {
+  color: inherit;
+  text-decoration: none;
+}
+
+.genealogy-body .heading-link {
+  color: inherit;
+  text-decoration: none;
+}

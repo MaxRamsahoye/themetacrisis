@@ -75,7 +75,7 @@
 
   (function () {
     var base = new URL('../', script.src);
-    var pages = [['Article', ''], ['Diagrams', 'diagrams/']];
+    var pages = [['Article', ''], ['Diagrams', 'diagrams/'], ['Genealogy', 'genealogy/']];
     // pages that count as one of those sections (none yet)
     var sectionOf = {};
     var nav = document.createElement('nav');

@@ -575,3 +575,9 @@ html.embed body {
 
 /* (the bracket that joins a generator to its sub-entries) */
 .dg-figure .dg-bracket { fill: none; stroke: color-mix(in srgb, var(--canvas-ink) 22%, var(--canvas-bg)); stroke-width: 1.25; stroke-linejoin: round; }
+
+/* (in the article, the attractors' trajectories drawn smaller) */
+html.embed #view-trajectories .dg-figure svg {
+  max-width: 660px;
+  margin: 0 auto;
+}
