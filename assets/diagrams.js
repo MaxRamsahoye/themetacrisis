@@ -871,7 +871,8 @@
             var l = links.filter(function (x) { return x.gen === G && x.to === t.id; })[0];
             return '<td' + (t.id === T ? ' class="is-hl"' : '') + '>' + (l ? l.how : '') + '</td>';
           }).join('') + '</tr></tbody></table></div>';
-        html += '<h3 class="dg-eyebrow" style="margin-top:88px">' + opts.table + '</h3>' +
+        // (set apart: a rule across the page, then a heading of its own)
+        html += '<hr class="dg-divider"><h2 class="dg-section-head">' + opts.table + '</h2>' +
           '<div class="mx-scroll"><table class="mx-table mx-matrix"><thead><tr><th scope="col">Generator</th>' +
           ordered.map(function (t) { return '<th scope="col"' + (t.id === T ? ' class="is-hl"' : '') + '>' + t.label + (t.sub ? '<span>' + t.sub + '</span>' : '') + '</th>'; }).join('') +
           '</tr></thead><tbody>' +
@@ -977,7 +978,7 @@
     bridge('view-gd-as', bridgeAttractors, links, {
       heading: 'Attractor States', tall: true, outHead: 'Where it leads', inHead: 'How the generative dynamics lead here',
       targetWord: 'attractor', lineEyebrow: 'how a generator drives towards an attractor',
-      dashedEyebrow: 'the generator inverted: towards the third attractor', table: 'The generative dynamics and the attractors',
+      dashedEyebrow: 'the generator inverted: towards the third attractor', table: 'All Generators and Attractors',
       order: ['destruction', 'control', 'alignment'],
       perGen: { alignment: typeof bridgeInversions !== 'undefined' ? bridgeInversions : {},
         destruction: typeof bridgeDestruction !== 'undefined' ? bridgeDestruction : {},

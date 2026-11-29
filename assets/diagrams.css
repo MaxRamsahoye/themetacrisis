@@ -792,6 +792,20 @@ html[data-theme="dark"] .dg-panel .mx-table {
 .dg-panel .mx-matrix.mx-wide td { font-size: 0.82em; padding-left: 14px; padding-right: 14px; }
 .dg-panel .mx-matrix.mx-wide tbody th { width: 14%; }
 
+/* (a section of the panel set apart: a rule across the whole window, with
+   room above and below it, then a larger heading) */
+.dg-panel .dg-divider {
+  width: 100vw;
+  margin: 112px 0 96px calc(50% - 50vw);
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--canvas-ink) 18%, transparent);
+}
+.dg-panel h2.dg-section-head {
+  margin: 0 0 8px;
+  font-size: clamp(30px, 1.2vw + 16px, 36px);
+  line-height: 1.15;
+}
+
 /* (a quotation in the panel beneath a diagram) */
 .dg-panel .dg-quote { margin: 22px 0; padding-left: 22px; border-left: 2px solid color-mix(in srgb, currentColor 30%, transparent); }
 .dg-panel .dg-quote p { margin: 0; font-style: italic; }
