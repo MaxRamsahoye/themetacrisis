@@ -576,6 +576,12 @@ html.embed body {
 /* (the bracket that joins a generator to its sub-entries) */
 .dg-figure .dg-bracket { fill: none; stroke: color-mix(in srgb, var(--canvas-ink) 22%, var(--canvas-bg)); stroke-width: 1.25; stroke-linejoin: round; }
 
+/* (the bridges: a dashed line to the third attractor; what a selected
+   category or outcome leads to, marked) */
+.dg-edge.dg-dashed .dg-stroke { stroke-dasharray: 6 6; }
+.dg-edge.is-near .dg-arrowhead { fill: color-mix(in srgb, var(--dg-accent) 55%, var(--canvas-bg)); }
+.dg-node.is-near .dg-box { stroke: color-mix(in srgb, var(--dg-accent) 55%, var(--canvas-bg)); }
+
 /* (in the article, the attractors' trajectories at 1000px (1.15 times their earlier 870px), reaching past
    the text column while the window has room) */
 html.embed #view-trajectories .dg-figure { overflow: visible; }
