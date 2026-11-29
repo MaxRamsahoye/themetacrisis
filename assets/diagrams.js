@@ -147,9 +147,9 @@
     'generative-decomposed-alt': { section: 'view-decomposed', title: 'Generative Dynamics: Decomposed', slug: 'generative-dynamics-decomposed', wideDesc: true,
       desc: 'The <a href="../#generative-dynamics">generative dynamics</a> decomposed through <a href="https://maxramsahoye.github.io/complexemergencemodel.systems/" target="_blank" rel="noopener"><em>The Complex Emergence Model</em></a>: every generator a system dynamic of the metastructure, co-produced at every scale of agency and in every civilisational structure &ndash; and so irreducible to any one of them. Choose a category, then a generator.' },
     'generative-pc-alt': { section: 'view-gd-pc', title: 'Generative Dynamics → Problem Complex', slug: 'generative-dynamics-problem-complex', wideDesc: true,
-      desc: 'How the <a href="../#generative-dynamics">generative dynamics</a> (re)produce the <a href="../#problem-complex">problem complex</a>: choose one of the six categories to see its generators, and the crises each gives rise to across the six domains.' },
+      desc: 'How the <a href="../#generative-dynamics">generative dynamics</a> (re)produce the <a href="../#problem-complex">problem complex</a>: choose any combination of categories, generators, domains and lines to see how the generators give rise to crises across the six domains.' },
     'generative-as-alt': { section: 'view-gd-as', title: 'Generative Dynamics → Attractor States', slug: 'generative-dynamics-attractor-states', wideDesc: true,
-      desc: 'How the <a href="../#generative-dynamics">generative dynamics</a> vector towards the <a href="../#attractor-states">attractor states</a>: choose a category to see its generators, and where each leads &ndash; decentralised destruction by default, centralised control as a counter-reaction and, dashed, the third attractor, reached only by inverting them.' },
+      desc: 'How the <a href="../#generative-dynamics">generative dynamics</a> vector towards the <a href="../#attractor-states">attractor states</a>: choose any combination of categories, generators, attractors and lines to see where the generators lead &ndash; decentralised destruction by default, centralised control as a counter-reaction and, dashed, the third attractor, reached only by inverting them.' },
     'attractors-main': { section: 'view-trajectories', title: 'Attractor States: Trajectories', slug: 'attractor-states',
       desc: 'The <a href="../#attractor-states">attractor states</a> towards which the generative dynamics vector: the three trajectories from the world-system as it stands.' },
     'attractors-matrix-alt': { section: 'view-matrix', title: 'Attractor States: Matrix', slug: 'attractor-states-matrix', wideDesc: true,
@@ -602,9 +602,14 @@
         [e, c].forEach(function (n) { if (n) n.classList.add('is-on'); });
         root.querySelector('.dg-node[data-id="gd"]').classList.add('is-on');
       }
-      var choose = selectable(root, function (id) {
-        if (id === 'gd') {
-          d.parts.forEach(function (pt, i) { on('part-' + i); });
+      // (any combination of scales and structures, each click adding or
+      // removing one; the dynamic itself, or none, all of them)
+      var picks = [];
+      function paint() {
+        root.querySelectorAll('.is-on').forEach(function (n) { n.classList.remove('is-on'); });
+        var ids = picks.length ? picks : d.parts.map(function (pt, i) { return 'part-' + i; });
+        ids.forEach(on);
+        if (!picks.length) {
           out.innerHTML = '<p class="dg-eyebrow">' + d.cat + ' &middot; metastructure</p><h2>' + d.title + '</h2><p>' + d.desc + '</p>' +
             (d.quote ? '<blockquote class="dg-quote"><p>' + d.quote + '</p><p class="dg-quote-source">' + d.source + '</p></blockquote>' : '') +
             '<h3 class="dg-eyebrow" style="margin-top:22px">Decomposed</h3>' +
@@ -612,11 +617,32 @@
             sourceNote(d);
           return;
         }
-        var partId = id.replace(/^gd--/, ''), pt = d.parts[+partId.split('-')[1]];
-        on(partId);
-        out.innerHTML = '<p class="dg-eyebrow">' + pt.structure + ' &middot; ' + pt.name + '</p><h2>' + d.title + ': ' + pt.name + '</h2><p>' + pt.text + '</p>' + sourceNote(d);
+        out.innerHTML = picks.map(function (partId) {
+          var pt = d.parts[+partId.split('-')[1]];
+          return '<div class="dg-block"><p class="dg-eyebrow">' + pt.structure + ' &middot; ' + pt.name + '</p><h2>' + d.title + ': ' + pt.name + '</h2><p>' + pt.text + '</p></div>';
+        }).join('') + sourceNote(d) + '<p class="dg-hint">Select any combination of scales and structures; select one again to remove it, or the dynamic for all of them.</p>';
+      }
+      function pickEl(el) {
+        var id = el.getAttribute('data-id');
+        if (id === 'gd') picks = [];
+        else {
+          var partId = id.replace(/^gd--/, ''), i = picks.indexOf(partId);
+          if (i >= 0) picks.splice(i, 1); else picks.push(partId);
+        }
+        paint();
+      }
+      root.addEventListener('click', function (e) {
+        var el = e.target.closest('.dg-edge, .dg-node');
+        if (el && root.contains(el)) pickEl(el);
       });
-      choose('gd');
+      root.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var el = e.target.closest('.dg-edge, .dg-node');
+        if (!el) return;
+        e.preventDefault();
+        pickEl(el);
+      });
+      paint();
     }
     // (the model's own three in its words; the rest after it, their
     // definitions from The Civilisational Map)
@@ -652,9 +678,9 @@
     if (!view || typeof bridgeCategories === 'undefined' || typeof ctCategories === 'undefined') return;
     var fig = view.querySelector('.dg-figure'), out = panel(view);
     var AX = 125, AW = 210, AH = 62, BX = 500, BW = 270, BH = 74, CX = 1035, CW = 290, CH = 80;
-    var TOP = 100, SPAN = 500;
-    var gens = {};
-    ctCategories.forEach(function (c) { c.items.forEach(function (it) { gens[it.id] = it; }); });
+    var TOP = 100, MIN_SPAN = 500, GP = 88;
+    var gens = {}, catOfGen = {};
+    ctCategories.forEach(function (c, i) { c.items.forEach(function (it) { gens[it.id] = it; catOfGen[it.id] = bridgeCategories[i].id; }); });
     var catItems = {};
     bridgeCategories.forEach(function (c, i) { catItems[c.id] = ctCategories[i].items; });
     var catOf = {};
@@ -674,36 +700,53 @@
       });
       return res;
     }
-    var genLink = function (catLink, g) { return '<a href="https://maxramsahoye.github.io/civilisationtheory/#' + g + '" target="_blank" rel="noopener">' + gens[g].title + '</a>'; };
-    function draw(catId, pickId) {
+    var genLink = function (g) { return '<a href="https://maxramsahoye.github.io/civilisationtheory/#' + g + '" target="_blank" rel="noopener">' + gens[g].title + '</a>'; };
+    // the selection: any combination of categories (at least one, whose
+    // generators are shown), generators, what they lead to, and lines;
+    // each click adds or removes one
+    var state = { cats: [bridgeCategories[0].id], picks: [] };
+    var has = function (arr, x) { return arr.indexOf(x) >= 0; };
+    function toggle(arr, x) { var i = arr.indexOf(x); if (i >= 0) arr.splice(i, 1); else arr.push(x); }
+    function draw() {
+      var cats = bridgeCategories.map(function (c) { return c.id; }).filter(function (id) { return has(state.cats, id); });
+      var items = [];
+      cats.forEach(function (c) { items = items.concat(catItems[c]); });
+      // (anything no longer shown leaves the selection)
+      state.picks = state.picks.filter(function (k) {
+        var g = k.split('--')[0];
+        return gens[g] ? has(cats, catOfGen[g]) : true;
+      });
+      var n = items.length, SPAN = Math.max(MIN_SPAN, (n - 1) * GP), PITCH = n > 1 ? Math.min(102, SPAN / (n - 1)) : 0;
       var cy = {}, gy = {}, ty = {};
       bridgeCategories.forEach(function (c, i) { cy[c.id] = TOP + i * SPAN / (bridgeCategories.length - 1); });
-      var items = catItems[catId], n = items.length, PITCH = Math.min(102, SPAN / Math.max(n - 1, 1));
       items.forEach(function (it, i) { gy[it.id] = TOP + SPAN / 2 + (i - (n - 1) / 2) * PITCH; });
       targets.forEach(function (t, i) { ty[t.id] = TOP + (targets.length === 1 ? SPAN / 2 : i * SPAN / (targets.length - 1)); });
-      var links = genLinks(catId);
+      var links = [];
+      cats.forEach(function (c) { links = links.concat(genLinks(c)); });
       var heads = ['Generative Dynamics', 'Generators', opts.heading].map(function (h, i) {
         var x = [AX - AW / 2, BX - BW / 2, CX + CW / 2][i];
         return '<text class="dg-small" x="' + x + '" y="' + (TOP - 64) + '" font-size="13"' + (i === 2 ? ' text-anchor="end"' : '') + '>' + h + '</text>';
       }).join('');
-      // the chosen category joined to its generators
-      var x1 = AX + AW / 2, x2 = BX - BW / 2, xm = x1 + 30, br = '';
-      items.forEach(function (it) {
-        var sub = !!it.parent, xe = x2 + (sub ? 44 : 0);
-        br += '<path class="dg-bracket" data-gen="' + it.id + '" d="M' + x1 + ',' + cy[catId] + ' H' + xm + ' V' + gy[it.id] + ' H' + (xe - 1) + '"/>';
+      // each chosen category joined to its generators
+      var x1 = AX + AW / 2, x2 = BX - BW / 2, br = '';
+      cats.forEach(function (c, k) {
+        var xm = x1 + 22 + k * 8;
+        catItems[c].forEach(function (it) {
+          var xe = x2 + (it.parent ? 44 : 0);
+          br += '<path class="dg-bracket" data-gen="' + it.id + '" d="M' + x1 + ',' + cy[c] + ' H' + xm + ' V' + gy[it.id] + ' H' + (xe - 1) + '"/>';
+        });
       });
       var lines = links.map(function (l) {
-        var sub = !!gens[l.gen].parent;
-        return hcurveSvg(l.gen + '--' + l.to, BX + BW / 2 + (sub ? 0 : 0), gy[l.gen], CX - CW / 2, ty[l.to],
+        return hcurveSvg(l.gen + '--' + l.to, BX + BW / 2, gy[l.gen], CX - CW / 2, ty[l.to],
           plain(gens[l.gen].title) + ' to ' + plain(targetOf[l.to].label), { dashed: l.cat.dashed });
       }).join('');
-      var cats = bridgeCategories.map(function (c) {
+      var catCards = bridgeCategories.map(function (c) {
         return boxSvg('cat:' + c.id, AX, cy[c.id], AW, AH, c.label, 17, 22)
-          .replace('class="dg-node"', 'class="dg-node dg-cat' + (c.id === catId ? ' is-chosen' : '') + '"');
+          .replace('class="dg-node"', 'class="dg-node dg-cat' + (has(cats, c.id) ? ' is-chosen' : '') + '"');
       }).join('');
       var mids = items.map(function (it) {
         var sub = !!it.parent, w = sub ? BW - 44 : BW;
-        var b = boxSvg(it.id, BX + (sub ? 22 : 0), gy[it.id], w, Math.min(BH, PITCH - 14), it.title, 16, sub ? 26 : 30);
+        var b = boxSvg(it.id, BX + (sub ? 22 : 0), gy[it.id], w, Math.min(BH, (PITCH || 100) - 14), it.title, 16, sub ? 26 : 30);
         return sub ? b.replace('class="dg-node"', 'class="dg-node dg-sub"') : b;
       }).join('');
       var ends = targets.map(function (t) {
@@ -712,75 +755,83 @@
           .replace(/(<text class="dg-label dg-serif"[^>]*y=")([\d.]+)/, function (m, a, y) { return a + (parseFloat(y) - 9); });
         return b;
       }).join('');
-      var root = svg(fig, '0 0 1200 ' + (TOP + SPAN + 60), heads + '<g>' + br + '</g><g>' + lines + '</g><g>' + cats + mids + ends + '</g>');
-      // (a card selected: its lines, and the cards at their other ends,
-      // selected with it)
-      function near(id) {
-        var cls = 'is-on';
-        root.querySelectorAll('.dg-edge').forEach(function (e) {
-          var ab = e.getAttribute('data-id').split('--');
-          if (ab[0] === id || ab[1] === id) {
-            e.classList.add(cls);
-            var other = root.querySelector('.dg-node[data-id="' + (ab[0] === id ? ab[1] : ab[0]) + '"]');
-            if (other) other.classList.add(cls);
-          }
+      var root = svg(fig, '0 0 1200 ' + (TOP + SPAN + 60), heads + '<g>' + br + '</g><g>' + lines + '</g><g>' + catCards + mids + ends + '</g>');
+      var node = function (id) { return root.querySelector('.dg-node[data-id="' + id + '"]'); };
+      var on = function (el) { if (el) el.classList.add('is-on'); };
+      // what is lit: with nothing picked, the chosen categories in full; else
+      // each pick, its lines and the cards at their other ends
+      var picks = state.picks;
+      root.querySelectorAll('.dg-edge').forEach(function (e) {
+        var id = e.getAttribute('data-id'), ab = id.split('--');
+        if (!picks.length || has(picks, id) || has(picks, ab[0]) || has(picks, ab[1])) { on(e); on(node(ab[0])); on(node(ab[1])); }
+      });
+      if (!picks.length) cats.forEach(function (c) { on(node('cat:' + c)); catItems[c].forEach(function (it) { on(node(it.id)); }); });
+      picks.forEach(function (k) { if (k.indexOf('--') < 0) on(node(k)); });
+      root.querySelectorAll('.dg-edge.is-on').forEach(function (e) { e.classList.toggle('is-picked', has(picks, e.getAttribute('data-id'))); });
+      picks.forEach(function (k) { var n = node(k); if (n) n.classList.add('is-picked'); });
+      root.querySelectorAll('.dg-bracket').forEach(function (b) {
+        var g = node(b.getAttribute('data-gen'));
+        b.classList.toggle('is-on', !!(g && g.classList.contains('is-on')));
+      });
+      // the panel: an entry for each pick, or for each chosen category
+      var blocks = [];
+      if (!picks.length) {
+        cats.forEach(function (c) {
+          var cat = catOf[c], mine = catLinks.filter(function (l) { return l.from === c; });
+          blocks.push('<p class="dg-eyebrow">Generative dynamics &middot; category</p><h2>' + cat.label + '</h2><p>' + cat.desc + '</p>' +
+            '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
+            list(mine.map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.how; })));
         });
       }
-      var cat = catOf[catId];
-      function catPanel() {
-        var mine = catLinks.filter(function (l) { return l.from === catId; });
-        out.innerHTML = '<p class="dg-eyebrow">Generative dynamics &middot; category</p><h2>' + cat.label + '</h2><p>' + cat.desc + '</p>' +
-          '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
-          list(mine.map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.how; })) +
-          '<p class="dg-hint">Select a generator, ' + opts.targetWord + ' or line; or another category.</p>';
-      }
-      // (the brackets from the category to each selected generator, selected too)
-      function brackets() {
-        root.querySelectorAll('.dg-bracket').forEach(function (b) {
-          var g = root.querySelector('.dg-node[data-id="' + b.getAttribute('data-gen') + '"]');
-          b.classList.toggle('is-on', !!(g && g.classList.contains('is-on')));
-        });
-      }
-      var choose = selectable(root, function (id, el) { pickIn(id, el); brackets(); });
-      function pickIn(id, el) {
-        if (id.indexOf('cat:') === 0) {
-          var next = id.slice(4);
-          if (next !== catId) { draw(next); return; }
-          // (the category: its generators, all their lines and all they lead to)
-          root.querySelectorAll('.dg-edge').forEach(function (e) {
-            e.classList.add('is-on');
-            e.getAttribute('data-id').split('--').forEach(function (k) {
-              var n = root.querySelector('.dg-node[data-id="' + k + '"]');
-              if (n) n.classList.add('is-on');
-            });
-          });
-          catPanel();
-          return;
+      picks.forEach(function (k) {
+        if (k.indexOf('--') >= 0) {
+          var ab = k.split('--'), gl = links.filter(function (x) { return x.gen === ab[0] && x.to === ab[1]; })[0];
+          if (!gl) return;
+          var others = gl.cat.gens.filter(function (g) { return g !== ab[0]; });
+          blocks.push('<p class="dg-eyebrow">' + catOf[gl.cat.from].label + ' &middot; ' + (gl.cat.dashed ? opts.dashedEyebrow : opts.lineEyebrow) + '</p><h2>' + gens[ab[0]].title + ' → ' + targetOf[ab[1]].label + '</h2><p>' + gl.cat.how + '</p>' +
+            (others.length ? '<p class="dg-hint">Together with ' + others.map(genLink).join(', ') + '.</p>' : ''));
+        } else if (gens[k]) {
+          var g = gens[k], mine = links.filter(function (l) { return l.gen === k; });
+          blocks.push('<p class="dg-eyebrow">' + catOf[catOfGen[k]].label + (g.parent ? ' &middot; ' + gens[g.parent].title : '') + ' &middot; generator</p><h2>' + g.title + '</h2><p>' + g.desc + '</p>' +
+            '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
+            list(mine.map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.cat.how; })) +
+            '<p class="dg-hint">Its entry in <a href="https://maxramsahoye.github.io/civilisationtheory/#' + k + '" target="_blank" rel="noopener">The Civilisational Map</a>.</p>');
+        } else if (targetOf[k]) {
+          var t = targetOf[k];
+          blocks.push('<p class="dg-eyebrow">' + (t.sub || opts.eyebrow) + '</p><h2>' + t.label + '</h2>' + (t.desc ? '<p>' + t.desc + '</p>' : '') +
+            '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.inHead + '</h3>' +
+            list(cats.map(function (c) {
+              var l = catLinks.filter(function (x) { return x.from === c && x.to === k; })[0];
+              return l ? '<strong>' + catOf[c].label + ':</strong> ' + l.how + ' <span class="dg-through">Through ' + l.gens.map(genLink).join(', ') + '.</span>' : '';
+            }).filter(Boolean)));
         }
-        if (el.classList.contains('dg-node')) {
-          near(id);
-          if (gens[id]) {
-            var g = gens[id], mine = links.filter(function (l) { return l.gen === id; });
-            out.innerHTML = '<p class="dg-eyebrow">' + cat.label + (g.parent ? ' &middot; ' + gens[g.parent].title : '') + ' &middot; generator</p><h2>' + g.title + '</h2><p>' + g.desc + '</p>' +
-              '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
-              list(mine.map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.cat.how; })) +
-              '<p class="dg-hint">Its entry in <a href="https://maxramsahoye.github.io/civilisationtheory/#' + id + '" target="_blank" rel="noopener">The Civilisational Map</a>.</p>';
-          } else {
-            var t = targetOf[id], l = catLinks.filter(function (x) { return x.from === catId && x.to === id; })[0];
-            out.innerHTML = '<p class="dg-eyebrow">' + (t.sub || opts.eyebrow) + '</p><h2>' + t.label + '</h2>' + (t.desc ? '<p>' + t.desc + '</p>' : '') +
-              '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.inHead + ' &middot; ' + cat.label + '</h3>' +
-              (l ? '<p>' + l.how + '</p><p class="dg-hint">Through ' + l.gens.map(function (g) { return genLink(l, g); }).join(', ') + '.</p>' : '');
-          }
-          return;
-        }
-        var ab = id.split('--'), gl = links.filter(function (x) { return x.gen === ab[0] && x.to === ab[1]; })[0];
-        var others = gl.cat.gens.filter(function (g) { return g !== ab[0]; });
-        out.innerHTML = '<p class="dg-eyebrow">' + cat.label + ' &middot; ' + (gl.cat.dashed ? opts.dashedEyebrow : opts.lineEyebrow) + '</p><h2>' + gens[ab[0]].title + ' → ' + targetOf[ab[1]].label + '</h2><p>' + gl.cat.how + '</p>' +
-          (others.length ? '<p class="dg-hint">Together with ' + others.map(function (g) { return genLink(gl.cat, g); }).join(', ') + '.</p>' : '');
-      }
-      if (pickId) choose(pickId); else choose('cat:' + catId);
+      });
+      out.innerHTML = blocks.map(function (b) { return '<div class="dg-block">' + b + '</div>'; }).join('') +
+        '<p class="dg-hint">Select any cards or lines, in any column, to combine them; select one again to remove it.</p>';
     }
-    draw(bridgeCategories[0].id, opts.start);
+    function pick(el) {
+      var id = el.getAttribute('data-id');
+      if (id.indexOf('cat:') === 0) {
+        var c = id.slice(4);
+        if (has(state.cats, c) && state.cats.length === 1) state.picks = [];
+        else toggle(state.cats, c);
+      } else toggle(state.picks, id);
+      draw();
+      var again = fig.querySelector('[data-id="' + id + '"]');
+      if (again && el === document.activeElement) again.focus();
+    }
+    fig.addEventListener('click', function (e) {
+      var el = e.target.closest('.dg-edge, .dg-node');
+      if (el && fig.contains(el)) pick(el);
+    });
+    fig.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var el = e.target.closest('.dg-edge, .dg-node');
+      if (!el) return;
+      e.preventDefault();
+      pick(el);
+    });
+    draw();
   }
 
   function generativeProblems() {

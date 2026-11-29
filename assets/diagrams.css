@@ -585,6 +585,11 @@ html.embed body {
 .dg-node.dg-cat.is-chosen .dg-box { fill: var(--dg-accent-tint); stroke: var(--dg-accent); stroke-width: 1.75; }
 .dg-node.dg-cat.is-chosen text.dg-label { fill: var(--dg-accent); }
 .dg-figure .dg-bracket.is-on { stroke: var(--dg-accent); }
+/* (several selections at once: each its own entry in the panel) */
+.dg-panel .dg-block + .dg-block { margin-top: 44px; padding-top: 36px; border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+.dg-panel .dg-through { color: var(--muted); }
+.dg-node.is-picked .dg-box { stroke-width: 2.5; }
+
 /* (a second row of tabs, beneath the first) */
 .dg-subtabs.dg-subtabs-2 { margin-top: -8px; }
 
