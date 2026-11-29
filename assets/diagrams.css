@@ -644,6 +644,10 @@ html.embed body {
 .dg-figure .dg-edge.is-hover:not(.is-on) .dg-stroke { stroke: var(--canvas-ink); }
 .dg-figure .dg-edge.is-hover:not(.is-on) .dg-arrowhead { fill: var(--canvas-ink); }
 .dg-figure .dg-edge.is-on:not(.is-picked) .dg-curve { stroke-width: 1.75; }
+/* (a generator's lines as one of its category's, not named by it: lighter) */
+.dg-figure .dg-edge.dg-indirect .dg-curve { stroke-width: 1; stroke-opacity: 0.6; }
+.dg-figure .dg-edge.dg-indirect .dg-arrowhead { opacity: 0.6; }
+.dg-figure .dg-edge.dg-indirect.is-on:not(.is-picked) .dg-curve { stroke-width: 1.1; }
 .dg-panel .dg-clear {
   margin-left: 10px; padding: 3px 12px; border: 1px solid var(--dg-line); border-radius: 999px;
   background: none; color: var(--canvas-ink); font: inherit; font-size: 12px; cursor: pointer;

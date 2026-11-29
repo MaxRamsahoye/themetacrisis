@@ -708,15 +708,14 @@
     bridgeCategories.forEach(function (c) { catOf[c.id] = c; });
     var targetOf = {};
     targets.forEach(function (t) { targetOf[t.id] = t; });
-    // (a generator's lines: one for each category line that names it)
+    // (a generator's lines: one to everything its category leads to - in
+    // full where the category's line names it, lighter where it takes part
+    // as one of the category's generators)
     function genLinks(catId) {
-      var seen = {}, res = [];
+      var res = [];
       catLinks.filter(function (l) { return l.from === catId; }).forEach(function (l) {
-        l.gens.forEach(function (g) {
-          var k = g + '--' + l.to;
-          if (seen[k]) return;
-          seen[k] = true;
-          res.push({ gen: g, to: l.to, cat: l });
+        catItems[catId].forEach(function (it) {
+          res.push({ gen: it.id, to: l.to, cat: l, direct: l.gens.indexOf(it.id) >= 0 });
         });
       });
       return res;
@@ -759,8 +758,9 @@
         });
       });
       var lines = links.map(function (l) {
-        return hcurveSvg(l.gen + '--' + l.to, BX + BW / 2, gy[l.gen], CX - CW / 2, ty[l.to],
+        var e = hcurveSvg(l.gen + '--' + l.to, BX + BW / 2, gy[l.gen], CX - CW / 2, ty[l.to],
           plain(gens[l.gen].title) + ' to ' + plain(targetOf[l.to].label), { dashed: l.cat.dashed });
+        return l.direct ? e : e.replace('class="dg-edge', 'class="dg-edge dg-indirect');
       }).join('');
       var catCards = bridgeCategories.map(function (c) {
         return boxSvg('cat:' + c.id, AX, cy[c.id], AW, AH, c.label, 17, 22)
@@ -812,8 +812,11 @@
       });
       // the panel
       var blocks = [];
+      var through = function (l) {
+        return l.direct ? '' : ' <span class="dg-through">As one of the ' + plain(catOf[l.cat.from].label) + ' generators; principally through ' + l.cat.gens.map(genLink).join(', ') + '.</span>';
+      };
       var lineItem = function (l) {
-        return '<strong>' + gens[l.gen].title + ' → ' + targetOf[l.to].label + ':</strong> ' + l.cat.how;
+        return '<strong>' + gens[l.gen].title + ' → ' + targetOf[l.to].label + ':</strong> ' + l.cat.how + through(l);
       };
       if (!picks.length) {
         cats.forEach(function (c) {
@@ -837,12 +840,13 @@
           if (!gl) return;
           var others = gl.cat.gens.filter(function (g) { return g !== ab[0]; });
           blocks.push('<p class="dg-eyebrow">' + catOf[gl.cat.from].label + ' &middot; ' + (gl.cat.dashed ? opts.dashedEyebrow : opts.lineEyebrow) + '</p><h2>' + gens[ab[0]].title + ' → ' + targetOf[ab[1]].label + '</h2><p>' + gl.cat.how + '</p>' +
-            (others.length ? '<p class="dg-hint">Together with ' + others.map(genLink).join(', ') + '.</p>' : ''));
+            (gl.direct ? (others.length ? '<p class="dg-hint">Together with ' + others.map(genLink).join(', ') + '.</p>' : '')
+              : '<p class="dg-hint">As one of the ' + catOf[gl.cat.from].label + ' generators; principally through ' + gl.cat.gens.map(genLink).join(', ') + '.</p>'));
         } else if (gens[k] && !T.length) {
           var g = gens[k], mine = links.filter(function (l) { return l.gen === k; });
           blocks.push('<p class="dg-eyebrow">' + catOf[catOfGen[k]].label + (g.parent ? ' &middot; ' + gens[g.parent].title : '') + ' &middot; generator</p><h2>' + g.title + '</h2><p>' + g.desc + '</p>' +
             '<h3 class="dg-eyebrow" style="margin-top:22px">' + opts.outHead + '</h3>' +
-            list(mine.map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.cat.how; })) +
+            list(mine.map(function (l) { return '<strong>' + targetOf[l.to].label + ':</strong> ' + l.cat.how + through(l); })) +
             '<p class="dg-hint">Its entry in <a href="https://maxramsahoye.github.io/civilisationtheory/#' + k + '" target="_blank" rel="noopener">The Civilisational Map</a>.</p>');
         } else if (targetOf[k] && !G.length) {
           var t = targetOf[k];
