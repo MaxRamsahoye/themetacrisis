@@ -770,6 +770,11 @@ html[data-theme="dark"] .dg-panel .mx-table {
 .dg-panel .mx-matrix tr.is-hl > td.is-hl { background: color-mix(in srgb, var(--dg-accent) 12%, var(--canvas-bg)); }
 .dg-panel .mx-matrix tr.is-hl > th { color: var(--dg-accent); background: color-mix(in srgb, var(--dg-accent) 12%, var(--canvas-bg)); }
 .dg-panel .mx-matrix thead th.is-hl { color: var(--dg-accent); }
+/* (a matrix of six domains: smaller type, scrolling sideways where narrow) */
+.dg-panel .mx-matrix.mx-wide { min-width: 1080px; }
+.dg-panel .mx-matrix.mx-wide td { font-size: 0.82em; padding-left: 14px; padding-right: 14px; }
+.dg-panel .mx-matrix.mx-wide tbody th { width: 14%; }
+
 /* (the selected generator's own table: its row on the deeper tint) */
 .dg-panel .mx-selected tr.is-hl > td { background: color-mix(in srgb, var(--dg-accent) 10%, var(--canvas-bg)); }
 .dg-panel .mx-selected tr.is-hl > td.is-hl { background: color-mix(in srgb, var(--dg-accent) 18%, var(--canvas-bg)); }

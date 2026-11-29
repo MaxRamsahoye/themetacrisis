@@ -841,6 +841,22 @@
       // (where the diagram has one: its matrix beneath, after the Matrices of
       // complexemergencemodel.systems - a row for each category, a column
       // for each of what they lead to; the chosen row and column marked)
+      // (with a category or a domain chosen and no generator: a table of the
+      // category's generators - across the domains, or in the chosen one)
+      if (opts.genTable && !G) {
+        var cols = T ? [targetOf[T]] : ordered;
+        html += '<h3 class="dg-eyebrow" style="margin-top:44px">' + (T ? 'The ' + cat.label + ' generators &rarr; ' + targetOf[T].label : 'The ' + cat.label + ' generators and the problem complex') + '</h3>' +
+          '<div class="mx-scroll"><table class="mx-table mx-matrix' + (T ? '' : ' mx-wide') + '"><thead><tr><th scope="col">Generator</th>' +
+          cols.map(function (t) { return '<th scope="col"' + (t.id === T ? ' class="is-hl"' : '') + '>' + t.label + (t.sub ? '<span>' + t.sub + '</span>' : '') + '</th>'; }).join('') +
+          '</tr></thead><tbody>' +
+          items.map(function (it) {
+            return '<tr><th scope="row">' + (it.parent ? '<small>' + gens[it.parent].title + '</small>' : '') + it.title + '</th>' +
+              cols.map(function (t) {
+                var l = links.filter(function (x) { return x.gen === it.id && x.to === t.id; })[0];
+                return '<td' + (t.id === T ? ' class="is-hl"' : '') + '>' + (l ? l.how : '') + '</td>';
+              }).join('') + '</tr>';
+          }).join('') + '</tbody></table></div>';
+      }
       if (opts.table) {
         // (a row for each generator, grouped by category: where the text is
         // the category's, one cell across its generators; where a generator
@@ -936,6 +952,16 @@
     bridge('view-gd-pc', bridgeDomains, links, {
       heading: 'Problem Complex', eyebrow: 'Domain of the problem complex', outHead: 'The problems it generates', inHead: 'What generates it',
       order: bridgeDomains.map(function (d) { return d.id; }),
+      genTable: true,
+      perGen: (function () {
+        var m = {};
+        if (typeof bridgeProblemsByGen === 'undefined') return m;
+        bridgeDomains.forEach(function (d, i) {
+          m[d.id] = {};
+          Object.keys(bridgeProblemsByGen).forEach(function (g) { m[d.id][g] = bridgeProblemsByGen[g][i]; });
+        });
+        return m;
+      })(),
       targetWord: 'domain', lineEyebrow: 'how a generator produces a domain of crises' });
   }
 
