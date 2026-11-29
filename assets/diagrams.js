@@ -637,7 +637,7 @@
           '</tbody></table></div>';
         out.innerHTML = '<p class="dg-eyebrow">' + d.cat + ' &middot; metastructure</p><h2>' + d.title + '</h2><p>' + d.desc + '</p>' +
           (d.quote ? '<blockquote class="dg-quote"><p>' + d.quote + '</p><p class="dg-quote-source">' + d.source + '</p></blockquote>' : '') +
-          '<h3 class="dg-eyebrow" style="margin-top:28px">Decomposed' + (picks.length ? ' &middot; ' + picks.length + ' of ' + d.parts.length : '') + '</h3>' +
+          '<h3 class="dg-eyebrow" style="margin-top:44px">Decomposed' + (picks.length ? ' &middot; ' + picks.length + ' of ' + d.parts.length : '') + '</h3>' +
           table + sourceNote(d) +
           (picks.length ? '<p class="dg-hint">Select any combination of scales and structures; select one again to remove it, or the generator for all of them.</p>' : '');
       }
