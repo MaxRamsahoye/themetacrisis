@@ -604,11 +604,10 @@
         return b;
       }).join('');
       var root = svg(fig, '0 0 1200 ' + (TOP + SPAN + 60), heads + '<g>' + br + '</g><g>' + lines + '</g><g>' + cats + mids + ends + '</g>');
-      // (a generator selected: its lines, and all it leads to, selected
-      // with it; anything else: its lines and the cards at their other
-      // ends marked)
+      // (a card selected: its lines, and the cards at their other ends,
+      // selected with it)
       function near(id) {
-        var cls = gens[id] ? 'is-on' : 'is-near';
+        var cls = 'is-on';
         root.querySelectorAll('.dg-edge').forEach(function (e) {
           var ab = e.getAttribute('data-id').split('--');
           if (ab[0] === id || ab[1] === id) {
@@ -630,7 +629,14 @@
         if (id.indexOf('cat:') === 0) {
           var next = id.slice(4);
           if (next !== catId) { draw(next); return; }
-          root.querySelectorAll('.dg-edge').forEach(function (e) { e.classList.add('is-near'); });
+          // (the category: its generators, all their lines and all they lead to)
+          root.querySelectorAll('.dg-edge').forEach(function (e) {
+            e.classList.add('is-on');
+            e.getAttribute('data-id').split('--').forEach(function (k) {
+              var n = root.querySelector('.dg-node[data-id="' + k + '"]');
+              if (n) n.classList.add('is-on');
+            });
+          });
           catPanel();
           return;
         }
