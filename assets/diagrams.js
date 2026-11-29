@@ -627,7 +627,7 @@
       bar2.setAttribute('data-of', 'Generators: ' + plain(cat));
       bar2.innerHTML = all.filter(function (d) { return d.cat === cat; }).map(function (d) { return '<button class="dg-subtab" type="button" data-key="' + d.id + '">' + d.title + '</button>'; }).join('');
     }
-    var GX = 600, GY = 92, GW = 460, GH = 112, CY = 400, CW = 150, CH = 118;
+    var GX = 600, GY = 112, GW = 460, GH = 136, CY = 450, CW = 150, CH = 152;
     var XS = [105, 267, 429, 625, 787, 949, 1111];
     var GROUPS = [['Scales of Agency', 0, 3], ['Civilisational Structures', 3, 7]];
     function sub(svgText, cx, cy, label) {
