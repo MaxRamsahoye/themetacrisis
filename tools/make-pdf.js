@@ -94,7 +94,7 @@ const CSS = `
      a band across it, and what follows sits below it rather than centred */
   .band-page:has(> section.band-alt:first-child) { justify-content: flex-start; }
   .band-page > section.band-alt:first-child { margin-top: -24mm; padding-top: 30mm; padding-bottom: 20mm; }
-  .band-page section.band-alt + section { margin-top: 16pt; }
+  .band-page section.band-alt + section { margin-top: 30pt; }
   /* the article proper starts on a page of its own */
   .article-start { break-before: page; }
   .article-start > h2:first-child { margin-top: 0; }
@@ -114,9 +114,9 @@ const CSS = `
      subsections side by side in one row; beneath it the other three parts
      in three columns; the Conclusion across the bottom) */
   #contents .live-list:not(.live-sub) { columns: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 8mm; align-items: start; }
-  #contents .live-list:not(.live-sub) > li:first-child { grid-column: 1 / -1; margin-bottom: 10pt; }
+  #contents .live-list:not(.live-sub) > li:first-child { grid-column: 1 / -1; margin-bottom: 20pt; }
   #contents .live-list:not(.live-sub) > li:first-child > .live-sub { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; column-gap: 6mm; }
-  #contents .live-list:not(.live-sub) > li:last-child { grid-column: 1 / -1; margin-top: 8pt; }
+  #contents .live-list:not(.live-sub) > li:last-child { grid-column: 1 / -1; margin-top: 18pt; }
   hr { border: 0; border-top: 0.75pt solid #999; margin: 16pt 0; }
   /* See also lines in IBM Plex Sans */
   p.see-also { font-family: 'IBM Plex Sans', sans-serif; font-size: 10pt; }
