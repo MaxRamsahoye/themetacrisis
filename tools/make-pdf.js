@@ -110,15 +110,13 @@ const CSS = `
   #contents .live-list:not(.live-sub) > li { break-inside: avoid; }
   #contents .live-sub { font-size: 7.5pt; }
   #contents li { margin-bottom: 2pt; }
-  /* (as a grid: The Metacrisis Defined and The Problem Complex down the first
-     column, Generative Dynamics and Attractor States in the second and third,
-     the Conclusion in the space beneath them, from the second column) */
+  /* (as in the article: The Metacrisis Defined across the top, its
+     subsections side by side in one row; beneath it the other three parts
+     in three columns; the Conclusion across the bottom) */
   #contents .live-list:not(.live-sub) { columns: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 8mm; align-items: start; }
-  #contents .live-list:not(.live-sub) > li:nth-child(1) { grid-column: 1; grid-row: 1; }
-  #contents .live-list:not(.live-sub) > li:nth-child(2) { grid-column: 1; grid-row: 2; }
-  #contents .live-list:not(.live-sub) > li:nth-child(3) { grid-column: 2; grid-row: 1; }
-  #contents .live-list:not(.live-sub) > li:nth-child(4) { grid-column: 3; grid-row: 1; }
-  #contents .live-list:not(.live-sub) > li:nth-child(5) { grid-column: 2 / 4; grid-row: 2; align-self: center; }
+  #contents .live-list:not(.live-sub) > li:first-child { grid-column: 1 / -1; margin-bottom: 10pt; }
+  #contents .live-list:not(.live-sub) > li:first-child > .live-sub { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; column-gap: 6mm; }
+  #contents .live-list:not(.live-sub) > li:last-child { grid-column: 1 / -1; margin-top: 8pt; }
   hr { border: 0; border-top: 0.75pt solid #999; margin: 16pt 0; }
   /* See also lines in IBM Plex Sans */
   p.see-also { font-family: 'IBM Plex Sans', sans-serif; font-size: 10pt; }
