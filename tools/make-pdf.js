@@ -118,7 +118,7 @@ const CSS = `
   #contents .live-list:not(.live-sub) > li:nth-child(2) { grid-column: 1; grid-row: 2; }
   #contents .live-list:not(.live-sub) > li:nth-child(3) { grid-column: 2; grid-row: 1; }
   #contents .live-list:not(.live-sub) > li:nth-child(4) { grid-column: 3; grid-row: 1; }
-  #contents .live-list:not(.live-sub) > li:nth-child(5) { grid-column: 2 / 4; grid-row: 2; }
+  #contents .live-list:not(.live-sub) > li:nth-child(5) { grid-column: 2 / 4; grid-row: 2; align-self: center; }
   hr { border: 0; border-top: 0.75pt solid #999; margin: 16pt 0; }
   /* See also lines in IBM Plex Sans */
   p.see-also { font-family: 'IBM Plex Sans', sans-serif; font-size: 10pt; }
