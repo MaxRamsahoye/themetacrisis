@@ -81,7 +81,7 @@ const CSS = `
   }
   .band-page a { color: inherit; text-decoration: underline; text-underline-offset: 2pt; }
   /* a little smaller than the article's text, so that the Overview keeps to its page */
-  .band-page { font-size: 11.5pt; line-height: 1.36; }
+  .band-page { font-size: 10.5pt; line-height: 1.34; }
   .band-page h2 { font-size: 17pt; }
   .band-page section + section { margin-top: 20pt; }
   .band-page h2 { margin-top: 0; }
@@ -94,7 +94,7 @@ const CSS = `
      a band across it, and what follows sits below it rather than centred */
   .band-page:has(> section.band-alt:first-child) { justify-content: flex-start; }
   .band-page > section.band-alt:first-child { margin-top: -24mm; padding-top: 30mm; padding-bottom: 20mm; }
-  .band-page section.band-alt + section { margin-top: 26pt; }
+  .band-page section.band-alt + section { margin-top: 16pt; }
   /* the article proper starts on a page of its own */
   .article-start { break-before: page; }
   .article-start > h2:first-child { margin-top: 0; }
@@ -104,17 +104,22 @@ const CSS = `
   .live-list > li::before { content: '\\2014\\00a0\\00a0'; }
   .live-sub { margin: 4pt 0 0; }
   .live-sub li::before { content: '\\25CB\\00a0\\00a0'; font-size: 0.75em; vertical-align: 0.1em; }
-  #contents .live-list:not(.live-sub) { font-family: 'IBM Plex Sans', sans-serif; font-size: 10.5pt; }
+  #contents .live-list:not(.live-sub) { font-family: 'IBM Plex Sans', sans-serif; font-size: 9pt; }
   /* the Contents in three columns, a group to each, as on the site */
   #contents .live-list:not(.live-sub) { columns: 3; column-gap: 8mm; }
   #contents .live-list:not(.live-sub) > li { break-inside: avoid; }
-  #contents .live-sub { font-size: 9pt; }
+  #contents .live-sub { font-size: 7.5pt; }
+  #contents li { margin-bottom: 2pt; }
+  #contents .live-list:not(.live-sub) > li:last-child { column-span: all; margin-top: 4pt; }
   hr { border: 0; border-top: 0.75pt solid #999; margin: 16pt 0; }
   /* See also lines in IBM Plex Sans */
   p.see-also { font-family: 'IBM Plex Sans', sans-serif; font-size: 10pt; }
   p.gen-sub { margin-left: 14pt; padding-left: 8pt; border-left: 0.75pt solid #ccc; }
   p.see-also-top { margin-bottom: 20pt; }
-  p.see-also-end { margin-top: 20pt; }
+  p.see-also-end { margin-top: 8pt; margin-bottom: 0; }
+  /* (the Generative Dynamics' generators set a little tighter, so that its closing See also keeps to the page before the next diagram) */
+  #generative-dynamics p { margin-bottom: 7pt; }
+  #generative-dynamics h4 { margin-top: 14pt; }
   /* numbered definitions (I, II): the numeral in the left margin */
   p.definition { position: relative; }
   p.definition::before { content: attr(data-num); position: absolute; top: 0.3em; right: calc(100% + 9pt); font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; font-weight: 500; letter-spacing: 0.08em; color: #dc143c; }
@@ -122,9 +127,10 @@ const CSS = `
   blockquote { margin: 10pt 0 12pt; padding-left: 14pt; border-left: 1pt solid #000; font-size: 12pt; }
   blockquote p:last-child { margin-bottom: 0; }
   /* each embedded diagram on a page of its own, centred, its name beneath */
-  .diagram-page { break-before: page; break-after: page; break-inside: avoid; height: 250mm; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  @page diagram { margin: 0; background: #000; @bottom-left { content: none; } @bottom-right { content: none; } }
+  .diagram-page { page: diagram; break-before: page; break-after: page; break-inside: avoid; box-sizing: border-box; height: 296.5mm; margin: 0 -24mm; padding: 18mm 24mm; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .diagram-page img { display: block; max-width: 100%; max-height: 228mm; object-fit: contain; }
-  .diagram-page .diagram-caption { margin: 8mm 0 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8c8c8c; text-align: center; }
+  .diagram-page .diagram-caption { margin: 8mm 0 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 8pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #9a9a9a; text-align: center; }
   section.divided:has(> .diagram-page:first-child) { margin-top: 0; padding-top: 0; }
   .diagram-page + h2 { margin-top: 0; }
   blockquote .quote-source { display: block; margin-top: 5pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5pt; color: #555; }
@@ -142,8 +148,8 @@ const CSS = `
     const slugs = await dp.evaluate(() => Array.from(document.querySelectorAll('.article-embed iframe')).map((f) => f.getAttribute('src').split('#')[1]));
     for (const slug of slugs) {
       await dp.goto('file://' + path.join(ROOT, 'diagrams', 'index.html') + '?embed#' + slug, { waitUntil: 'load' });
-      await dp.evaluate(() => { document.documentElement.removeAttribute('data-theme'); return document.fonts.ready; });
-      await dp.addStyleTag({ content: 'html, body, main, .dg-view, .dg-figure, .dg-panel { background: #fff !important; }' });
+      await dp.evaluate(() => { document.documentElement.setAttribute('data-theme', 'dark'); return document.fonts.ready; });
+      await dp.addStyleTag({ content: 'html, body, main, .dg-view, .dg-figure, .dg-panel { background: #000 !important; }' });
       await dp.waitForTimeout(800);
       const svg = await dp.evaluateHandle(() => Array.from(document.querySelectorAll('.dg-view:not([hidden]) .dg-figure svg')).find((v) => v.getBoundingClientRect().width > 0));
       const box = await svg.boundingBox();
