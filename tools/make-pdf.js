@@ -132,6 +132,7 @@ const CSS = `
   /* quotations set in, with a rule down the left */
   blockquote { margin: 10pt 0 12pt; padding-left: 14pt; border-left: 1pt solid #000; font-size: 12pt; }
   blockquote p:last-child { margin-bottom: 0; }
+  blockquote.quote-set-first { margin-top: 26pt; }
   /* each embedded diagram on a page of its own, centred, its name beneath */
   @page diagram { margin: 0; background: #000; @bottom-left { content: none; } @bottom-right { content: none; } }
   .diagram-page { page: diagram; break-before: page; break-after: page; break-inside: avoid; box-sizing: border-box; height: 296.5mm; margin: 0 -24mm; padding: 18mm 24mm; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; }
