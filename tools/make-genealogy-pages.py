@@ -17,9 +17,9 @@ SITE = 'https://maxramsahoye.github.io/themetacrisis/'
 # the diagrams pages' head, without their own stylesheet and script settings
 src = open('tools/make-diagram-pages.py', encoding='utf-8').read()
 HEAD = re.search(r"HEAD = '''(.*?)'''", src, re.S).group(1)
-HEAD = HEAD.replace('{b}assets/diagrams.css?v=dg', '{b}assets/genealogy.css?v=gen7&amp;d=')
+HEAD = HEAD.replace('{b}assets/diagrams.css?v=dg', '{b}assets/genealogy.css?v=gen8&amp;d=')
 HEAD = re.sub(r'<link href="\{b\}assets/genealogy\.css\?v=gen1&amp;d=[^"]*" rel="stylesheet">',
-              '<link href="{b}assets/genealogy.css?v=gen7" rel="stylesheet">', HEAD)
+              '<link href="{b}assets/genealogy.css?v=gen8" rel="stylesheet">', HEAD)
 # (with a band at the top, as on mechanicsofmetautopia.ai's Supplements: the corner
 # controls and the top menu take the band's colours over it)
 HEAD = HEAD.replace('<body class="no-band diagram-page" data-show="overview-main">', '<body class="genealogy-page">')
@@ -60,12 +60,35 @@ def write(path, html):
     print('Wrote', path)
 
 
-# the index
+# the page: the genealogies as tabs on a rule beneath the band, one shown at
+# a time, each at its own address (#three-attractors, #multi-polar-trap)
 b = '../'
-cards = ''.join(
-    '        <li><a class="essay-card" href="%s/">\n          <p class="card-kicker">%s</p>\n'
-    '          <h2 class="card-title">%s</h2>\n          <p class="card-desc">%s</p>\n        </a></li>\n'
-    % (key, kicker, title, desc) for key, kicker, title, desc in PAGES)
+tabs = ''.join(
+    '      <a class="gen-tab" role="tab" href="#%s" data-key="%s" aria-selected="%s">%s</a>\n'
+    % (key, key, 'true' if i == 0 else 'false', title) for i, (key, kicker, title, desc) in enumerate(PAGES))
+panels = ''.join(
+    '    <article class="genealogy-body gen-panel" id="%s" role="tabpanel"%s>\n' % (key, '' if i == 0 else ' hidden') +
+    '    <p class="gen-panel-desc">%s</p>\n' % desc +
+    open('tools/genealogy/%s.html' % key, encoding='utf-8').read().rstrip() + '\n'
+    '    </article>\n' for i, (key, kicker, title, desc) in enumerate(PAGES))
+SCRIPT = """  <script>
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.gen-tab'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('.gen-panel'));
+      function show(key, push) {
+        if (!panels.some(function (p) { return p.id === key; })) key = panels[0].id;
+        tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-key') === key ? 'true' : 'false'); });
+        panels.forEach(function (p) { p.hidden = p.id !== key; });
+        if (push) try { history.replaceState(null, '', '#' + key); } catch (e) {}
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function (e) { e.preventDefault(); show(t.getAttribute('data-key'), true); });
+      });
+      window.addEventListener('hashchange', function () { show(location.hash.slice(1), false); });
+      show(location.hash.slice(1), false);
+    })();
+  </script>
+"""
 write('genealogy/index.html',
       HEAD.format(b=b, title='Genealogy — The Metacrisis', site=SITE, url=SITE + 'genealogy/',
                   desc='The genealogies of the three attractors model and the multi-polar trap.',
@@ -75,20 +98,16 @@ write('genealogy/index.html',
       '    <p class="page-intro">The genealogies of two frames of <a class="plain-link" href="../"><em>The Metacrisis</em></a>: '
       'the three attractors model and the multi-polar trap.</p>\n'
       '    </div>\n\n'
-      '    <section class="essay-list" aria-label="Genealogy">\n      <ol class="essay-grid">\n' + cards +
-      '      </ol>\n    </section>\n' + FOOT.format(b=b))
+      '    <nav class="gen-tabs" role="tablist" aria-label="Genealogies">\n' + tabs + '    </nav>\n\n' +
+      panels + SCRIPT + FOOT.format(b=b))
 
-# a page for each
+# the earlier pages, kept as redirects to their tabs
 for key, kicker, title, desc in PAGES:
-    b = '../../'
-    body = open('tools/genealogy/%s.html' % key, encoding='utf-8').read().rstrip() + '\n'
     write('genealogy/%s/index.html' % key,
-          HEAD.format(b=b, title='%s — Genealogy — The Metacrisis' % title, site=SITE,
-                      url=SITE + 'genealogy/%s/' % key, desc=re.sub(r'<[^>]+>|&[a-z]+;', '', desc),
-                      back='../', back_label='Back to Genealogy') +
-          '    <div class="genealogy-top on-band">\n'
-          '    <p class="genealogy-kicker"><a href="../">Genealogy</a></p>\n'
-          '    <h1 class="page-title"><a class="heading-link title-top" href="#">%s</a></h1>\n' % title +
-          '    </div>\n\n'
-          '    <article class="genealogy-body">\n' + body +
-          '    </article>\n' + FOOT.format(b=b))
+          '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n'
+          '<title>%s — Genealogy — The Metacrisis</title>\n' % title +
+          '<meta name="robots" content="noindex">\n'
+          '<link rel="canonical" href="%sgenealogy/#%s">\n' % (SITE, key) +
+          '<meta http-equiv="refresh" content="0; url=../#%s">\n' % key +
+          '<script>location.replace("../#%s");</script>\n' % key +
+          '</head>\n<body><p><a href="../#%s">%s</a></p></body>\n</html>\n' % (key, title))
