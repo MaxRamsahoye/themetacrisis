@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A reading list for civilisation research, from The Civilisation Research Paradigm.">
+  <link id="favicon-ico" rel="icon" href="../favicon/favicon-light.ico?v=penrose" sizes="any">
+  <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32-light.png?v=penrose">
+  <link id="favicon-192" rel="icon" type="image/png" sizes="192x192" href="../favicon/favicon-192-light.png?v=penrose">
+  <link id="favicon-apple" rel="apple-touch-icon" href="../favicon/apple-touch-icon-light.png?v=penrose">
+  <script>
+    try {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      // arriving from another page of this site, or a refresh, or back/forward: fade in
+      var fromSite = false;
+      try { fromSite = !!document.referrer && (function (r, s) { return r.origin === s.origin && r.pathname.indexOf(s.pathname) === 0; })(new URL(document.referrer), new URL('../', location.href)); } catch (e) {}
+      var vt = 'CSSViewTransitionRule' in window;
+      if (vt) document.documentElement.classList.add('vt');
+      if ((fromSite || (navEntry && navEntry.type !== 'navigate')) && (!vt || (navEntry && navEntry.type === 'reload'))) document.documentElement.classList.add('page-entering');
+    } catch (e) {}
+    try {
+      // no theme chosen yet: follow the system setting
+      var sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var t = localStorage.getItem('tmc.theme');
+      if (t && localStorage.getItem('tmc.themeSystem') !== sys) { t = null; localStorage.removeItem('tmc.theme'); }
+      t = t || sys;
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      if (localStorage.getItem('tmc.blueLinks') !== 'off') document.documentElement.classList.add('colour');
+      if (localStorage.getItem('tmc.headings') !== 'sans') document.documentElement.classList.add('serif-headings');
+      // the band colour (b): crimson by default, or sepia, midnight blue or black
+      var band = localStorage.getItem('tmc.bandColour') || 'crimson';
+      if (band === 'purple' || band === 'green') band = 'crimson';
+      if (band === 'crimson' || band === 'midnight' || band === 'black') document.documentElement.classList.add('band-' + band);
+    } catch (e) {}
+  </script>
+  <title>Readings — The Metacrisis</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Metacrisis">
+  <meta property="og:title" content="Readings — The Metacrisis">
+  <meta property="og:description" content="A reading list for civilisation research, from The Civilisation Research Paradigm.">
+  <meta property="og:url" content="https://maxramsahoye.github.io/themetacrisis/readings/">
+  <meta property="og:image" content="https://maxramsahoye.github.io/themetacrisis/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="../assets/site.css?v=dg3" rel="stylesheet">
+  <link href="../assets/genealogy.css?v=gen8&amp;d=dg65" rel="stylesheet">
+  <style>
+
+    /* the reading list: a band at the top with the epigraph, title and
+       subtitle, then the list by section, each entry its linked title with
+       the author, venue and year beneath; a reading under another is set in */
+    
+
+    .rl-top {
+      background: var(--band-bg);
+      padding: 168px 24px 72px;
+    }
+    .rl-top-inner,
+    .rl-main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .rl-epigraph {
+      margin: 0 0 40px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1.35;
+    }
+    .rl-epigraph cite {
+      display: block;
+      margin-top: 6px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-style: normal;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+    .rl-top .page-title {
+      margin: 0 0 16px;
+    }
+    .rl-top .page-intro {
+      margin: 0 0 40px;
+    }
+    .rl-count {
+      margin: 0 0 14px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+    .rl-contents {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      columns: 3;
+      column-gap: 32px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .rl-contents li { break-inside: avoid; margin: 0 0 6px; padding-left: 1.3em; text-indent: -1.3em; }
+    .rl-contents li::before { content: '\2014\00a0\00a0'; }
+    .rl-contents a { color: inherit; text-decoration: none; }
+    .rl-contents a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 700px) {
+      .rl-contents { columns: 2; }
+    }
+    @media (max-width: 600px) {
+      .rl-contents { columns: 1; }
+    }
+
+    .rl-main {
+      padding: 24px 24px 96px;
+      box-sizing: content-box;
+    }
+
+    /* the CRI articles in the band's colour, edge to edge, as the top band */
+    .rl-band {
+      background: var(--band-bg);
+      padding: 8px 24px 112px;
+    }
+    .rl-band-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .rl-band .rl-title { color: var(--canvas-ink); }
+    /* the corner name and up arrow take the band's colours over it too */
+    html:not([data-theme]) :is(.site-title, .scroll-top-btn).over-rl-band {
+      --canvas-ink: var(--inverse-ink);
+      color: var(--inverse-ink);
+    }
+    .rl-section {
+      scroll-margin-top: 40px;
+    }
+    .rl-section h2 {
+      margin: 64px 0 8px;
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.2;
+      font-synthesis: none;
+      -webkit-text-stroke: 0.7px currentColor;
+    }
+    .rl-section h2 a { color: inherit; text-decoration: none; }
+    /* a subheading within a section, as the article's labels */
+    .rl-section h3 {
+      margin: 40px 0 0;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      scroll-margin-top: 40px;
+    }
+    .rl-section h3 a { color: inherit; text-decoration: none; }
+    .rl-note {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.4;
+      color: var(--canvas-ink);
+    }
+    .rl-list,
+    .rl-children {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .rl-list { margin-top: 20px; }
+    .rl-entry {
+      margin: 0 0 20px;
+      padding-left: 1.3em;
+      text-indent: -1.3em;
+    }
+    .rl-entry::before {
+      content: '\2014\00a0\00a0';
+      color: var(--link-blue);
+    }
+    .rl-entry > * { text-indent: 0; }
+    .rl-children { margin-top: 14px; }
+    .rl-entry.rl-sub { margin-bottom: 14px; }
+    .rl-entry.rl-sub::before {
+      content: '\25CB\00a0\00a0';
+      font-size: 0.7em;
+      vertical-align: 0.15em;
+    }
+    .rl-title {
+      font-family: var(--serif);
+      font-size: 21px;
+      line-height: 1.35;
+      color: var(--canvas-ink);
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--link-blue) 60%, transparent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    .rl-title:hover { color: var(--link-blue); text-decoration-color: currentColor; }
+    .rl-title-plain { text-decoration: none; }
+    .rl-sub .rl-title { font-size: 19px; }
+    .rl-meta {
+      display: block;
+      margin-top: 8px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--canvas-ink);
+    }
+    .rl-meta a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+    @media (max-width: 600px) {
+      .rl-top { padding-top: 120px; }
+      .rl-title { font-size: 19px; }
+      .rl-sub .rl-title { font-size: 17px; }
+      .rl-section h2 { font-size: 26px; }
+    }
+  
+    /* (on this site: the band reaches the top of the page) */
+    .readings-page .page-main { max-width: none; padding: 0 !important; margin: 0 !important; }
+    @media (max-width: 600px) { .readings-page .rl-top { padding-top: 156px; } }
+    .site-footer { display: none !important; }
+    html:not([data-theme]) body.no-band :is(.back-arrow, .theme-toggle, .top-nav, .over-band) {
+      --canvas-ink: #000000; --muted: #8c8c8c; --link-blue: #dc143c;
+    }
+  </style>
+</head>
+<body class="genealogy-page readings-page">
+  <a class="back-arrow" href="../" aria-label="Back to the article" data-direct>
+    <svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="miter">
+      <path d="M10,1.5 L5,6 L18,6 A4,4 0 0 1 18,14 L1,14"/>
+      <path d="M10,10.5 L5,6"/>
+    </svg>
+  </a>
+  <main class="page-main">
+    <div class="rl-top on-band">
+      <div class="rl-top-inner">
+        <p class="rl-epigraph">&lsquo;Books are the carriers of civilization&rsquo;<cite>Barbara W. Tuchman</cite></p>
+        <h1 class="page-title"><a class="heading-link title-top" href="#">Civilisational: Reading List</a></h1>
+        <p class="page-intro">An entry into the civilisation research paradigm</p>
+        <p class="rl-count">55 readings in 9 sections</p>
+        <ul class="rl-contents" aria-label="Sections">
+          <li><a href="#civilisational-mechanics">Civilisational Mechanics</a></li>
+          <li><a href="#civilisation-design">Civilisation Design</a></li>
+          <li><a href="#civilisational-transition">Civilisational Transition</a></li>
+          <li><a href="#civilisational-alignment">Civilisational Alignment</a></li>
+          <li><a href="#the-metacrisis">The Metacrisis</a></li>
+          <li><a href="#metamodernism">Metamodernism</a></li>
+          <li><a href="#macrostrategy">Macrostrategy</a></li>
+          <li><a href="#macroeconomics">Macroeconomics</a></li>
+          <li><a href="#cri-research-articles">CRI Research Articles</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rl-main">
+      <section class="rl-section" id="civilisational-mechanics">
+        <h2><a class="heading-link" href="#civilisational-mechanics">Civilisational Mechanics</a></h2>
+        <p class="rl-note">How civilisation works: its initial conditions, organisational principles and developmental process &ndash; how it is constructed, changes and collapses.</p>
+        <ul class="rl-list">
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.allandafoe.com/technologicaldeterminism" target="_blank" rel="noopener">On Technological Determinism: A Typology, Scope Conditions, and a Mechanism</a>
+            <span class="rl-meta"><em>Science, Technology, &amp; Human Values</em> &middot; Allan Dafoe (2015)</span>
+            <ul class="rl-children">
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://www.lesswrong.com/posts/q3YmKemEzyrcphAeP/darwinian-traps-and-existential-risks" target="_blank" rel="noopener">Darwinian Traps and Existential Risks</a>
+                <span class="rl-meta">Kristian Ronn &middot; <em>LessWrong</em> (2024)</span>
+              </li>
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://slatestarcodex.com/2014/07/30/meditations-on-moloch/" target="_blank" rel="noopener">Meditations on Moloch</a>
+                <span class="rl-meta">Scott Alexander &middot; <em>Slate Star Codex</em> (2014)</span>
+              </li>
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://philpapers.org/archive/ASSWHC.pdf" target="_blank" rel="noopener">Will Humanity Choose Its Future?</a>
+                <span class="rl-meta">Guive Assadi &middot; Center for the Governance of AI (2023)</span>
+              </li>
+            </ul>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://consilienceproject.org/development-in-progress/" target="_blank" rel="noopener">Development in Progress</a>
+            <span class="rl-meta">The Consilience Project (2024)</span>
+            <ul class="rl-children">
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://consilienceproject.org/technology-is-not-values-neutral-ending-the-reign-of-nihilistic-design-2/" target="_blank" rel="noopener">Technology is Not Values Neutral: Ending the Reign of Nihilistic Design</a>
+                <span class="rl-meta">(2022)</span>
+              </li>
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://consilienceproject.org/the-case-against-naive-technocapitalist-optimism/" target="_blank" rel="noopener">The Case Against Naive Technocapitalist Optimism</a>
+                <span class="rl-meta">(2021)</span>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rl-section" id="civilisation-design">
+        <h2><a class="heading-link" href="#civilisation-design">Civilisation Design</a></h2>
+        <p class="rl-note">The criteria and constraints of a viable world-system, and the search for a third attractor between decentralised destruction and centralised control.</p>
+        <ul class="rl-list">
+          <li class="rl-entry">
+            <a class="rl-title" href="https://consilienceproject.org/development-in-progress/#:~:text=Below%20is%20a,rather%20than%20costs." target="_blank" rel="noopener">Yellow Teaming in &lsquo;Development in Progress&rsquo;</a>
+            <span class="rl-meta">The Consilience Project (2024)</span>
+            <ul class="rl-children">
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://civilizationresearchinstitute.org/research/prudent-problem-solving/" target="_blank" rel="noopener">Steps for Prudent Problem-Solving</a>
+              </li>
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://civilizationresearchinstitute.org/research/advanced-technology-regulation/" target="_blank" rel="noopener">General Regulatory Process for Advanced Technology</a>
+              </li>
+            </ul>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://juliagalef.com/2017/02/19/can-we-intentionally-improve-the-world-planners-vs-hayekians/" target="_blank" rel="noopener">Can We Intentionally Improve the World? Planners vs. Hayekians</a>
+            <span class="rl-meta">Julia Galef (2017)</span>
+            <ul class="rl-children">
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://helentoner.substack.com/p/dynamism-vs-stasis" target="_blank" rel="noopener">In Search of a Dynamist Vision for Safe Superhuman AI</a>
+                <span class="rl-meta">Helen Toner (2025)</span>
+              </li>
+            </ul>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://youtu.be/WVEP0zAK-xQ?si=xUWgCbw1TbiMt7ng" target="_blank" rel="noopener">The Three Attractors Model</a>
+            <span class="rl-meta">Daniel Schmachtenberger &middot; Greenpill (2022)</span>
+            <ul class="rl-children">
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://youtu.be/wbTEyaeHNuo?si=y_Z0XOkrord8lF19" target="_blank" rel="noopener">In Search of the Third Attractor</a>
+                <span class="rl-meta">Project Liminality</span>
+              </li>
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://www.lesswrong.com/posts/TxPeQ85yxpcdfq2wg/metacrisis-as-a-framework-for-ai-governance" target="_blank" rel="noopener">The Metacrisis as a Framework for AI Governance</a>
+                <span class="rl-meta">Jonah Wilberg &middot; <em>The Wider Angle</em> &amp; <em>LessWrong</em> (2025)</span>
+              </li>
+            </ul>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://nickbostrom.com/papers/vulnerable.pdf" target="_blank" rel="noopener">The Vulnerable World Hypothesis</a>
+            <span class="rl-meta">Nick Bostrom &middot; <em>Global Policy</em> (2019)</span>
+            <ul class="rl-children">
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://nickbostrom.com/fut/singleton" target="_blank" rel="noopener">What is a Singleton?</a>
+                <span class="rl-meta">Nick Bostrom (2005)</span>
+              </li>
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://arxiv.org/abs/2503.05710" target="_blank" rel="noopener">AGI, Governments, and Free Societies</a>
+                <span class="rl-meta">Hammond et al (2025)</span>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rl-section" id="civilisational-transition">
+        <h2><a class="heading-link" href="#civilisational-transition">Civilisational Transition</a></h2>
+        <p class="rl-note">The theory of systems-change: getting from the actually-existing world-system to a viable alternative, while managing transition risk.</p>
+        <ul class="rl-list">
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.are.na/block/47984319" target="_blank" rel="noopener">Reality Check?</a>
+            <span class="rl-meta">Civilization Research Institute (2025)</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.lesswrong.com/posts/mtASw9zpnKz4noLFA/gradual-paths-to-collective-flourishing" target="_blank" rel="noopener">Gradual Paths to Collective Flourishing</a>
+            <span class="rl-meta">Nora Ammann &middot; <em>AI Alignment Forum</em> (2026)</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rl-section" id="civilisational-alignment">
+        <h2><a class="heading-link" href="#civilisational-alignment">Civilisational Alignment</a></h2>
+        <p class="rl-note">How the dominant vehicles of civilisation &ndash; states, corporations and capital &ndash; come to be misaligned with the wellbeing of the people within them.</p>
+        <ul class="rl-list">
+          <li class="rl-entry">
+            <a class="rl-title" href="https://dl.acm.org/doi/10.1145/3461702.3462581" target="_blank" rel="noopener">Feeding the Beast: Superintelligence, Corporate Capitalism &amp; The End of Humanity</a>
+            <span class="rl-meta">Dominic Legget &middot; AI, Ethics, and Society Conference (2021)</span>
+            <ul class="rl-children">
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://www.youtube.com/watch?v=KCSsKV5F4xc" target="_blank" rel="noopener">AI, Capitalism, Misalignment &amp; Moloch</a>
+                <span class="rl-meta">Schmachtenberger &amp; Boeree</span>
+              </li>
+            </ul>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.versobooks.com/en-gb/blogs/news/3022-notes-on-exterminism-the-last-stage-of-civilization" target="_blank" rel="noopener">Notes on Exterminism: The Last Stage of Civilisation</a>
+            <span class="rl-meta">Edward Thompson &middot; <em>New Left Review</em> (1980)</span>
+            <ul class="rl-children">
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://journals.sagepub.com/doi/10.1177/03063968211054857" target="_blank" rel="noopener">Notes on exhaustionism, the latest moment of the global organic crisis</a>
+                <span class="rl-meta">Blake Stewart &middot; <em>Race &amp; Class</em> (2021)</span>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rl-section" id="the-metacrisis">
+        <h2><a class="heading-link" href="#the-metacrisis">The Metacrisis</a></h2>
+        <p class="rl-note">Civilisation&rsquo;s total problem complex, the generative dynamics that (re)produce it and the attractor states it vectors towards.</p>
+        <ul class="rl-list">
+          <li class="rl-entry">
+            <a class="rl-title" href="https://thewiderangle.substack.com/p/metacrisis-an-overview" target="_blank" rel="noopener">The Metacrisis: An Overview</a>
+            <span class="rl-meta">Jonah Wilberg &middot; <em>The Wider Angle</em> (2025)</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://docs.google.com/document/d/1wz6P6jepA0I1Fvm0Y_PtI8mQGp4qSF_rg4wHz1lY8Dg/edit?usp=sharing" target="_blank" rel="noopener">The Metacrisis &amp; Third Attractor</a>
+            <span class="rl-meta">Civilization Research Institute (2023)</span>
+            <ul class="rl-children">
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://civilizationemerging.com/new-economics-series-3/" target="_blank" rel="noopener">&lsquo;When the System Is the Source of the Problems: Case Studies&rsquo;</a>
+                <span class="rl-meta"><em>New Economics Series: Part 3</em> &middot; Daniel Schmachtenberger &middot; <em>Civilization Emerging</em> (2017)</span>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rl-section" id="metamodernism">
+        <h2><a class="heading-link" href="#metamodernism">Metamodernism</a></h2>
+        <p class="rl-note">A cultural paradigm emerging in response to both modernism and postmodernism, in search of a higher-order synthesis.</p>
+        <ul class="rl-list">
+          <li class="rl-entry">
+            <a class="rl-title" href="https://metamoderna.org/metamodernism/" target="_blank" rel="noopener">What is Metamodernism?</a>
+            <span class="rl-meta">Metamoderna (2017)</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://thewiderangle.substack.com/p/what-is-metamodernism" target="_blank" rel="noopener">What is Metamodernism? An Overview</a>
+            <span class="rl-meta">Jonah Wilberg &middot; <em>The Wider Angle</em> (2025)</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://appliedmetatheory.org/mapping-ecology-integrative-approaches-addressing-metacrisis/" target="_blank" rel="noopener">Mapping an Ecology of Integrative Approaches to Addressing the Metacrisis</a>
+            <span class="rl-meta">Brandon Norgaard, Nicholas Hedlund and Claudia Meglin &middot; Institute for Applied Metatheory (2025)</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://news.lifeitself.org/p/from-polycrisis-to-metacrisis-a-short" target="_blank" rel="noopener">From Polycrisis to Metacrisis: A Short Introduction</a>
+            <span class="rl-meta">Rufus Pollock and Rosie Bell &middot; Life Itself Sensemaking Studio (2025)</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rl-section" id="macrostrategy">
+        <h2><a class="heading-link" href="#macrostrategy">Macrostrategy</a></h2>
+        <p class="rl-note">Major maps of the future along technological, political, economic and cultural dimensions.</p>
+        <ul class="rl-list">
+          <li class="rl-entry">
+            <a class="rl-title" href="https://nickbostrom.com/papers/future.pdf" target="_blank" rel="noopener">The Future of Humanity</a>
+            <span class="rl-meta">Nick Bostrom &middot; <em>Geopolitics, History, and International Relations</em> (2007)</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.jstor.org/stable/24027184" target="_blank" rel="noopener">The End of History?</a>
+            <span class="rl-meta">Francis Fukuyama &middot; <em>The National Interest</em> (1989)</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.grip.org/wp-content/uploads/2003/05/THE-CLASH-OF-CIVILIZATIONS_1993_Huntington.pdf" target="_blank" rel="noopener">The Clash of Civilizations?</a>
+            <span class="rl-meta">Samuel P. Huntington &middot; <em>Foreign Affairs</em> (1993)</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rl-section" id="macroeconomics">
+        <h2><a class="heading-link" href="#macroeconomics">Macroeconomics</a></h2>
+        <p class="rl-note">The post-work and post-scarcity future of economics; and the risks on the path there.</p>
+        <ul class="rl-list">
+          <li class="rl-entry">
+            <a class="rl-title" href="https://youtu.be/AIWlsSOubts?si=ugzOfNv1FhU39w9J" target="_blank" rel="noopener">The Fourth Frontier</a>
+            <span class="rl-meta">Bret Weinstein (2018)</span>
+            <ul class="rl-children">
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://aiprospects.substack.com/p/paretotopian-goal-alignment" target="_blank" rel="noopener">Paretotopian Goal Alignment</a>
+                <span class="rl-meta">K. Eric Drexler &middot; <em>AI Prospects</em> (2024); see also his <a href="https://www.effectivealtruism.org/articles/ea-global-2018-paretotopian-goal-alignment" target="_blank" rel="noopener">presentation at EA Global</a> (2018)</span>
+              </li>
+            </ul>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://jacobin.com/2011/12/four-futures" target="_blank" rel="noopener">Four Futures</a>
+            <span class="rl-meta">Peter Frase &middot; <em>Jacobin</em> (2011)</span>
+            <ul class="rl-children">
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://gradual-disempowerment.ai/" target="_blank" rel="noopener">Gradual Disempowerment</a>
+                <span class="rl-meta">Jan Kulveit et al &middot; Alignment of Complex Systems Research Group (2025)</span>
+              </li>
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://intelligence-curse.ai/" target="_blank" rel="noopener">The Intelligence Curse</a>
+                <span class="rl-meta">Luke Drago &amp; Rudolph Laine &middot; Workshop Labs (2025)</span>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <h3 id="classics"><a class="heading-link" href="#classics">Classics</a></h3>
+        <ul class="rl-list">
+          <li class="rl-entry">
+            <a class="rl-title" href="http://www.econ.yale.edu/smith/econ116a/keynes1.pdf" target="_blank" rel="noopener">Economic Possibilities for Our Grandchildren</a>
+            <span class="rl-meta">John Maynard Keynes (1930)</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://archive.org/details/fp_HumanitysPath" target="_blank" rel="noopener">Humanity&rsquo;s Critical Path: From Livingry to Weaponry</a>
+            <span class="rl-meta">R. Buckminster Fuller (1983)</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="rl-band on-band">
+      <div class="rl-band-inner">
+      <section class="rl-section" id="cri-research-articles">
+        <h2><a class="heading-link" href="#cri-research-articles">CRI Research Articles</a></h2>
+        <p class="rl-note">Research from the Civilization Research Institute, and from the work that preceded it: The Consilience Project and Daniel Schmachtenberger&rsquo;s writing at Civilization Emerging.</p>
+        <h3 id="cri"><a class="heading-link" href="#cri">CRI</a></h3>
+        <ul class="rl-list">
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.civilizationresearchinstitute.org/research/reality-check/" target="_blank" rel="noopener">Reality Check</a>
+            <span class="rl-meta">Civilization Research Institute (2025)</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.civilizationresearchinstitute.org/research/prudent-problem-solving/" target="_blank" rel="noopener">Steps for Prudent Problem-Solving</a>
+            <span class="rl-meta">Civilization Research Institute (2026)</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://www.civilizationresearchinstitute.org/research/advanced-technology-regulation/" target="_blank" rel="noopener">General Regulatory Process for Advanced Technology</a>
+            <span class="rl-meta">Civilization Research Institute (2026)</span>
+          </li>
+        </ul>
+        <h3 id="cp"><a class="heading-link" href="#cp">CP</a></h3>
+        <ul class="rl-list">
+          <li class="rl-entry">
+            <a class="rl-title" href="https://consilienceproject.org/development-in-progress/" target="_blank" rel="noopener">Development in Progress</a>
+            <span class="rl-meta">The Consilience Project (2024)</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://consilienceproject.org/technology-is-not-values-neutral-ending-the-reign-of-nihilistic-design-2/" target="_blank" rel="noopener">Technology is Not Values Neutral: Ending the Reign of Nihilistic Design</a>
+            <span class="rl-meta">The Consilience Project (2022)</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://consilienceproject.org/the-case-against-naive-technocapitalist-optimism/" target="_blank" rel="noopener">The Case Against Naive Technocapitalist Optimism</a>
+            <span class="rl-meta">The Consilience Project (2021)</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://consilienceproject.org/teetering-between-oppression-and-chaos/" target="_blank" rel="noopener">Teetering Between Oppression and Chaos</a>
+            <span class="rl-meta">The Consilience Project (2021)</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://consilienceproject.org/its-a-mad-information-war/" target="_blank" rel="noopener">It&rsquo;s a MAD Information War</a>
+            <span class="rl-meta">The Consilience Project (2021)</span>
+          </li>
+        </ul>
+        <h3 id="schmachtenberger"><a class="heading-link" href="#schmachtenberger">Schmachtenberger</a></h3>
+        <ul class="rl-list">
+          <li class="rl-entry">
+            <a class="rl-title" href="https://civilizationemerging.com/solving-generator-function/" target="_blank" rel="noopener">Solving The Generator Functions Of Existential Risk</a>
+            <span class="rl-meta">Daniel Schmachtenberger &middot; <em>Civilization Emerging</em> (2017)</span>
+          </li>
+          <li class="rl-entry">
+            <a class="rl-title" href="https://civilizationemerging.com/catastrophic-and-existential-risk/" target="_blank" rel="noopener">Catastrophic and Existential Risk: Critical Factors &amp; Categories of Risk</a>
+            <span class="rl-meta">Daniel Schmachtenberger &middot; <em>Civilization Emerging</em> (2017)</span>
+          </li>
+          <li class="rl-entry">
+            <span class="rl-title rl-title-plain">New Economics Series</span>
+            <span class="rl-meta">Daniel Schmachtenberger &middot; <em>Civilization Emerging</em> (2017)</span>
+            <ul class="rl-children">
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://civilizationemerging.com/new-economics-series-1/" target="_blank" rel="noopener">Part 1: Design Constraints for a Viable Economic System</a>
+              </li>
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://civilizationemerging.com/new-economics-series-2/" target="_blank" rel="noopener">Part 2: Essential Criteria</a>
+              </li>
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://civilizationemerging.com/new-economics-series-3/" target="_blank" rel="noopener">Part 3: When the System Is the Source of the Problems &ndash; Case Studies</a>
+              </li>
+              <li class="rl-entry rl-sub">
+                <a class="rl-title" href="https://civilizationemerging.com/new-economics-series-4/" target="_blank" rel="noopener">Part 4: Overlapping Models Exploring the Nature and Evolution of Economics</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+      </div>
+    </div>
+  </main>
+  <button class="scroll-top-btn" type="button" aria-label="Scroll to top">
+    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+      <polygon points="14,9.078 20.328,18.922 14,15.969 7.672,18.922"/>
+    </svg>
+  </button>
+  <script>
+    (function () {
+      var up = document.querySelector('.scroll-top-btn');
+      function show() { up.classList.toggle('visible', window.scrollY > 600); }
+      window.addEventListener('scroll', show, { passive: true });
+      show();
+    })();
+  </script>
+  <script>
+    // the live copy: the Reading List fetched from civilisationresearchparadigm
+    // as it now stands, its links made to lead back there; the copy above
+    // stays wherever it cannot be fetched
+    (function () {
+      var url = location.hostname === 'maxramsahoye.github.io' ? '/civilisationresearchparadigm/readings/' : 'https://maxramsahoye.github.io/civilisationresearchparadigm/readings/';
+      if (!window.fetch || !window.DOMParser) return;
+      fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r; return r.text(); }).then(function (text) {
+        var doc = new DOMParser().parseFromString(text, 'text/html');
+        var top = doc.querySelector('.rl-top-inner'), main = doc.querySelector('.rl-main');
+        if (!top || !main) return;
+        [top, main].forEach(function (root) {
+          root.querySelectorAll('a[href]').forEach(function (a) {
+            var h = a.getAttribute('href');
+            if (h && h.charAt(0) !== '#' && !/^(https?:|mailto:)/.test(h)) a.setAttribute('href', new URL(h, 'https://maxramsahoye.github.io/civilisationresearchparadigm/readings/').href);
+          });
+        });
+        document.querySelector('.rl-top-inner').innerHTML = top.innerHTML;
+        document.querySelector('.rl-main').innerHTML = main.innerHTML;
+        if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+      }).catch(function () {});
+    })();
+  </script>
+  <a class="site-title" href="../">The<br>Metacrisis</a>
+  <script src="../assets/site.js?v=dg3" data-base="../"></script>
+  <script src="../assets/tools.js?v=nav10" data-hide-until=".rl-top"></script>
+</body>
+</html>
